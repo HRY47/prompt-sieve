@@ -3,13 +3,14 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 import pytest
 
 from promptsieve.benchmark.corpus import task_suite, tasks as old_tasks
-from promptsieve.benchmark.harness import (SOURCE, agent_command, make_plan, prompt_for,
+from promptsieve.benchmark.harness import (SOURCE, agent_command, fixture, make_plan, prompt_for,
     pilot_stop_reason, run_plan, seed_repository, setup_transport, validate_plan, verify)
+from promptsieve.benchmark.observe import Counter, observation
 
 
 def test_new_suite_is_disjoint_and_frozen():
@@ -21,16 +22,27 @@ def test_new_suite_is_disjoint_and_frozen():
                    model='gpt-6.1-terra',repeats=1,retries=0,timeout=180)
     assert len(plan['schedule'])*2==10
     validate_plan(plan)
-    command=agent_command(plan,Path('/unused'),None)
+    repo=Path('/unused')
+    command=agent_command(plan,repo,None)
     assert 'forced_login_method="chatgpt"' in command
     assert 'features.multi_agent=false' in command
     assert 'sandbox_workspace_write.exclude_slash_tmp=true' in command
     assert 'sandbox_workspace_write.exclude_tmpdir_env_var=true' in command
-    assert command[command.index('--add-dir')+1].endswith('/transport')
+    assert Path(command[command.index('--add-dir')+1])==repo.parent/'transport'
     assert '--sandbox' in command and '--ignore-user-config' in command
     assert 'danger-full-access' not in command
     with pytest.raises(ValueError,match='approve-agent-runs'):
         run_plan(plan,Path('/tmp/must-not-start-pilot-without-approval'))
+
+
+@pytest.mark.parametrize('repo,expected',[
+    (PurePosixPath('/scratch/attempt/repo'),'/scratch/attempt/transport'),
+    (PureWindowsPath('C:/scratch/attempt/repo'),r'C:\scratch\attempt\transport'),
+])
+def test_agent_transport_path_uses_repository_path_flavour(repo,expected):
+    plan=make_plan(suite='pilot-v1',mode='agent',integrations=['codex-wrapper'],model='gpt-6.1-terra')
+    command=agent_command(plan,repo,None)
+    assert command[command.index('--add-dir')+1]==expected
 
 
 @pytest.mark.parametrize('task',task_suite('pilot-v1'),ids=lambda t:t.id)
@@ -43,7 +55,7 @@ def test_new_task_public_and_independent_checks_fail_then_pass(task,tmp_path):
     assert not before['passed']
     public_bad=subprocess.run([sys.executable,'workload.py'],cwd=repo,env=env,capture_output=True,timeout=30)
     assert public_bad.returncode!=0
-    assert task.preservation_markers()[0] in public_bad.stdout.decode()
+    assert task.preservation_markers()[0] in public_bad.stdout.decode().replace('\\','/')
     if task.expected_unchanged:
         assert len(public_bad.stdout+public_bad.stderr)<6000
     else:
@@ -87,6 +99,29 @@ def test_pilot_dry_run_never_constructs_a_live_command(tmp_path,monkeypatch):
     assert all(r['success'] and r['usage'] is None for r in result['records'])
     assert len(list((tmp_path/'benchmark-results/evidence').glob('*/subject.py')))==2
     assert not list((tmp_path/'benchmark-results/evidence').rglob('auth.json'))
+
+
+@pytest.mark.parametrize('node,expected',[
+    ('tests/test_public.py::test_regression',True),
+    (r'tests\test_public.py::test_regression',True),
+    (r'tests\test_public.py::test_other',False),
+])
+def test_fixture_failure_marker_accepts_native_paths_without_rewriting_output(tmp_path,monkeypatch,node,expected):
+    task=next(t for t in task_suite('pilot-v1') if t.expected_unchanged)
+    repo=tmp_path/'repo'
+    seed_repository(task,repo)
+    evidence=tmp_path/'evidence'
+    evidence.mkdir()
+    stdout=f'FAILED {node} - AssertionError\n'.encode()
+    counter=Counter()
+    trace=tmp_path/'trace.jsonl'
+    trace.write_text(json.dumps(observation(stdout.decode(),stdout.decode(),counter,overhead_seconds=0))+'\n')
+    monkeypatch.setattr('promptsieve.benchmark.harness.execute',lambda *args,**kwargs:(1,stdout,b'',False))
+    result=fixture(task,repo,tmp_path,'codex-wrapper','baseline',
+                   {'PROMPTSIEVE_BENCH_TRACE':str(trace)},counter,30,evidence)
+    assert result['preservation_passed'] is expected
+    assert (evidence/'initial-tool-stdout.log').read_bytes()==stdout
+    assert (repo/'subject.py').read_text()==(task.solution if expected else task.source)
 
 
 def test_pilot_stops_on_missing_usage_or_unverified_compression():

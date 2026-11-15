@@ -10,6 +10,7 @@ import random
 import shlex
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -106,6 +107,24 @@ def git(argv, cwd):
     if p.returncode:
         raise RuntimeError("benchmark git operation failed (diagnostics withheld)")
     return p.stdout.decode().strip()
+
+
+def remove_tree(path):
+    """Remove a disposable repository, including Windows read-only Git objects."""
+    def retry_readonly_file(function, name, exc_info):
+        error = exc_info[1]
+        if not isinstance(error, PermissionError) or function not in (os.unlink, os.remove):
+            raise error
+        mode = os.lstat(name).st_mode
+        if not stat.S_ISREG(mode) or mode & stat.S_IWUSR:
+            # Do not follow links, change directories, or hide access/locking
+            # failures on files that are already writable.
+            raise error
+        os.chmod(name, mode | stat.S_IWUSR)
+        function(name)
+
+    # onerror also supports Python 3.10/3.11, unlike the newer onexc argument.
+    shutil.rmtree(path, onerror=retry_readonly_file)
 
 
 def seed_repository(task, path):
@@ -363,7 +382,9 @@ def fixture(task, repo, private_dir, integration, arm, env, counter, timeout, ev
     # plumbing and scoring, never model understanding or agent task accuracy.
     failures = {"syntax-bracket":"SyntaxError", "json-bool":"JSONDecodeError"}
     needed = getattr(task,"preservation_markers",lambda:task.diagnostic.splitlines() if task.diagnostic else [failures.get(task.id,"AssertionError")])()
-    preserved = bool(trace) and all(s in text for s in needed)
+    # Older pytest versions use native Windows separators in failed node IDs.
+    # Compare that marker spelling without rewriting any recorded tool output.
+    preserved = bool(trace) and all(s in text or (s.startswith("FAILED ") and s in text.replace("\\", "/")) for s in needed)
     unchanged = not task.expected_unchanged or all(not r["changed"] for r in trace)
     if preserved and unchanged and not timed:
         target = "answer.json" if task.category == "compiler-diagnosis" else "subject.py"
@@ -578,7 +599,7 @@ def run_plan(plan, output, approve_agent_runs=False, isolated_host_confirmed=Fal
                             return result
                     if success:
                         break
-            shutil.rmtree(pair_root)
+            remove_tree(pair_root)
             if plan["mode"]=="agent" and plan.get("suite") in ("pilot-v1", "activation-v2"):
                 reason=pilot_stop_reason(result["records"][pair_start:],task.expected_unchanged)
                 if reason:

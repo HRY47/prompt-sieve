@@ -2,12 +2,13 @@
 import copy
 import json
 import os
+import stat
 from pathlib import Path
 
 import pytest
 
 from promptsieve.benchmark.corpus import corpus_hash, fingerprint, tasks
-from promptsieve.benchmark.harness import make_plan, reconcile, run_plan, seed_repository, validate_plan, verify
+from promptsieve.benchmark.harness import make_plan, reconcile, remove_tree, run_plan, seed_repository, validate_plan, verify
 from promptsieve.benchmark.observe import Counter, observation
 from promptsieve.benchmark.probe import hook
 from promptsieve.benchmark.probe import wrapper
@@ -179,6 +180,52 @@ def test_fixture_matrix_export_and_isolation(tmp_path):
     changed=summarize(broken)["codex-wrapper"]
     assert changed["regressions"]==1
     assert changed["both_successful"]==3
+
+
+def test_disposable_repository_cleanup_removes_readonly_git_objects(tmp_path):
+    repo=tmp_path/'repo'
+    seed_repository(tasks()[0],repo)
+    objects=[p for p in (repo/'.git/objects').glob('*/*') if p.is_file()]
+    assert objects
+    for path in objects:
+        path.chmod(stat.S_IRUSR)
+    remove_tree(repo)
+    assert not repo.exists()
+
+
+def test_readonly_cleanup_retries_windows_unlink_failure_on_any_host(tmp_path,monkeypatch):
+    repo=tmp_path/'repo'
+    repo.mkdir()
+    target=repo/'readonly-object'
+    target.write_bytes(b'git object')
+    target.chmod(stat.S_IRUSR)
+    original_unlink=os.unlink
+    blocked=[]
+    def windows_unlink(path,*,dir_fd=None):
+        mode=os.stat(path,dir_fd=dir_fd,follow_symlinks=False).st_mode
+        if stat.S_ISREG(mode) and not mode & stat.S_IWUSR:
+            blocked.append(str(path))
+            raise PermissionError('simulated Windows read-only object')
+        return original_unlink(path,dir_fd=dir_fd)
+    monkeypatch.setattr(os,'unlink',windows_unlink)
+    remove_tree(repo)
+    assert len(blocked)==1 and not repo.exists()
+
+
+@pytest.mark.parametrize('error',[PermissionError('file is locked'),OSError('other cleanup failure')])
+def test_cleanup_propagates_errors_for_writable_files(tmp_path,monkeypatch,error):
+    repo=tmp_path/'repo'
+    repo.mkdir()
+    target=repo/'writable-object'
+    target.write_bytes(b'git object')
+    with monkeypatch.context() as patch:
+        def blocked_unlink(path,*,dir_fd=None):
+            raise error
+        patch.setattr(os,'unlink',blocked_unlink)
+        with pytest.raises(type(error)) as raised:
+            remove_tree(repo)
+        assert raised.value is error
+    assert target.read_bytes()==b'git object'
 
 
 @pytest.mark.skipif(os.name == "nt",reason="live shims require POSIX")
