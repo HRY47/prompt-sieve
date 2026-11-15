@@ -1,0 +1,11 @@
+task,integration,repeat,arm,attempt,success,success_kind,single_exposure_request_proxy_tokens,wall_seconds,harness_cpu_seconds,child_cpu_seconds,sampled_tree_rss_bytes,gpu_vram_bytes,reported_input_tokens,reported_output_tokens,reported_reasoning_tokens,reported_cached_input_tokens,reported_cache_write_tokens,estimated_api_cost_usd,emitted_visible_text_tokens,observed_visible_text_tokens,raw_text_tokens,eligible_outputs,changed_outputs,overhead_seconds
+pilot-junit-summary,codex-wrapper,0,baseline,0,True,fixture_oracle,2963,2.7983927900004346,0.06857640899999995,0.9499999999999997,382410752,,,,,,,,2633,2633,2633,1,0,9.673000022303313e-06
+pilot-junit-summary,codex-wrapper,0,optimized,0,True,fixture_oracle,669,2.819586024000273,0.06256428800000002,0.96,288649216,,,,,,,,424,424,2632,1,1,0.0202984519992242
+pilot-shell-quoting,codex-wrapper,0,baseline,0,True,fixture_oracle,571,2.7842992489995595,0.061184090000000024,0.8900000000000006,288243712,,,,,,,,366,366,366,0,0,1.0612999176373705e-05
+pilot-shell-quoting,codex-wrapper,0,optimized,0,True,fixture_oracle,602,2.821343412000715,0.06244366499999998,0.8899999999999997,288280576,,,,,,,,365,365,365,0,0,0.007735550999314
+pilot-stream-lines,codex-wrapper,0,baseline,0,True,fixture_oracle,2890,2.8555712850002237,0.06360636599999991,0.9699999999999989,382664704,,,,,,,,2570,2570,2570,1,0,1.152500044554472e-05
+pilot-stream-lines,codex-wrapper,0,optimized,0,True,fixture_oracle,594,2.917153564000728,0.06441169300000005,0.9800000000000004,288706560,,,,,,,,359,359,2569,1,1,0.021430834999591752
+pilot-dag-scheduler,codex-wrapper,0,baseline,0,True,fixture_oracle,2765,2.622840641000039,0.05278493800000006,0.8900000000000006,382648320,,,,,,,,2448,2448,2448,1,0,1.07790001493413e-05
+pilot-dag-scheduler,codex-wrapper,0,optimized,0,True,fixture_oracle,590,2.6612141010000414,0.05266941199999997,0.9199999999999999,288788480,,,,,,,,358,358,2447,1,1,0.024531723998734378
+pilot-sqlite-batch,codex-wrapper,0,optimized,0,True,fixture_oracle,611,2.681537616999776,0.052873549999999936,0.9300000000000015,292126720,,,,,,,,367,367,2578,1,1,0.019007245000466355
+pilot-sqlite-batch,codex-wrapper,0,baseline,0,True,fixture_oracle,2908,2.762078523999662,0.05432975200000012,0.9399999999999995,291991552,,,,,,,,2579,2579,2579,1,0,9.948000297299586e-06

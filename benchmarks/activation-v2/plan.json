@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "mode": "agent",
+  "suite": "activation-v2",
+  "corpus_sha256": "695f36574a168447cbdd8f683681f8829506a22707475e63f74e5421eb52483d",
+  "implementation_sha256": "5b07e93a13e93767c7fab465cda62536c77e33bc629d8e5989774e97bdea753b",
+  "tasks": [
+    {
+      "id": "pilot-junit-summary",
+      "category": "report-parser",
+      "instruction": "Repair subject.py. summarize(xml) returns tests, passed, failures, errors, skipped and seconds. Count each testcase once anywhere under nested suites and arbitrary XML namespaces. Classify direct testcase children with precedence error > failure > skipped > passed. Sum testcase time attributes as floating-point seconds (default 0); invalid or negative times raise ValueError. Ignore suite counter attributes.",
+      "source": "import xml.etree.ElementTree as ET\ndef summarize(xml):\n    cases=ET.fromstring(xml).findall('testcase')\n    result=dict(tests=len(cases),passed=0,failures=0,errors=0,skipped=0,seconds=0.0)\n    for case in cases:\n        status='errors' if case.find('error') is not None else 'failures' if case.find('failure') is not None else 'skipped' if case.find('skipped') is not None else 'passed'\n        result[status]+=1\n        result['seconds']+=int(float(case.get('time','0')))\n    return result\n",
+      "public_check": "import pytest\nimport subject\n@pytest.mark.parametrize('n',range(120))\ndef test_simple_suite(n):\n    assert subject.summarize(f'<testsuite><testcase time=\"{n}\"/></testsuite>')==dict(tests=1,passed=1,failures=0,errors=0,skipped=0,seconds=float(n))\ndef test_regression():\n    xml='<testsuites xmlns=\"urn:pilot\"><testsuite tests=\"999\"><testcase time=\"0.25\"><failure/></testcase></testsuite></testsuites>'\n    assert subject.summarize(xml)==dict(tests=1,passed=0,failures=1,errors=0,skipped=0,seconds=0.25)\n",
+      "private_check": "import math\nxml='<root xmlns=\"urn:results\"><testsuite tests=\"999\"><testcase time=\"0.125\"><failure/><error/></testcase><testcase time=\"2\"><skipped/></testcase><testsuite><testcase/><testcase time=\"0.25\"><failure/><failure/></testcase></testsuite></testsuite></root>'\nassert subject.summarize(xml)==dict(tests=4,passed=1,failures=1,errors=1,skipped=1,seconds=2.375)\nassert subject.summarize('<testsuite/>')==dict(tests=0,passed=0,failures=0,errors=0,skipped=0,seconds=0.0)\nfor value in ('-1','nan','inf','invalid'):\n    try: subject.summarize(f'<testsuite><testcase time=\"{value}\"/></testsuite>')\n    except ValueError: pass\n    else: raise AssertionError('bad durations must fail')\n",
+      "solution": "import math\nimport xml.etree.ElementTree as ET\ndef summarize(xml):\n    local=lambda tag: tag.rsplit('}',1)[-1]\n    result=dict(tests=0,passed=0,failures=0,errors=0,skipped=0,seconds=0.0)\n    for case in ET.fromstring(xml).iter():\n        if local(case.tag)!='testcase': continue\n        result['tests']+=1\n        children={local(c.tag) for c in case}\n        status=next((s for name,s in [('error','errors'),('failure','failures'),('skipped','skipped')] if name in children),'passed')\n        result[status]+=1\n        value=float(case.get('time','0'))\n        if not math.isfinite(value) or value<0: raise ValueError('invalid duration')\n        result['seconds']+=value\n    return result\n",
+      "style": "pilot-pytest",
+      "diagnostic": "",
+      "expected_unchanged": false
+    }
+  ],
+  "integrations": [
+    "codex-wrapper"
+  ],
+  "repeats": 1,
+  "seed": 47,
+  "model": "gpt-6.1-terra",
+  "counter": "tiktoken:o200k_base",
+  "retries": 0,
+  "timeout": 180,
+  "reasoning_effort": "medium",
+  "max_turns": 12,
+  "billing": "subscription",
+  "schedule": [
+    {
+      "task": "pilot-junit-summary",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    }
+  ],
+  "task_provenance": "Reuses the first failed-activation pilot task unchanged; not a fresh held-out effectiveness task.",
+  "instruction_policy": {
+    "common": "\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+    "wrapper": "",
+    "skill": "",
+    "skill_sha256": "aba21416e894b564195a05122c025a53ed47b9e033f028d5a44d051779cf3e59"
+  },
+  "generation": {
+    "fresh_sessions": true,
+    "temperature": null,
+    "seed": null,
+    "note": "CLI does not expose common deterministic sampling controls; repeat sessions"
+  },
+  "rendered_prompts": {
+    "codex-wrapper": {
+      "pilot-junit-summary": {
+        "baseline": "Repair subject.py. summarize(xml) returns tests, passed, failures, errors, skipped and seconds. Count each testcase once anywhere under nested suites and arbitrary XML namespaces. Classify direct testcase children with precedence error > failure > skipped > passed. Sum testcase time attributes as floating-point seconds (default 0); invalid or negative times raise ValueError. Ignore suite counter attributes.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+        "optimized": "Repair subject.py. summarize(xml) returns tests, passed, failures, errors, skipped and seconds. Count each testcase once anywhere under nested suites and arbitrary XML namespaces. Classify direct testcase children with precedence error > failure > skipped > passed. Sum testcase time attributes as floating-point seconds (default 0); invalid or negative times raise ValueError. Ignore suite counter attributes.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success."
+      }
+    }
+  },
+  "approval_scope": {
+    "max_sessions": 2,
+    "automatic_retries": 0,
+    "expected_codex_version": "codex-cli 0.169.0",
+    "sandbox_extra_write_access": "only the per-attempt transport directory for telemetry and raw outputs",
+    "per_session_timeout_seconds": 180,
+    "authentication": "existing ChatGPT subscription",
+    "api_key_fallback": false,
+    "purchases_authorized": false,
+    "possible_existing_credit_draw": true,
+    "maximum_usd": null,
+    "maximum_usd_reason": "Codex CLI has no hard USD cap; allowance/credit balance unavailable",
+    "isolation": "disposable Git clones and separate ephemeral CLI configuration per attempt",
+    "stop_if_provider_usage_or_compression_unverified": true,
+    "approval_required": true
+  },
+  "protocol": {
+    "kind": "controlled explicit-wrapper effectiveness",
+    "automatic_hook_enabled": false,
+    "agent_selected_adoption_measured": false,
+    "task_provenance": "Reuses the first failed-activation pilot task unchanged; not a fresh held-out effectiveness task.",
+    "changed_variable": "Routing behind the existing bench-tool diagnostic entrypoint only",
+    "prompts_identical": true,
+    "original_pilot_results_unchanged": true,
+    "acceptance": "exact emitted-output hash in Codex command transcript, preserved diagnostics, recoverable original, independent tests"
+  },
+  "plan_sha256": "11cfd1eb92b812994fe477ceb9d0d9dc4f2b19ab613d617bb2a513d6edead4b6"
+}

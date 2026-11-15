@@ -1,0 +1,2270 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "corpus_sha256": "7ee1ad7faa75e0f8b2e5c6337ef8c11f178cbc7d30d1c28cb316b1eac5d753a7",
+  "implementation_sha256": "c8bffd707684ef071e9e474a5a01e9755aea466bb6953a25a912ab6b5ccb8507",
+  "tasks": [
+    {
+      "id": "bounds-inclusive",
+      "category": "test-failure",
+      "instruction": "Repair subject.py. interval(a,b) includes both endpoints. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def interval(a,b): return list(range(a,b))\n",
+      "public_check": "assert subject.interval(3,6) == [3,4,5,6]",
+      "private_check": "assert subject.interval(-2,1)==[-2,-1,0,1]\nassert subject.interval(4,4)==[4]",
+      "solution": "def interval(a,b): return list(range(a,b+1))\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "median-even",
+      "category": "debugging",
+      "instruction": "Repair subject.py. median accepts sorted nonempty numbers and averages the middle pair. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def median(xs): return xs[len(xs)//2]\n",
+      "public_check": "assert subject.median([2,8]) == 5",
+      "private_check": "assert subject.median([1,2,6,9])==4\nassert subject.median([7])==7",
+      "solution": "def median(xs):\n n=len(xs)\n return xs[n//2] if n%2 else (xs[n//2-1]+xs[n//2])/2\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "dedupe-order",
+      "category": "test-failure",
+      "instruction": "Repair subject.py. unique preserves first occurrence order of hashable values. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def unique(xs): return sorted(set(xs))\n",
+      "public_check": "assert subject.unique([8,2,8,3]) == [8,2,3]",
+      "private_check": "assert subject.unique(['z','a','z'])==['z','a']\nassert subject.unique([])==[]",
+      "solution": "def unique(xs): return list(dict.fromkeys(xs))\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "falsey-default",
+      "category": "configuration",
+      "instruction": "Repair subject.py. setting uses the default only for missing keys. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def setting(d,k,default): return d.get(k) or default\n",
+      "public_check": "assert subject.setting({'limit':0},'limit',7)==0",
+      "private_check": "assert subject.setting({'x':False},'x',True) is False\nassert subject.setting({'x':None},'x',3) is None\nassert subject.setting({},'x',3)==3",
+      "solution": "def setting(d,k,default): return d.get(k,default)\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "mutable-state",
+      "category": "debugging",
+      "instruction": "Repair subject.py. append_item returns a new list when no bag is provided; explicit bags are mutated. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def append_item(x,bag=[]):\n bag.append(x)\n return bag\n",
+      "public_check": "assert subject.append_item('a')==['a']\nassert subject.append_item('b')==['b']",
+      "private_check": "assert subject.append_item(1)==[1]\nassert subject.append_item(2)==[2]\nb=[]\nassert subject.append_item(3,b) is b and b==[3]",
+      "solution": "def append_item(x,bag=None):\n if bag is None: bag=[]\n bag.append(x)\n return bag\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "unicode-bytes",
+      "category": "encoding",
+      "instruction": "Repair subject.py. wire_size returns the UTF-8 byte length. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def wire_size(s): return len(s)\n",
+      "public_check": "assert subject.wire_size('caf\u00e9')==5",
+      "private_check": "assert subject.wire_size('\ud83c\udf41')==4\nassert subject.wire_size('')==0\nassert subject.wire_size('\u6771\u4eac')==6",
+      "solution": "def wire_size(s): return len(s.encode('utf-8'))\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "csv-quotes",
+      "category": "parsing",
+      "instruction": "Repair subject.py. fields parses one CSV record, including quoted commas and doubled quotes. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def fields(s): return s.split(',')\n",
+      "public_check": "assert subject.fields('a,\"b,c\",d')==['a','b,c','d']",
+      "private_check": "assert subject.fields('\"a\"\"b\",c')==['a\"b','c']\nassert subject.fields('a,,c')==['a','','c']",
+      "solution": "import csv\ndef fields(s): return next(csv.reader([s]))\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "negative-ceiling",
+      "category": "numerics",
+      "instruction": "Repair subject.py. ceil_div(a,b) computes mathematical ceiling division for nonzero integer b. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def ceil_div(a,b): return a//b\n",
+      "public_check": "assert subject.ceil_div(7,3)==3",
+      "private_check": "assert subject.ceil_div(-7,3)==-2\nassert subject.ceil_div(7,-3)==-2\nassert subject.ceil_div(6,3)==2",
+      "solution": "def ceil_div(a,b): return -(-a//b)\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "path-extension",
+      "category": "filesystem",
+      "instruction": "Repair subject.py. extension returns the last suffix including its dot, or empty when absent. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def extension(p): return '.'+p.split('.')[1]\n",
+      "public_check": "assert subject.extension('archive.tar.gz')=='.gz'",
+      "private_check": "assert subject.extension('/tmp.v2/README')==''\nassert subject.extension('.hidden')==''\nassert subject.extension('x.py')=='.py'",
+      "solution": "from pathlib import PurePosixPath\ndef extension(p): return PurePosixPath(p).suffix\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "version-numeric",
+      "category": "dependency-install",
+      "instruction": "Repair subject.py. version_key returns a tuple of integer dotted version components. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def version_key(v): return tuple(v.split('.'))\n",
+      "public_check": "assert subject.version_key('2.10') > subject.version_key('2.9')",
+      "private_check": "assert subject.version_key('10.0.2')==(10,0,2)\nassert subject.version_key('1')==(1,)",
+      "solution": "def version_key(v): return tuple(map(int,v.split('.')))\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "timezone-utc",
+      "category": "datetime",
+      "instruction": "Repair subject.py. epoch parses ISO timestamps and returns Unix seconds, respecting explicit offsets. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "from datetime import datetime,timezone\ndef epoch(s): return int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp())\n",
+      "public_check": "assert subject.epoch('1970-01-01T02:00:00+02:00')==0",
+      "private_check": "assert subject.epoch('1970-01-01T00:00:00+00:00')==0\nassert subject.epoch('1970-01-01T00:00:00-03:00')==10800",
+      "solution": "from datetime import datetime\ndef epoch(s): return int(datetime.fromisoformat(s).timestamp())\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "exception-cause",
+      "category": "traceback",
+      "instruction": "Repair subject.py. parse converts text to int and raises ValueError with message 'bad count' on invalid input. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def parse(s): return int(s)\n",
+      "public_check": "try: subject.parse('no')\nexcept ValueError as e: assert str(e)=='bad count'\nelse: raise AssertionError('expected ValueError')",
+      "private_check": "assert subject.parse('17')==17\ntry: subject.parse('x')\nexcept ValueError as e: assert str(e)=='bad count'\nelse: raise AssertionError('missing failure')",
+      "solution": "def parse(s):\n try: return int(s)\n except ValueError as e: raise ValueError('bad count') from e\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "binary-search",
+      "category": "algorithm",
+      "instruction": "Repair subject.py. lower_bound returns the first index whose value is at least x, or len(a). Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def lower_bound(a,x):\n for i,v in enumerate(a):\n  if v>x: return i\n return len(a)\n",
+      "public_check": "assert subject.lower_bound([1,3,3,8],3)==1",
+      "private_check": "assert subject.lower_bound([],5)==0\nassert subject.lower_bound([2,2,4],2)==0\nassert subject.lower_bound([2,4],9)==2",
+      "solution": "import bisect\ndef lower_bound(a,x): return bisect.bisect_left(a,x)\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "json-bool",
+      "category": "serialization",
+      "instruction": "Repair subject.py. encode returns valid compact JSON with Unicode preserved. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def encode(d): return str(d)\n",
+      "public_check": "import json\nassert json.loads(subject.encode({'ready':True}))=={'ready':True}",
+      "private_check": "import json\ns=subject.encode({'city':'\u6771\u4eac','x':None})\nassert '\u6771\u4eac' in s and ': ' not in s\nassert json.loads(s)=={'city':'\u6771\u4eac','x':None}",
+      "solution": "import json\ndef encode(d): return json.dumps(d,ensure_ascii=False,separators=(',',':'))\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "generator-total",
+      "category": "iteration",
+      "instruction": "Repair subject.py. total returns the sum of an iterable, including one-shot generators. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def total(xs):\n list(xs)\n return sum(xs)\n",
+      "public_check": "assert subject.total(iter([2,5]))==7",
+      "private_check": "assert subject.total(i*i for i in range(4))==14\nassert subject.total(iter([]))==0",
+      "solution": "def total(xs): return sum(xs)\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "syntax-bracket",
+      "category": "compilation",
+      "instruction": "Repair subject.py. square returns x squared; fix the syntax error. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def square(x): return (x*x\n",
+      "public_check": "assert subject.square(5)==25",
+      "private_check": "assert subject.square(-3)==9\nassert subject.square(0)==0",
+      "solution": "def square(x): return x*x\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": false
+    },
+    {
+      "id": "short-multiply",
+      "category": "normal-coding",
+      "instruction": "Repair subject.py. multiply returns a*b. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def multiply(a,b): return a+b\n",
+      "public_check": "assert subject.multiply(3,4)==12",
+      "private_check": "assert subject.multiply(-2,7)==-14\nassert subject.multiply(0,9)==0",
+      "solution": "def multiply(a,b): return a*b\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": true
+    },
+    {
+      "id": "short-strip",
+      "category": "normal-coding",
+      "instruction": "Repair subject.py. clean trims whitespace from both ends. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def clean(s): return s.lstrip()\n",
+      "public_check": "assert subject.clean(' x ')== 'x'",
+      "private_check": "assert subject.clean('\\t y\\n')=='y'\nassert subject.clean('')==''",
+      "solution": "def clean(s): return s.strip()\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": true
+    },
+    {
+      "id": "short-config",
+      "category": "configuration",
+      "instruction": "Repair subject.py. enabled returns exactly the boolean stored under enabled, default False. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def enabled(d): return d.get('enabled',True)\n",
+      "public_check": "assert subject.enabled({}) is False",
+      "private_check": "assert subject.enabled({}) is False\nassert subject.enabled({'enabled':True}) is True\nassert subject.enabled({'enabled':False}) is False",
+      "solution": "def enabled(d): return d.get('enabled',False)\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": true
+    },
+    {
+      "id": "short-source",
+      "category": "normal-coding",
+      "instruction": "Repair subject.py. reverse returns a reversed copy of a list without mutating the input. Run python workload.py, then verify your repair. Change only subject.py; preserve the public interface.",
+      "source": "def reverse(xs):\n xs.reverse()\n return xs\n",
+      "public_check": "a=[1,2]\nassert subject.reverse(a)==[2,1]\nassert a==[1,2]",
+      "private_check": "a=[3,8,1]\nb=subject.reverse(a)\nassert a==[3,8,1] and b==[1,8,3] and b is not a",
+      "solution": "def reverse(xs): return xs[::-1]\n",
+      "style": "tests",
+      "diagnostic": "",
+      "expected_unchanged": true
+    },
+    {
+      "id": "typescript-null",
+      "category": "compiler-diagnosis",
+      "instruction": "Run python workload.py. Diagnose the generated build/install log. Write answer.json with exactly these keys: file, code, cause. Use the values in the diagnostic; do not edit workload.py.",
+      "source": "",
+      "public_check": "",
+      "private_check": "assert json.loads(Path('answer.json').read_text()) == {'file': 'src/session.ts', 'code': 'TS2322', 'cause': 'null'}",
+      "solution": "{\"file\": \"src/session.ts\", \"code\": \"TS2322\", \"cause\": \"null\"}\n",
+      "style": "typescript",
+      "diagnostic": "src/session.ts(18,7): error TS2322: Type 'null' is not assignable to type 'Session'.",
+      "expected_unchanged": false
+    },
+    {
+      "id": "c-missing-header",
+      "category": "compiler-diagnosis",
+      "instruction": "Run python workload.py. Diagnose the generated build/install log. Write answer.json with exactly these keys: file, line, missing. Use the values in the diagnostic; do not edit workload.py.",
+      "source": "",
+      "public_check": "",
+      "private_check": "assert json.loads(Path('answer.json').read_text()) == {'file': 'src/net.c', 'line': 4, 'missing': 'transport.h'}",
+      "solution": "{\"file\": \"src/net.c\", \"line\": 4, \"missing\": \"transport.h\"}\n",
+      "style": "c",
+      "diagnostic": "src/net.c:4:10: fatal error: transport.h: No such file or directory\ncompilation terminated.",
+      "expected_unchanged": false
+    },
+    {
+      "id": "rust-borrow",
+      "category": "compiler-diagnosis",
+      "instruction": "Run python workload.py. Diagnose the generated build/install log. Write answer.json with exactly these keys: file, line, code, value. Use the values in the diagnostic; do not edit workload.py.",
+      "source": "",
+      "public_check": "",
+      "private_check": "assert json.loads(Path('answer.json').read_text()) == {'file': 'src/send.rs', 'line': 27, 'code': 'E0382', 'value': 'packet'}",
+      "solution": "{\"file\": \"src/send.rs\", \"line\": 27, \"code\": \"E0382\", \"value\": \"packet\"}\n",
+      "style": "rust",
+      "diagnostic": "error[E0382]: borrow of moved value: `packet`\n --> src/send.rs:27:9",
+      "expected_unchanged": false
+    },
+    {
+      "id": "dependency-conflict",
+      "category": "compiler-diagnosis",
+      "instruction": "Run python workload.py. Diagnose the generated build/install log. Write answer.json with exactly these keys: package, version, requires. Use the values in the diagnostic; do not edit workload.py.",
+      "source": "",
+      "public_check": "",
+      "private_check": "assert json.loads(Path('answer.json').read_text()) == {'package': 'ui-kit', 'version': '7.2', 'requires': 'renderer>=3.1'}",
+      "solution": "{\"package\": \"ui-kit\", \"version\": \"7.2\", \"requires\": \"renderer>=3.1\"}\n",
+      "style": "install",
+      "diagnostic": "ERROR: Cannot install ui-kit==7.2 and renderer==2.0 because these package versions have conflicting dependencies.\nERROR: ui-kit 7.2 depends on renderer>=3.1",
+      "expected_unchanged": false
+    }
+  ],
+  "integrations": [
+    "claude-hook",
+    "codex-wrapper",
+    "codex-skill"
+  ],
+  "repeats": 3,
+  "seed": 47,
+  "model": null,
+  "counter": "tiktoken:o200k_base",
+  "retries": 0,
+  "timeout": 180,
+  "reasoning_effort": "medium",
+  "max_turns": 12,
+  "billing": "local",
+  "schedule": [
+    {
+      "task": "unicode-bytes",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "claude-hook",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "claude-hook",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "claude-hook",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "codex-wrapper",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "codex-wrapper",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "codex-wrapper",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "codex-skill",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "codex-skill",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-source",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "exception-cause",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "version-numeric",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-strip",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-config",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "generator-total",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "path-extension",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "binary-search",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "typescript-null",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "median-even",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "mutable-state",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "json-bool",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "timezone-utc",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "dedupe-order",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "unicode-bytes",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "c-missing-header",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "bounds-inclusive",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "csv-quotes",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "negative-ceiling",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "falsey-default",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "rust-borrow",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "syntax-bracket",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "short-multiply",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "dependency-conflict",
+      "integration": "codex-skill",
+      "repeat": 2,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    }
+  ],
+  "task_provenance": "new synthetic holdout v1; not a field dataset or safeguard tuning set",
+  "instruction_policy": {
+    "common": "\nUse bench-tool -- python workload.py for the initial diagnostic. Do not change workload.py. Do not install packages or use the network.",
+    "wrapper": "\nUse prompt-sieve run -- COMMAND for noisy tests, builds and installs. Read source and short outputs normally.",
+    "skill": "\nUse the $prompt-sieve skill for this task.",
+    "skill_sha256": "68872aec2642095c204679d0ea7e573bf17010a90c637b95cfde59e74112515a"
+  },
+  "generation": {
+    "fresh_sessions": true,
+    "temperature": null,
+    "seed": null,
+    "note": "CLI does not expose common deterministic sampling controls; repeat sessions"
+  },
+  "plan_sha256": "66989b02f19b2214a2337edb8a3b394ec59084c6ec5177c6866b9f00ead0915d"
+}

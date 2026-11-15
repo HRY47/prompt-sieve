@@ -1,0 +1,34 @@
+{
+  "protocol": "activation-v2",
+  "model_sessions_started": 0,
+  "paid_model_api_calls": 0,
+  "provider_usage": null,
+  "actual_billing_evidence": null,
+  "full_suite": {
+    "command": "TIKTOKEN_CACHE_DIR=/tmp/promptsieve-benchmark-tiktoken .venv/bin/python -m pytest -q -p no:cacheprovider --tb=short",
+    "passed": 468,
+    "skipped": 27,
+    "failed": 0,
+    "wall_seconds": 103.27
+  },
+  "earlier_integration_suite": {
+    "passed": 168,
+    "skipped": 2,
+    "failed": 0
+  },
+  "expanded_activation_suite_before_final_catalog_check": {
+    "passed": 37,
+    "failed": 0,
+    "note": "Final full suite also includes the subsequently added local account/catalog check."
+  },
+  "skill_validator": "passed",
+  "local_diagnostic_delivery": "passed",
+  "synthetic_transcript_contract": "passed; not a live model transcript",
+  "local_codex_sandbox": "passed on host; nested failure preserved",
+  "tokenizer_cache_verified_with_socket_creation_disabled": true,
+  "historical_result_files_unchanged": 34,
+  "compression_source_unchanged": true,
+  "live_approval_status": "pending new explicit two-session approval",
+  "plan_sha256": "11cfd1eb92b812994fe477ceb9d0d9dc4f2b19ab613d617bb2a513d6edead4b6",
+  "implementation_sha256": "5b07e93a13e93767c7fab465cda62536c77e33bc629d8e5989774e97bdea753b"
+}

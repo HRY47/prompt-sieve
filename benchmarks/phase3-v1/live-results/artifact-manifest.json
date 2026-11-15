@@ -1,0 +1,23 @@
+{
+  "approved_plan_sha256": "346d0f5e5ba627f1757cb536dfa06f5a6ecab9a7a2a3bc5e398db1e4f3669b39",
+  "sessions_started": 24,
+  "files": {
+    "execution-ledger.json": "e616600a23d51517180a4a7d9b83cc655680a99e561d5359e2b674257185c41e",
+    "harness-report.md": "dce6a57eb60cf2c5e6aaafcfd0ea7de0ef26e4a362d5a900fd4701e04f67d443",
+    "model-visible-evidence.json": "e1122814f5a1f2bf5b1f3b98a1dca54aa28607b9d6f6a5c665907f591a643a45",
+    "per-output.csv": "cdb33173aeee9b5eec2e378d729890d34ea17d9c044436f3bdbe3b7548b8d35f",
+    "per-pair.csv": "52d466c683cccffa3248457bda20a4191f1fc10f42eafdcc9a7493d970bdffa6",
+    "per-session.csv": "de89e9db7e192549afc7b0fae11bd7a827802d27ebb0b986844a02370221551d",
+    "pilot-summary.json": "719b9c3c51c441ce87d0fa0b746ebc2acc8d1a930f3c8172ae0100c2d084395a",
+    "plan.json": "4fe356c4f585f144713327e902c909c7b4b8849f7a8e813364536908ea919c08",
+    "planned-slots.json": "ee88c13a8ee399f4db4793484516de25c579bf155cf7eb8e12e015ff5812e345",
+    "provider-usage.json": "8c6eedf611efb5d09b71cc503eaede280dc7c2bc10e4c86405557fc02178158b",
+    "report.md": "615e801fbe0158ec0d31b5f5e74a69769a727bec08c8085d915a1418192f49b3",
+    "reporting-notes.json": "11f14391a815b5197fce7cf28b4600346e520a86af40d20a506b9b6153936a44",
+    "results.json": "53f55ffef020be785357a2339d92757615d54f090c46a758b4b09dfb336cd1d6",
+    "summary.json": "7c49c4fcb7b6439797f40dc6308fa0c175e66cd7e0c362aeb6ef84c34b0cfc2c",
+    "verification.json": "4cc0f335e494cb70e948fffa1eb9c9bc7e10534cda80b2fd73cb2d8442204ac8",
+    "warnings.json": "ba96cbd2d109377dfb1344f591856b923632c895e1783da5d197c743406b39ea"
+  },
+  "exporter_sha256": "1af591da7cc399eb6a96b22e5d63ac5f26aa87b9a31d1b88415b052769bb80f7"
+}

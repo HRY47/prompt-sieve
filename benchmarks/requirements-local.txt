@@ -1,0 +1,6 @@
+# Direct dependencies used for the checked-in Linux/Python 3.12 fixture run.
+# Run from the repository root; install the current source in editable mode.
+-e .[dev]
+pytest==9.2.0
+tiktoken==0.14.0
+psutil==7.2.2

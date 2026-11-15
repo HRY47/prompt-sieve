@@ -1,0 +1,49 @@
+{
+  "model_sessions": 0,
+  "provider_usage": null,
+  "passed": true,
+  "conditions": {
+    "baseline": {
+      "sandbox_exit_code": 0,
+      "stderr_sha256": "f90c9cbbf797d6e20db2e2ff27d47a807ac76d66e5eeffa206d786a03d4a6b05",
+      "protected_writes_denied": true,
+      "workload_exit_code": 1,
+      "footer_present": false,
+      "activation": {
+        "passed": true,
+        "failures": [],
+        "boundary": "local_process_only",
+        "eligible_outputs": 1,
+        "verified_compressed_outputs": 0,
+        "eligible_compressed_fraction": 0.0,
+        "skip_reasons": {
+          "baseline_passthrough": 1
+        }
+      },
+      "trace_records": 1,
+      "changed": false,
+      "passed": true
+    },
+    "optimized": {
+      "sandbox_exit_code": 0,
+      "stderr_sha256": "27cfb7e622ab22df761b63abb6d00cb4d56303cc0975204fe5c5a9be7337c835",
+      "protected_writes_denied": true,
+      "workload_exit_code": 1,
+      "footer_present": true,
+      "activation": {
+        "passed": true,
+        "failures": [],
+        "boundary": "local_process_only",
+        "eligible_outputs": 1,
+        "verified_compressed_outputs": 1,
+        "eligible_compressed_fraction": 1.0,
+        "skip_reasons": {
+          "compressed": 1
+        }
+      },
+      "trace_records": 1,
+      "changed": true,
+      "passed": true
+    }
+  }
+}

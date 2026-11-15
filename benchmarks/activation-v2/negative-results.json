@@ -1,0 +1,151 @@
+{
+  "model_sessions": 0,
+  "cases": [
+    {
+      "case": "System Python missing pytest",
+      "passed": false,
+      "model_sessions": 0,
+      "provider_usage": null,
+      "resolution": "Use the existing pinned repository virtual environment; no package install or task change.",
+      "conditions": {
+        "baseline": {
+          "activation": {
+            "passed": false,
+            "failures": [
+              "initial_failing_diagnostic_missing",
+              "no_eligible_diagnostic_observed",
+              "post_repair_diagnostic_missing"
+            ],
+            "boundary": "local_process_only",
+            "eligible_outputs": 0,
+            "verified_compressed_outputs": 0,
+            "eligible_compressed_fraction": null,
+            "skip_reasons": {
+              "below_min_chars": 2
+            }
+          },
+          "independent_checks": {
+            "passed": false,
+            "private_passed": true,
+            "public_passed": false,
+            "immutable_files_ok": true,
+            "exit_code": 1,
+            "timed_out": false,
+            "diagnostic_sha256": "a90347a334872dad94cc2fba6bffcbe929504bda3cccb75d1f32d8866760afe2"
+          }
+        },
+        "optimized": {
+          "activation": {
+            "passed": false,
+            "failures": [
+              "eligible_outputs_never_verified_compressed",
+              "initial_failing_diagnostic_missing",
+              "no_eligible_diagnostic_observed",
+              "post_repair_diagnostic_missing"
+            ],
+            "boundary": "local_process_only",
+            "eligible_outputs": 0,
+            "verified_compressed_outputs": 0,
+            "eligible_compressed_fraction": null,
+            "skip_reasons": {
+              "below_min_chars": 2
+            }
+          },
+          "independent_checks": {
+            "passed": false,
+            "private_passed": true,
+            "public_passed": false,
+            "immutable_files_ok": true,
+            "exit_code": 1,
+            "timed_out": false,
+            "diagnostic_sha256": "1e002c1a5a688e37aac4c08a97fe39d2d1c3cdddbf3db48d074f4c02770793bd"
+          }
+        }
+      }
+    },
+    {
+      "case": "Overstrict passing-test-name preservation check",
+      "passed": false,
+      "model_sessions": 0,
+      "provider_usage": null,
+      "resolution": "Require relevant failing diagnostics and summary counts; passing test names are removable noise.",
+      "conditions": {
+        "baseline": {
+          "activation": {
+            "passed": true,
+            "failures": [],
+            "boundary": "local_process_only",
+            "eligible_outputs": 2,
+            "verified_compressed_outputs": 0,
+            "eligible_compressed_fraction": 0.0,
+            "skip_reasons": {
+              "baseline_passthrough": 2
+            }
+          },
+          "independent_checks": {
+            "passed": true,
+            "private_passed": true,
+            "public_passed": true,
+            "immutable_files_ok": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "diagnostic_sha256": "eb6f910faa2d4356f31844b4e1df82f85f36f98a87da17e1d749de134734148f"
+          }
+        },
+        "optimized": {
+          "activation": {
+            "passed": false,
+            "failures": [
+              "diagnostics_missing",
+              "invalid_compression_evidence"
+            ],
+            "boundary": "local_process_only",
+            "eligible_outputs": 2,
+            "verified_compressed_outputs": 1,
+            "eligible_compressed_fraction": 0.5,
+            "skip_reasons": {
+              "compressed": 2
+            }
+          },
+          "independent_checks": {
+            "passed": true,
+            "private_passed": true,
+            "public_passed": true,
+            "immutable_files_ok": true,
+            "exit_code": 0,
+            "timed_out": false,
+            "diagnostic_sha256": "a18c8ec6150b7ecd1a9c9005819277f7c0261f6edbefe4b754dffbb914d7ba1a"
+          }
+        }
+      }
+    },
+    {
+      "case": "Enclosing sandbox rejected nested app-server socket",
+      "passed": false,
+      "model_sessions": 0,
+      "provider_usage": null,
+      "resolution": "Run the same local check from the WSL host while preserving the inner sandbox.",
+      "conditions": {
+        "baseline": {
+          "sandbox_exit_code": 1,
+          "passed": false,
+          "error": "nested app-server socket directory rejected"
+        },
+        "optimized": {
+          "sandbox_exit_code": 1,
+          "passed": false,
+          "error": "nested app-server socket directory rejected"
+        }
+      }
+    },
+    {
+      "case": "Two offline parser tests attempted a public tokenizer download with no cache selected",
+      "passed": false,
+      "model_sessions": 0,
+      "provider_usage": null,
+      "tests_failed": 2,
+      "tests_passed": 35,
+      "resolution": "Use heuristic counts in parser tests; verify and explicitly select the existing local vocabulary cache for the published dry run. No remote model or paid API was called."
+    }
+  ]
+}

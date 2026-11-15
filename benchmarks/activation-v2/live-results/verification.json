@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "independent_checks": {
+      "passed": true,
+      "private_passed": true,
+      "public_passed": true,
+      "immutable_files_ok": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "diagnostic_sha256": "e02970b836240a00771cbb39bc7bfacf9ca534cabc15880689981a0c4d7fc533"
+    },
+    "final_activation_audit": {
+      "passed": true,
+      "failures": [],
+      "boundary": "Codex_command_transcript",
+      "eligible_outputs": 2,
+      "verified_compressed_outputs": 0,
+      "eligible_compressed_fraction": 0.0,
+      "skip_reasons": {
+        "baseline_passthrough": 2
+      }
+    },
+    "command_output_count": 3,
+    "ineligible_reason": "below_min_chars",
+    "final_subject_sha256": "999ed54989d7d9cd8d068e6d85e1694bf79c75e95204536005b865be6d2b5e31"
+  },
+  "optimized": {
+    "independent_checks": {
+      "passed": true,
+      "private_passed": true,
+      "public_passed": true,
+      "immutable_files_ok": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "diagnostic_sha256": "eb6f910faa2d4356f31844b4e1df82f85f36f98a87da17e1d749de134734148f"
+    },
+    "final_activation_audit": {
+      "passed": true,
+      "failures": [],
+      "boundary": "Codex_command_transcript",
+      "eligible_outputs": 2,
+      "verified_compressed_outputs": 2,
+      "eligible_compressed_fraction": 1.0,
+      "skip_reasons": {
+        "compressed": 2
+      }
+    },
+    "command_output_count": 6,
+    "ineligible_reason": "below_min_chars",
+    "final_subject_sha256": "cd14ec73fb442b7b914b0501910bf503b6539bb8db259d36cef3a9399f7c9a6b"
+  }
+}

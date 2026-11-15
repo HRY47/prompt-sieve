@@ -1,0 +1,56 @@
+{
+  "mode": "offline fault injections; not actual coding-agent outcomes",
+  "model_sessions_started": 0,
+  "provider_usage": null,
+  "cases": [
+    {
+      "case": "absent telemetry",
+      "correctly_rejected": true,
+      "failures": [
+        "initial_or_post_edit_diagnostic_missing",
+        "no_eligible_diagnostic"
+      ]
+    },
+    {
+      "case": "missing model-visible evidence",
+      "correctly_rejected": true,
+      "failures": [
+        "compression_or_raw_recovery_unverified",
+        "diagnostics_lost",
+        "eligible_outputs_never_verified_compressed",
+        "exact_model_visible_output_missing",
+        "initial_task_diagnostic_missing",
+        "success_summary_missing"
+      ]
+    },
+    {
+      "case": "unrecoverable original",
+      "correctly_rejected": true,
+      "failures": [
+        "compression_or_raw_recovery_unverified",
+        "eligible_outputs_never_verified_compressed"
+      ]
+    },
+    {
+      "case": "unwrapped eligible diagnostic",
+      "correctly_rejected": true,
+      "failures": [
+        "eligible_output_bypassed_delivery"
+      ]
+    },
+    {
+      "case": "storage fallback",
+      "correctly_rejected": true,
+      "failures": [
+        "compression_or_raw_recovery_unverified",
+        "fallback_or_execution_error"
+      ]
+    }
+  ],
+  "reporting_regression": {
+    "initial_test_result": "1 failed, 15 passed",
+    "defect": "Bootstrap could produce a partial provider-usage interval when usage was missing.",
+    "fix": "Require all scheduled usage before producing the provider interval; retain task clusters and mark missing intervals null.",
+    "verified": "focused suite 16 passed; final full suite 484 passed, 27 skipped"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "arm": "baseline",
+    "count": 1,
+    "stderr_sha256": "15d6eb94756b34ae2e8a2a1aecbdc37efc02fe3f6f0eac65ed5421950c4261fe",
+    "classification": "known temporary CODEX_HOME helper-alias warning",
+    "billing_warning": false,
+    "effect": "relative diagnostic launcher used successfully; no fallback"
+  },
+  {
+    "arm": "optimized",
+    "count": 1,
+    "stderr_sha256": "3dbe4af8e994c542c9c031b6776ed12e58b24e149355b77feffc2b7961829aea",
+    "classification": "known temporary CODEX_HOME helper-alias warning",
+    "billing_warning": false,
+    "effect": "relative diagnostic launcher used successfully; no fallback"
+  }
+]

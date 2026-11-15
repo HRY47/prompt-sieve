@@ -1,0 +1,18 @@
+{
+  "approved_plan_sha256": "c7544af608e2db20849c9cd037144a9b3387d6d3a091abe4bcd761effe07030c",
+  "supervisor_sha256": "e248667038894e289ba3bc52b6c07efaf9087b1a7beaaf6a812ba28b9aec0283",
+  "user_approval": "explicit ten-session approval in conversation",
+  "source_changes": false,
+  "stop_checks": "per event and after each attempt, before next session",
+  "required_usage": [
+    "input_tokens",
+    "output_tokens",
+    "cached_input_tokens"
+  ],
+  "retry_policy": "zero harness retries/relaunches; terminate first reported retry/error",
+  "builtin_provider_retry_override": "read-only config test rejected reserved-provider overrides; no custom provider substituted",
+  "monetary_cap": null,
+  "api_key_fallback": false,
+  "purchases": false,
+  "claude_sessions": 0
+}

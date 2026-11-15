@@ -1,0 +1,57 @@
+[
+  {
+    "task": "pilot-dag-scheduler",
+    "initial_revision": "e8441d63a5b016b01545e37c1969d0037af46106",
+    "baseline_revision": "e8441d63a5b016b01545e37c1969d0037af46106",
+    "optimized_revision": "e8441d63a5b016b01545e37c1969d0037af46106",
+    "initial_files_sha256": "7ca3aad146377152f3a6e916eb78a92c5de20645138b50196b2494f5c52ce1c8",
+    "identical_initial_state": true,
+    "baseline_precondition_failed": true,
+    "optimized_precondition_failed": true,
+    "independent_criteria": "Deterministic dependency order; missing nodes, duplicate edges, cycles; independent permutation oracle."
+  },
+  {
+    "task": "pilot-stream-lines",
+    "initial_revision": "ed2a03125a04be356a769106f75acca6d8d829dd",
+    "baseline_revision": "ed2a03125a04be356a769106f75acca6d8d829dd",
+    "optimized_revision": "ed2a03125a04be356a769106f75acca6d8d829dd",
+    "initial_files_sha256": "2c17b6162e915f54d007ba99e94b631e77ed06481836fc43a4acc68e3805fc1e",
+    "identical_initial_state": true,
+    "baseline_precondition_failed": true,
+    "optimized_precondition_failed": true,
+    "independent_criteria": "UTF-8 and CRLF across every chunk boundary; empty/trailing lines and invalid bytes."
+  },
+  {
+    "task": "pilot-sqlite-batch",
+    "initial_revision": "ed671f3a575d52685f2ba81571a7847c3bb04a4b",
+    "baseline_revision": "ed671f3a575d52685f2ba81571a7847c3bb04a4b",
+    "optimized_revision": "ed671f3a575d52685f2ba81571a7847c3bb04a4b",
+    "initial_files_sha256": "d88f381e32a04e25a12d04d76147fe05e03e3676bd639b6073ec996219e79c2d",
+    "identical_initial_state": true,
+    "baseline_precondition_failed": true,
+    "optimized_precondition_failed": true,
+    "independent_criteria": "Rollback on partial failure; missing products, duplicate updates, and outer-transaction preservation."
+  },
+  {
+    "task": "pilot-junit-summary",
+    "initial_revision": "fdc5f2f299bd69dcabfc0e40c69dd617e42f169c",
+    "baseline_revision": "fdc5f2f299bd69dcabfc0e40c69dd617e42f169c",
+    "optimized_revision": "fdc5f2f299bd69dcabfc0e40c69dd617e42f169c",
+    "initial_files_sha256": "94c1f9775c6d2ad3e6098b80c1b76913e5603e584e7f86257600a50b01039642",
+    "identical_initial_state": true,
+    "baseline_precondition_failed": true,
+    "optimized_precondition_failed": true,
+    "independent_criteria": "Nested/namespaced XML, status precedence, fractional duration, and invalid duration rejection."
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "initial_revision": "040e8f33bda549dc45bbbbac5709ed876513a4a3",
+    "baseline_revision": "040e8f33bda549dc45bbbbac5709ed876513a4a3",
+    "optimized_revision": "040e8f33bda549dc45bbbbac5709ed876513a4a3",
+    "initial_files_sha256": "7ab2bddba3f1eab83ad3f4a484d419e5d15e42885d824175307a4e54491c9396",
+    "identical_initial_state": true,
+    "baseline_precondition_failed": true,
+    "optimized_precondition_failed": true,
+    "independent_criteria": "POSIX quoting roundtrips over seeded adversarial argument strings; short-output pass-through control."
+  }
+]

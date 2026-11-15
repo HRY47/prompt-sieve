@@ -1,0 +1,88 @@
+{
+  "codex-wrapper": {
+    "pairs": 5,
+    "unique_tasks": 5,
+    "regressions": 0,
+    "improvements": 0,
+    "both_failed": 0,
+    "both_successful": 5,
+    "baseline": {
+      "successes": 5,
+      "success_rate": 1.0,
+      "total_wall_seconds": 13.823182488999919,
+      "mean_wall_seconds": 2.7646364977999838,
+      "total_overhead_seconds": 5.2538000090862624e-05,
+      "retries": 0,
+      "visible_text_tokens": 10596,
+      "single_exposure_request_proxy_tokens": 12097,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 5,
+      "eligible_outputs": 4,
+      "changed_outputs": 0,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "disabled": 5
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "optimized": {
+      "successes": 5,
+      "success_rate": 1.0,
+      "total_wall_seconds": 13.900834718001533,
+      "mean_wall_seconds": 2.7801669436003067,
+      "total_overhead_seconds": 0.09300380699733068,
+      "retries": 0,
+      "visible_text_tokens": 1873,
+      "single_exposure_request_proxy_tokens": 3066,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 5,
+      "eligible_outputs": 4,
+      "changed_outputs": 4,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "below_min_chars": 1
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "observed_text_savings_fraction": 0.8232351830879577,
+    "successful_pairs_text_savings_fraction": 0.8232351830879577,
+    "single_exposure_request_proxy_savings_fraction": 0.7465487310903529,
+    "reported_input_savings_fraction": null,
+    "reported_output_savings_fraction": null,
+    "estimated_api_cost_savings_fraction": null,
+    "successful_optimizations": 4,
+    "eligible_compression_fraction": 1.0,
+    "eligible_model_visible_compression_fraction": null,
+    "task_cluster_bootstrap_95ci": {
+      "text_savings": [
+        0.7011093502377179,
+        0.857994664992939
+      ],
+      "mean_latency_delta_seconds": [
+        -0.03641120539996336,
+        0.04859684680050123
+      ],
+      "success_rate_delta": [
+        0.0,
+        0.0
+      ],
+      "reported_input_savings": null
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "approved_plan_sha256": "346d0f5e5ba627f1757cb536dfa06f5a6ecab9a7a2a3bc5e398db1e4f3669b39",
+  "maximum_sessions": 24,
+  "attempts": [
+    {
+      "index": 1,
+      "task": "pilot-sqlite-batch",
+      "repeat": 0,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:29:33.264413+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 21.31753926500096
+    },
+    {
+      "index": 2,
+      "task": "pilot-sqlite-batch",
+      "repeat": 0,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:29:56.350428+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 19.989700292000634
+    },
+    {
+      "index": 3,
+      "task": "pilot-stream-lines",
+      "repeat": 0,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:30:18.083298+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 22.584578321999288
+    },
+    {
+      "index": 4,
+      "task": "pilot-stream-lines",
+      "repeat": 0,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:30:42.247117+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 18.692094133000865
+    },
+    {
+      "index": 5,
+      "task": "phase3-byte-ranges",
+      "repeat": 0,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:31:02.633068+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 27.004009058999145
+    },
+    {
+      "index": 6,
+      "task": "phase3-byte-ranges",
+      "repeat": 0,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:31:31.282897+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 25.29279759900055
+    },
+    {
+      "index": 7,
+      "task": "pilot-dag-scheduler",
+      "repeat": 0,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:31:58.225777+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 20.29795089199979
+    },
+    {
+      "index": 8,
+      "task": "pilot-dag-scheduler",
+      "repeat": 0,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:32:19.942733+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 22.51551615199969
+    },
+    {
+      "index": 9,
+      "task": "phase3-compile-names",
+      "repeat": 0,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:32:43.644231+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 16.64273040399894
+    },
+    {
+      "index": 10,
+      "task": "phase3-compile-names",
+      "repeat": 0,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:33:01.986032+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 15.98949692899987
+    },
+    {
+      "index": 11,
+      "task": "pilot-shell-quoting",
+      "repeat": 0,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:33:19.759082+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 23.451066645999163
+    },
+    {
+      "index": 12,
+      "task": "pilot-shell-quoting",
+      "repeat": 0,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:33:44.451118+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 19.70492341299905
+    },
+    {
+      "index": 13,
+      "task": "phase3-compile-names",
+      "repeat": 1,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:34:06.004619+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 21.832360783000695
+    },
+    {
+      "index": 14,
+      "task": "phase3-compile-names",
+      "repeat": 1,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:34:29.454358+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 18.787744577999547
+    },
+    {
+      "index": 15,
+      "task": "pilot-stream-lines",
+      "repeat": 1,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:34:49.655389+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 21.232271109000067
+    },
+    {
+      "index": 16,
+      "task": "pilot-stream-lines",
+      "repeat": 1,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:35:13.019657+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 19.588421833999746
+    },
+    {
+      "index": 17,
+      "task": "phase3-byte-ranges",
+      "repeat": 1,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:35:34.385956+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 25.93632310999965
+    },
+    {
+      "index": 18,
+      "task": "phase3-byte-ranges",
+      "repeat": 1,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:36:01.975910+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 29.591288231000362
+    },
+    {
+      "index": 19,
+      "task": "pilot-dag-scheduler",
+      "repeat": 1,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:36:33.254092+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 22.91796277100002
+    },
+    {
+      "index": 20,
+      "task": "pilot-dag-scheduler",
+      "repeat": 1,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:36:57.935452+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 21.656643595999412
+    },
+    {
+      "index": 21,
+      "task": "pilot-sqlite-batch",
+      "repeat": 1,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:37:21.462918+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 22.082367326998792
+    },
+    {
+      "index": 22,
+      "task": "pilot-sqlite-batch",
+      "repeat": 1,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:37:45.775174+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 20.277978064999843
+    },
+    {
+      "index": 23,
+      "task": "pilot-shell-quoting",
+      "repeat": 1,
+      "arm": "optimized",
+      "started_utc": "2026-11-15T07:38:07.853886+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 16.989564934001464
+    },
+    {
+      "index": 24,
+      "task": "pilot-shell-quoting",
+      "repeat": 1,
+      "arm": "baseline",
+      "started_utc": "2026-11-15T07:38:26.373122+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 17.841513493000093
+    }
+  ],
+  "stop_reason": null
+}

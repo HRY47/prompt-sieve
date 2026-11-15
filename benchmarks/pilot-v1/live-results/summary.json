@@ -1,0 +1,81 @@
+{
+  "codex-wrapper": {
+    "pairs": 1,
+    "unique_tasks": 1,
+    "regressions": 0,
+    "improvements": 0,
+    "both_failed": 0,
+    "both_successful": 1,
+    "baseline": {
+      "successes": 1,
+      "success_rate": 1.0,
+      "total_wall_seconds": 22.694275683999876,
+      "mean_wall_seconds": 22.694275683999876,
+      "total_overhead_seconds": 2.1385000763984863e-05,
+      "retries": 0,
+      "visible_text_tokens": 5182,
+      "single_exposure_request_proxy_tokens": null,
+      "reported_usage": {
+        "input_tokens": 58025,
+        "output_tokens": 597,
+        "reasoning_tokens": 27,
+        "cached_input_tokens": 51456,
+        "cache_write_tokens": 0
+      },
+      "estimated_api_cost_usd": 0.0121268,
+      "estimated_api_cost_per_success_usd": 0.0121268,
+      "observed_outputs": 3,
+      "eligible_outputs": 2,
+      "changed_outputs": 0,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "disabled": 2,
+        "below_min_chars": 1
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "optimized": {
+      "successes": 1,
+      "success_rate": 1.0,
+      "total_wall_seconds": 22.249474665999514,
+      "mean_wall_seconds": 22.249474665999514,
+      "total_overhead_seconds": 2.518199926271336e-05,
+      "retries": 0,
+      "visible_text_tokens": 5180,
+      "single_exposure_request_proxy_tokens": null,
+      "reported_usage": {
+        "input_tokens": 58045,
+        "output_tokens": 586,
+        "reasoning_tokens": 23,
+        "cached_input_tokens": 51456,
+        "cache_write_tokens": 0
+      },
+      "estimated_api_cost_usd": 0.0120918,
+      "estimated_api_cost_per_success_usd": 0.0120918,
+      "observed_outputs": 3,
+      "eligible_outputs": 2,
+      "changed_outputs": 0,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "disabled": 2,
+        "below_min_chars": 1
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "observed_text_savings_fraction": 0.0003859513701273132,
+    "successful_pairs_text_savings_fraction": 0.0003859513701273132,
+    "single_exposure_request_proxy_savings_fraction": null,
+    "reported_input_savings_fraction": -0.00034467901766488396,
+    "reported_output_savings_fraction": 0.018425460636515956,
+    "estimated_api_cost_savings_fraction": 0.002886169475871614,
+    "successful_optimizations": 0,
+    "eligible_compression_fraction": 0.0,
+    "eligible_model_visible_compression_fraction": 0.0,
+    "task_cluster_bootstrap_95ci": {
+      "text_savings": null,
+      "mean_latency_delta_seconds": null,
+      "success_rate_delta": null,
+      "reported_input_savings": null
+    }
+  }
+}

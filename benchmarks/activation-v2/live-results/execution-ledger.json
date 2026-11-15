@@ -1,0 +1,21 @@
+{
+  "plan_sha256": "11cfd1eb92b812994fe477ceb9d0d9dc4f2b19ab613d617bb2a513d6edead4b6",
+  "maximum_sessions": 2,
+  "attempts": [
+    {
+      "index": 1,
+      "started_utc": "2026-11-15T01:49:52.947478+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 24.16261653700076
+    },
+    {
+      "index": 2,
+      "started_utc": "2026-11-15T01:50:18.283778+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 22.53224369000054
+    }
+  ],
+  "stop_reason": null
+}

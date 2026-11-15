@@ -1,0 +1,27 @@
+{
+  "model_sessions": 0,
+  "provider_usage": null,
+  "passed": true,
+  "conditions": {
+    "baseline": {
+      "sandbox_exit_code": 0,
+      "stderr_sha256": "de39edb0f5fe6c322bf517c17c636095bf8fbe27d2cccbdd3be78ec834571e76",
+      "protected_writes_denied": true,
+      "workload_exit_code": 1,
+      "footer_present": false,
+      "trace_records": 1,
+      "changed": false,
+      "passed": true
+    },
+    "optimized": {
+      "sandbox_exit_code": 0,
+      "stderr_sha256": "a1970f5b23000f28a937299559fc04029d33826c21a2cf89c2bc1ad84a800bb4",
+      "protected_writes_denied": true,
+      "workload_exit_code": 1,
+      "footer_present": true,
+      "trace_records": 1,
+      "changed": true,
+      "passed": true
+    }
+  }
+}

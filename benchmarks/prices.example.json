@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "unit": "per_1000000_tokens",
+  "retrieved_on": "2026-11-14",
+  "assumptions": [
+    "Example snapshot; reverify model availability, standard service tier, context tier and prices before running.",
+    "First-party global API list prices, excluding tax, tools, hosting, negotiated discounts and subscription fees.",
+    "Cache TTL assumptions are explicit per model; unsupported or missing pricing categories produce null costs.",
+    "A price estimate is not billing evidence. Reasoning is already included in output tokens."
+  ],
+  "models": {
+    "gpt-6.1-terra": {
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "service_tier": "standard",
+      "input": 2.0,
+      "cached_input": 0.1,
+      "output": 10.0,
+      "cache_write_30m": 2.5,
+      "cache_write_12h": 5.0,
+      "missing_cache_write_is_zero": false
+    },
+    "claude-sonnet-4-6": {
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "service_tier": "standard",
+      "input": 3.0,
+      "cached_input": 0.3,
+      "output": 15.0,
+      "cache_write_5m": 3.75,
+      "cache_write_1h": 6.0
+    }
+  }
+}

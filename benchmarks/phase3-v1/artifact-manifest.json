@@ -1,0 +1,20 @@
+{
+  "plan_sha256": "346d0f5e5ba627f1757cb536dfa06f5a6ecab9a7a2a3bc5e398db1e4f3669b39",
+  "live_sessions_started": 0,
+  "preserved_files_verified": 109,
+  "files": {
+    "README.md": "7ecadcd1ee7b4f46b3b1145ee69f87ecbaad83e1eeac00cd88020710b379c494",
+    "negative-cases.json": "c66474bcf9de0b0580d146e63031c9fd27288d39c21cc279a9f19ef28b49e1a4",
+    "offline/per-pair.csv": "ba9e613eee913f791aac8700838b45e893032f25e4f26a382c81edab5a964bfb",
+    "offline/per-session.csv": "6c38e90a824f8b3b935688b05b7e1183aaa9373a0b901eb336a0711c508de981",
+    "offline/report.md": "95c89571ebf8820051b41a4b14a9ea5adc11c3ac227801e361da6efe675eea1d",
+    "offline/results.json": "8291b901f5d66a88dadabb6e0cce8d6205c83e6a9b8b9cd3860515ee01dded16",
+    "offline/summary.json": "40ca4e6fc3b1bcc25f87430355a3d8d493c031fd5d7a3fcb9a5fa4404b19d976",
+    "plan.json": "4fe356c4f585f144713327e902c909c7b4b8849f7a8e813364536908ea919c08",
+    "preservation.json": "c4f42799f33e1d9e612c68570423c924142fde328f7df6607bda1a9384b27a3f",
+    "readiness.json": "d59e7bbaedc8659ccddea28b9ac0a8b3b758b6f3e914a7023d308e1e10b7fbb7",
+    "report.md": "d71a197ec3d475ed39f2bae8395e6c05cc4b8ee6d5eb8a01f39256a59b6bf9c3",
+    "sandbox.json": "9a33521b02ed56116e8a9de4c867db790cde3648e3c29b61ff8c1dbb3e363195",
+    "validation.json": "156f6b3672825626d134cbdf2b132de53432db096c0fa940445cbaafb9a211e3"
+  }
+}

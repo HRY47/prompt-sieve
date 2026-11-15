@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-14",
+  "model_sessions_started": 0,
+  "api_generation_requests": 0,
+  "authentication_server_validated_by_model_call": false,
+  "codex": {
+    "environment": "WSL POSIX",
+    "version": "0.169.0",
+    "installed": true,
+    "authentication": "ChatGPT",
+    "subscription": "Plus",
+    "authentication_evidence": "codex login status reported Logged in using ChatGPT; local ID-token plan claim read offline",
+    "api_key_environment_present": false,
+    "chosen_model": "gpt-6.1-terra",
+    "chosen_model_in_cached_catalog": true,
+    "chosen_reasoning_effort": "medium",
+    "chosen_effort_in_cached_catalog": true,
+    "prompt_sieve_user_skill_present": false,
+    "prompt_sieve_global_path_command_present": false,
+    "prompt_sieve_pilot_transport": "project-local source-backed explicit wrapper; checked in offline dry run",
+    "model_visible_activation": "pending live approval and transcript evidence"
+  },
+  "claude_windows": {
+    "environment": "Windows native executable outside WSL PATH",
+    "version": "2.1.241",
+    "installed": true,
+    "logged_in_reported": true,
+    "authentication": "claude.ai / firstParty",
+    "subscription": "Pro",
+    "authentication_evidence": "native claude auth status JSON, restricted to loggedIn/authMethod/apiProvider/subscriptionType",
+    "prompt_sieve_plugin_installed": false,
+    "prompt_sieve_plugin_enabled": false,
+    "posix_harness_compatible": false,
+    "read_only_checks_required_wsl_interop_escalation": true,
+    "sessions_proposed": 0,
+    "model_visible_activation": "not active; native host integration deferred"
+  },
+  "promptsieve": {
+    "checkout_source_version": "0.2.0",
+    "existing_distribution_metadata_version": "0.1.1",
+    "pilot_uses_fingerprinted_checkout": true,
+    "global_installation_modified": false
+  },
+  "local_models": {
+    "ollama_executable_found": false,
+    "lm_studio_cli_found": false,
+    "standard_model_stores_found": false,
+    "working_free_local_agent_endpoint_verified": false,
+    "docker_usable_in_this_wsl_distro": false,
+    "scope": "checked common executables and model directories, not every private path"
+  },
+  "billing": {
+    "method_proposed": "existing ChatGPT Plus subscription login",
+    "api_key_fallback_authorized": false,
+    "purchases_or_topups_authorized": false,
+    "remaining_allowance": null,
+    "existing_credit_balance": null,
+    "maximum_usd": null,
+    "reason": "CLI has no hard USD cap; subscription allowance and possible existing-credit use are unverified"
+  },
+  "local_codex_sandbox": {
+    "model_sessions_started": 0,
+    "nested_sandbox_probe": "failed before command execution; app-server socket directory rejected",
+    "host_sandbox_probe": "passed in both conditions outside enclosing sandbox",
+    "baseline_output_unchanged": true,
+    "enabled_output_compressed": true,
+    "transport_telemetry_writable": true,
+    "grader_and_auth_sentinel_writes_denied": true,
+    "live_launch_location": "standalone WSL host or approved host command outside enclosing Codex sandbox",
+    "evidence_files": ["sandbox-nested.json", "sandbox-host.json"]
+  },
+  "privacy": "No credential contents, account IDs, emails, JWTs or private configuration values exported."
+}

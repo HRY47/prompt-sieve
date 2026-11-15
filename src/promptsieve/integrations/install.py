@@ -103,8 +103,9 @@ def install(agent: str, scope: str = "user", home: Path | None = None, cwd: Path
         _write_new(dest / MARKER, "Installed by `prompt-sieve install`; safe to delete with --uninstall.\n")
     messages = [f"{prefix}install the PromptSieve skill to {dest}"]
     if agent == "codex":
-        messages.append("Restart Codex if the skill does not appear. Ask it to run noisy commands as "
-                        "`prompt-sieve run -- <command>`.")
+        messages.append("Skill instructions do not intercept tools. Restart Codex if the skill does not appear; "
+                        "use `prompt-sieve run -- <command>` or opt into --with-hook. "
+                        "Verify a shortened-output footer and recoverable original before claiming activation.")
     else:
         messages.append(PLUGIN_HINT)
     return messages

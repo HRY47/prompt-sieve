@@ -1,0 +1,9 @@
+{
+  "subscription_claim": "plus",
+  "model_cached": true,
+  "medium_reasoning_cached": true,
+  "server_validated": false,
+  "model_sessions_started": 0,
+  "remote_authentication_or_model_availability_verified": false,
+  "expected_cli_version": "codex-cli 0.169.0"
+}

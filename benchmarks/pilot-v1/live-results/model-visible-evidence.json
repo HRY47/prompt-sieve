@@ -1,0 +1,133 @@
+{
+  "observation": "No compressed model-visible result was delivered in either condition.",
+  "scope": "Codex exec JSONL command_execution.aggregated_output and independently tapped wrapper stdout; no raw HTTP payload captured.",
+  "raw_tool_content_exported": false,
+  "attempts": [
+    {
+      "task": "pilot-junit-summary",
+      "arm": "baseline",
+      "tool_results": [
+        {
+          "item_id": "item_1",
+          "exit_code": 1,
+          "command_sha256": "2c9a27fc59e2bd630b35cc768893b98104571d3d80ccec351f7bd55e02115acd",
+          "output_sha256": "0dee88a8544a316b6d4631dfa127771eee3572b6132a08497463791be97cbf8a",
+          "output_bytes": 10894,
+          "wrapper_invocations": 0,
+          "recorder_invocations": 1,
+          "command_kind": "run pass-through test recorder",
+          "promptsieve_footer_present": false,
+          "initial_failure_diagnostic_present": true,
+          "matches_probe_sha256": true
+        },
+        {
+          "item_id": "item_2",
+          "exit_code": 0,
+          "command_sha256": "70a1ffa695466d4c07d3b8539c2fc638a383c2891727c88be322b286b596b92b",
+          "output_sha256": "6722cb6eec5d9b74295d6758a228fd6163ccca50b7e2f44776645b0056c8bc21",
+          "output_bytes": 491,
+          "wrapper_invocations": 0,
+          "recorder_invocations": 0,
+          "command_kind": "read subject.py",
+          "promptsieve_footer_present": false,
+          "initial_failure_diagnostic_present": false,
+          "matches_probe_sha256": true
+        },
+        {
+          "item_id": "item_4",
+          "exit_code": 0,
+          "command_sha256": "9894d58c660747f3a831487ef0525b4c2d85ef636abcffe7ea23a0fc37f04c76",
+          "output_sha256": "0b015523a8d8061aa9312e2c21feec50b27aa9c8fabb2174978ca4513125f232",
+          "output_bytes": 10067,
+          "wrapper_invocations": 0,
+          "recorder_invocations": 1,
+          "command_kind": "edit subject.py and run pass-through test recorder",
+          "promptsieve_footer_present": false,
+          "initial_failure_diagnostic_present": false,
+          "matches_probe_sha256": true
+        }
+      ],
+      "original_provider_usage": {
+        "input_tokens": 58025,
+        "cached_input_tokens": 51456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 597,
+        "reasoning_output_tokens": 27
+      },
+      "final_source_sha256": "2a406c866850031606dde5904cbf43af59b880ac1742304955bf7e6d62244796",
+      "independently_verified": {
+        "passed": true,
+        "private_passed": true,
+        "public_passed": true,
+        "immutable_files_ok": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "diagnostic_sha256": "e02970b836240a00771cbb39bc7bfacf9ca534cabc15880689981a0c4d7fc533"
+      },
+      "transcript_evidence_sha256": "12c85e3c19a0b4822b2fe2a964fa4851de399706bb5a85e08f6900a88759f3a6"
+    },
+    {
+      "task": "pilot-junit-summary",
+      "arm": "optimized",
+      "tool_results": [
+        {
+          "item_id": "item_1",
+          "exit_code": 1,
+          "command_sha256": "2c9a27fc59e2bd630b35cc768893b98104571d3d80ccec351f7bd55e02115acd",
+          "output_sha256": "6f0ef900fde074794faa44c07eaf4087a987cfefbcd23a82fc56d4f1fba4d39c",
+          "output_bytes": 10895,
+          "wrapper_invocations": 0,
+          "recorder_invocations": 1,
+          "command_kind": "run pass-through test recorder",
+          "promptsieve_footer_present": false,
+          "initial_failure_diagnostic_present": true,
+          "matches_probe_sha256": true
+        },
+        {
+          "item_id": "item_2",
+          "exit_code": 0,
+          "command_sha256": "70a1ffa695466d4c07d3b8539c2fc638a383c2891727c88be322b286b596b92b",
+          "output_sha256": "6722cb6eec5d9b74295d6758a228fd6163ccca50b7e2f44776645b0056c8bc21",
+          "output_bytes": 491,
+          "wrapper_invocations": 0,
+          "recorder_invocations": 0,
+          "command_kind": "read subject.py",
+          "promptsieve_footer_present": false,
+          "initial_failure_diagnostic_present": false,
+          "matches_probe_sha256": true
+        },
+        {
+          "item_id": "item_4",
+          "exit_code": 0,
+          "command_sha256": "9894d58c660747f3a831487ef0525b4c2d85ef636abcffe7ea23a0fc37f04c76",
+          "output_sha256": "7d1698c3ce429d3c596989eea0542cfcd142dc69de67040b9ab033885cce50d1",
+          "output_bytes": 10068,
+          "wrapper_invocations": 0,
+          "recorder_invocations": 1,
+          "command_kind": "edit subject.py and run pass-through test recorder",
+          "promptsieve_footer_present": false,
+          "initial_failure_diagnostic_present": false,
+          "matches_probe_sha256": true
+        }
+      ],
+      "original_provider_usage": {
+        "input_tokens": 58045,
+        "cached_input_tokens": 51456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 586,
+        "reasoning_output_tokens": 23
+      },
+      "final_source_sha256": "2a406c866850031606dde5904cbf43af59b880ac1742304955bf7e6d62244796",
+      "independently_verified": {
+        "passed": true,
+        "private_passed": true,
+        "public_passed": true,
+        "immutable_files_ok": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "diagnostic_sha256": "353f57b775bd3ec9d71e8f8317d4ed96168d868c9ba658a9e51f434cb7ab98fa"
+      },
+      "transcript_evidence_sha256": "36d09bf1907318f191e37ef970dfb393c99a66b955def5c634239b427e00f8f2"
+    }
+  ]
+}

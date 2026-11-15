@@ -1,0 +1,146 @@
+[
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 0,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 0,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 0,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 0,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 0,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 0,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 0,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 0,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 0,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 0,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 0,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 0,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 1,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 1,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 1,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 1,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 1,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 1,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 1,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 1,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 1,
+    "arm": "baseline",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 1,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 1,
+    "arm": "optimized",
+    "status": "recorded"
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 1,
+    "arm": "baseline",
+    "status": "recorded"
+  }
+]

@@ -1,0 +1,6 @@
+task,status,baseline_success,optimized_success,regression,baseline_input_tokens,baseline_output_tokens,baseline_cached_input_tokens,optimized_input_tokens,optimized_output_tokens,optimized_cached_input_tokens
+pilot-dag-scheduler,not_run_after_stop,,,,,,,,,
+pilot-stream-lines,not_run_after_stop,,,,,,,,,
+pilot-sqlite-batch,not_run_after_stop,,,,,,,,,
+pilot-junit-summary,completed_pair,True,True,False,58025,597,51456,58045,586,51456
+pilot-shell-quoting,not_run_after_stop,,,,,,,,,

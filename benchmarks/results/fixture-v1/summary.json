@@ -1,0 +1,263 @@
+{
+  "claude-hook": {
+    "pairs": 72,
+    "unique_tasks": 24,
+    "regressions": 0,
+    "improvements": 0,
+    "both_failed": 0,
+    "both_successful": 72,
+    "baseline": {
+      "successes": 72,
+      "success_rate": 1.0,
+      "total_wall_seconds": 4.946077186001048,
+      "mean_wall_seconds": 0.06869551647223678,
+      "total_overhead_seconds": 0.005877055999462755,
+      "retries": 0,
+      "visible_text_tokens": 197328,
+      "single_exposure_request_proxy_tokens": 213417,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 72,
+      "eligible_outputs": 54,
+      "changed_outputs": 0,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "disabled": 72
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "optimized": {
+      "successes": 72,
+      "success_rate": 1.0,
+      "total_wall_seconds": 5.796542271999215,
+      "mean_wall_seconds": 0.08050753155554465,
+      "total_overhead_seconds": 0.8882212909995815,
+      "retries": 0,
+      "visible_text_tokens": 27499,
+      "single_exposure_request_proxy_tokens": 34450,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 72,
+      "eligible_outputs": 54,
+      "changed_outputs": 54,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "not_log_like": 3,
+        "below_min_chars": 15
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "observed_text_savings_fraction": 0.8606431930592718,
+    "successful_pairs_text_savings_fraction": 0.8606431930592718,
+    "single_exposure_request_proxy_savings_fraction": 0.8385789323249788,
+    "reported_input_savings_fraction": null,
+    "reported_output_savings_fraction": null,
+    "estimated_api_cost_savings_fraction": null,
+    "successful_optimizations": 66,
+    "eligible_compression_fraction": 1.0,
+    "eligible_model_visible_compression_fraction": null,
+    "task_cluster_bootstrap_95ci": {
+      "text_savings": [
+        0.7339191102418519,
+        0.9465468306527909
+      ],
+      "mean_latency_delta_seconds": [
+        0.008912116111089417,
+        0.014529188374972869
+      ],
+      "success_rate_delta": [
+        0.0,
+        0.0
+      ],
+      "reported_input_savings": null
+    }
+  },
+  "codex-skill": {
+    "pairs": 72,
+    "unique_tasks": 24,
+    "regressions": 0,
+    "improvements": 0,
+    "both_failed": 0,
+    "both_successful": 72,
+    "baseline": {
+      "successes": 72,
+      "success_rate": 1.0,
+      "total_wall_seconds": 73.22355427000093,
+      "mean_wall_seconds": 1.0169938093055686,
+      "total_overhead_seconds": 0.0007968299992171524,
+      "retries": 0,
+      "visible_text_tokens": 197316,
+      "single_exposure_request_proxy_tokens": 214437,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 72,
+      "eligible_outputs": 54,
+      "changed_outputs": 0,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "disabled": 72
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "optimized": {
+      "successes": 72,
+      "success_rate": 1.0,
+      "total_wall_seconds": 73.56164462999686,
+      "mean_wall_seconds": 1.0216895087499565,
+      "total_overhead_seconds": 1.287769462001961,
+      "retries": 0,
+      "visible_text_tokens": 27638,
+      "single_exposure_request_proxy_tokens": 79325,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 72,
+      "eligible_outputs": 54,
+      "changed_outputs": 54,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "not_log_like": 3,
+        "below_min_chars": 15
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "observed_text_savings_fraction": 0.8599302641448235,
+    "successful_pairs_text_savings_fraction": 0.8599302641448235,
+    "single_exposure_request_proxy_savings_fraction": 0.6300778317174741,
+    "reported_input_savings_fraction": null,
+    "reported_output_savings_fraction": null,
+    "estimated_api_cost_savings_fraction": null,
+    "successful_optimizations": 54,
+    "eligible_compression_fraction": 1.0,
+    "eligible_model_visible_compression_fraction": null,
+    "task_cluster_bootstrap_95ci": {
+      "text_savings": [
+        0.7332451887762597,
+        0.945717470289362
+      ],
+      "mean_latency_delta_seconds": [
+        -0.006192951180550053,
+        0.015979548138811122
+      ],
+      "success_rate_delta": [
+        0.0,
+        0.0
+      ],
+      "reported_input_savings": null
+    }
+  },
+  "codex-wrapper": {
+    "pairs": 72,
+    "unique_tasks": 24,
+    "regressions": 0,
+    "improvements": 0,
+    "both_failed": 0,
+    "both_successful": 72,
+    "baseline": {
+      "successes": 72,
+      "success_rate": 1.0,
+      "total_wall_seconds": 73.35892328199998,
+      "mean_wall_seconds": 1.018873934472222,
+      "total_overhead_seconds": 0.0008215849998123304,
+      "retries": 0,
+      "visible_text_tokens": 197316,
+      "single_exposure_request_proxy_tokens": 214437,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 72,
+      "eligible_outputs": 54,
+      "changed_outputs": 0,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "disabled": 72
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "optimized": {
+      "successes": 72,
+      "success_rate": 1.0,
+      "total_wall_seconds": 74.39472359600063,
+      "mean_wall_seconds": 1.0332600499444533,
+      "total_overhead_seconds": 1.294720647998929,
+      "retries": 0,
+      "visible_text_tokens": 27640,
+      "single_exposure_request_proxy_tokens": 37639,
+      "reported_usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null
+      },
+      "estimated_api_cost_usd": null,
+      "estimated_api_cost_per_success_usd": null,
+      "observed_outputs": 72,
+      "eligible_outputs": 54,
+      "changed_outputs": 54,
+      "model_visible_compressed_outputs": 0,
+      "skip_reasons": {
+        "not_log_like": 3,
+        "below_min_chars": 15
+      },
+      "fallback_or_no_gain_outputs": 0
+    },
+    "observed_text_savings_fraction": 0.8599201281193618,
+    "successful_pairs_text_savings_fraction": 0.8599201281193618,
+    "single_exposure_request_proxy_savings_fraction": 0.8244752538041475,
+    "reported_input_savings_fraction": null,
+    "reported_output_savings_fraction": null,
+    "estimated_api_cost_savings_fraction": null,
+    "successful_optimizations": 54,
+    "eligible_compression_fraction": 1.0,
+    "eligible_model_visible_compression_fraction": null,
+    "task_cluster_bootstrap_95ci": {
+      "text_savings": [
+        0.7332749476962,
+        0.9457078200618579
+      ],
+      "mean_latency_delta_seconds": [
+        0.005923571805551673,
+        0.022742265500006117
+      ],
+      "success_rate_delta": [
+        0.0,
+        0.0
+      ],
+      "reported_input_savings": null
+    }
+  }
+}

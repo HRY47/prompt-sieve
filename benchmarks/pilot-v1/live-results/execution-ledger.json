@@ -1,0 +1,27 @@
+{
+  "approved_plan_sha256": "c7544af608e2db20849c9cd037144a9b3387d6d3a091abe4bcd761effe07030c",
+  "maximum_sessions": 10,
+  "sessions_started": 2,
+  "attempts": [
+    {
+      "index": 1,
+      "started_utc": "2026-11-15T01:08:14.967076+00:00",
+      "status": "finished",
+      "command_sha256": "217e8bd403e31206e2f38498b865d776b42bdcd5593fe2d25abebc519ed05201",
+      "exit_code": 0,
+      "timed_out": false,
+      "local_process_seconds": 22.37578893099999
+    },
+    {
+      "index": 2,
+      "started_utc": "2026-11-15T01:08:38.799774+00:00",
+      "status": "finished",
+      "command_sha256": "e7b7f4f8994f137c71515758f53a3c6167c0c695330fa07a2d3c4fb09e6b0626",
+      "exit_code": 0,
+      "timed_out": false,
+      "local_process_seconds": 21.96833431899995
+    }
+  ],
+  "stop_reason": "optimized model-visible compression unverified",
+  "core_source_sha256": "310d7108f186c384a2e69b9aaaddc18a2b7c819f16f4b71fa4dd8e7cc5aa6690"
+}

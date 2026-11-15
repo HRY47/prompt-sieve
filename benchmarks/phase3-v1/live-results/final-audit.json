@@ -1,0 +1,26 @@
+{
+  "sessions_started": 24,
+  "approved_plan_sha256": "346d0f5e5ba627f1757cb536dfa06f5a6ecab9a7a2a3bc5e398db1e4f3669b39",
+  "frozen_source_preparation_files_verified_unchanged": 146,
+  "raw_live_results_unchanged": true,
+  "all_actual_usage_verified": true,
+  "all_independent_checks_passed": true,
+  "all_activation_checks_passed": true,
+  "private_backup_files": 138,
+  "private_backup_location": "/tmp/benchmark-results/promptsieve-phase3-v1-evidence",
+  "suspicious_command_matches": [],
+  "by_origin": [
+    {
+      "origin": "new-holdout",
+      "baseline_total": 250375,
+      "optimized_total": 272971,
+      "reduction_fraction": -0.09024862705941095
+    },
+    {
+      "origin": "unrun-pilot-v1",
+      "baseline_total": 494454,
+      "optimized_total": 418323,
+      "reduction_fraction": 0.1539698333919839
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "model_sessions_started": 0,
+  "credits_consumed_by_experiment": 0,
+  "provider_usage": null,
+  "offline_attempts": 24,
+  "offline_attempts_passed": 24,
+  "independent_private_and_public_checks_passed": 24,
+  "pairs_with_identical_initial_states_and_prompts": 12,
+  "short_control_attempts_unchanged": 4,
+  "full_suite": {
+    "passed": 484,
+    "skipped": 27,
+    "failed": 0,
+    "seconds": 129.94
+  },
+  "focused_suite": {
+    "passed": 16,
+    "failed": 0
+  },
+  "model_free_sandbox_passed": true,
+  "preserved_evidence_and_implementation_files_unchanged": 109,
+  "current_plan_sha256": "346d0f5e5ba627f1757cb536dfa06f5a6ecab9a7a2a3bc5e398db1e4f3669b39",
+  "implementation_sha256": "eaab69e9adae0311cd3bdd2db1466b02083c657c6dd6f853ccc98ee544796e69",
+  "proposed_live_sessions": 24,
+  "maximum_session_seconds": 4320,
+  "live_approval_status": "not approved; new explicit approval required"
+}

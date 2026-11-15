@@ -1,0 +1,13 @@
+task,repeat,order,baseline_success,optimized_success,baseline_total_tokens,optimized_total_tokens,provider_savings_fraction,regression,complete
+pilot-sqlite-batch,0,optimized then baseline,True,True,,,,False,True
+pilot-stream-lines,0,baseline then optimized,True,True,,,,False,True
+phase3-byte-ranges,0,optimized then baseline,True,True,,,,False,True
+pilot-dag-scheduler,0,optimized then baseline,True,True,,,,False,True
+phase3-compile-names,0,baseline then optimized,True,True,,,,False,True
+pilot-shell-quoting,0,baseline then optimized,True,True,,,,False,True
+phase3-compile-names,1,optimized then baseline,True,True,,,,False,True
+pilot-stream-lines,1,optimized then baseline,True,True,,,,False,True
+phase3-byte-ranges,1,baseline then optimized,True,True,,,,False,True
+pilot-dag-scheduler,1,baseline then optimized,True,True,,,,False,True
+pilot-sqlite-batch,1,baseline then optimized,True,True,,,,False,True
+pilot-shell-quoting,1,optimized then baseline,True,True,,,,False,True

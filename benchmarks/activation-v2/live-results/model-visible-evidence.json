@@ -1,0 +1,76 @@
+[
+  {
+    "arm": "baseline",
+    "phase": "initial_failure",
+    "command_item_id": "item_1",
+    "command_exit_code": 1,
+    "matching": "exact UTF-8 bytes SHA-256",
+    "transcript_output_sha256": "b964b02e52411cf2b305e30d337253ba8f14e0a01f69de3d841f50dd75b75ead",
+    "original_sha256": "b964b02e52411cf2b305e30d337253ba8f14e0a01f69de3d841f50dd75b75ead",
+    "original_bytes": 10894,
+    "delivered_bytes": 10894,
+    "diagnostics": [
+      "FAILED tests/test_public.py::test_regression",
+      "AssertionError",
+      "1 failed",
+      "120 passed"
+    ],
+    "diagnostics_verified": true,
+    "footer_present": false,
+    "original_evidence_backup": "unchanged output retained in private agent-events.json"
+  },
+  {
+    "arm": "baseline",
+    "phase": "after_agent_repair",
+    "command_item_id": "item_4",
+    "command_exit_code": 0,
+    "matching": "exact UTF-8 bytes SHA-256",
+    "transcript_output_sha256": "71dbc97b306f44b361470771f632efbd056badd94b33d62d8d6ea35b37b019a4",
+    "original_sha256": "71dbc97b306f44b361470771f632efbd056badd94b33d62d8d6ea35b37b019a4",
+    "original_bytes": 10067,
+    "delivered_bytes": 10067,
+    "diagnostics": [
+      "121 passed"
+    ],
+    "diagnostics_verified": true,
+    "footer_present": false,
+    "original_evidence_backup": "unchanged output retained in private agent-events.json"
+  },
+  {
+    "arm": "optimized",
+    "phase": "initial_failure",
+    "command_item_id": "item_1",
+    "command_exit_code": 1,
+    "matching": "exact UTF-8 bytes SHA-256",
+    "transcript_output_sha256": "967268a537e542b64a42c5cb9514daa585e86b175aeea0c88995c08af284fff7",
+    "original_sha256": "6bddca7c2dfd4d61a2d82db593a5f1a717f8dd714c0e619e4c188ccd5c0f7b06",
+    "original_bytes": 10895,
+    "delivered_bytes": 1582,
+    "diagnostics": [
+      "FAILED tests/test_public.py::test_regression",
+      "AssertionError",
+      "1 failed",
+      "120 passed"
+    ],
+    "diagnostics_verified": true,
+    "footer_present": true,
+    "original_evidence_backup": "benchmark-results/activation-v2/private-evidence/pair-0-optimized-0/original-tool-output-0.log"
+  },
+  {
+    "arm": "optimized",
+    "phase": "after_agent_repair",
+    "command_item_id": "item_7",
+    "command_exit_code": 0,
+    "matching": "exact UTF-8 bytes SHA-256",
+    "transcript_output_sha256": "13ceaf0d90886cf9e535426f7045c567dbe9245663c12ed23bbcd873b9d8df45",
+    "original_sha256": "bc527775938e6bf5e8d924d19b8cbd01fe3d5748bcfd2237d519a2c371fb00b1",
+    "original_bytes": 10068,
+    "delivered_bytes": 660,
+    "diagnostics": [
+      "121 passed"
+    ],
+    "diagnostics_verified": true,
+    "footer_present": true,
+    "original_evidence_backup": "benchmark-results/activation-v2/private-evidence/pair-0-optimized-0/original-tool-output-1.log"
+  }
+]

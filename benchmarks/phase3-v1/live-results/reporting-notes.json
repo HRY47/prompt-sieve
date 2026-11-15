@@ -1,0 +1,6 @@
+{
+  "live_execution_affected": false,
+  "initial_export_failure": "Exporter prepended src to sys.path, exposing source egg-info version 0.2.0 instead of installed distribution metadata 0.1.1 and tripping the strict environment check.",
+  "correction": "Removed the exporter path override; use the same installed editable package context as the approved CLI. No frozen plan/source/data was changed.",
+  "extra_model_sessions": 0
+}

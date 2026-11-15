@@ -1,6 +1,6 @@
 ---
 name: prompt-sieve
-description: Shorten noisy command output (test runs, builds, dependency installs, CI logs) before reading it, keeping every error, failure and summary. Use when running a test suite, build or install whose output may be long, when reading a large log file, or when the user asks to measure or reduce token usage.
+description: Shorten verbose test, build and dependency logs through the PromptSieve wrapper while retaining diagnostics and recoverable originals. Use for noisy command output, not exact source or structured data.
 ---
 
 # PromptSieve
@@ -12,9 +12,9 @@ sends data anywhere.
 
 ## Running noisy commands
 
-If the PromptSieve Claude Code plugin is enabled, large log-like Bash output is
-already shortened automatically. Otherwise, run noisy commands through the
-wrapper:
+Installing this skill supplies instructions; it does not intercept Codex tools.
+Unless a verified hook or a project diagnostic launcher already wraps the
+command, run noisy diagnostics through the wrapper:
 
 ```bash
 prompt-sieve run -- pytest -q
@@ -24,11 +24,21 @@ prompt-sieve run -- sh -c 'make build && make test'
 
 - The exit status is the command's own, so failures still fail.
 - Short or non-log output is printed unchanged.
+- Use a project's prescribed diagnostic entrypoint when supplied. Do not switch
+  to a second wrapper command or double-wrap an existing launcher.
 - For a log file that already exists: `prompt-sieve compress build.log -q`.
 
 If `prompt-sieve` is not installed, tell the user it can be installed with
-`pipx install git+https://github.com/HRY47/prompt-sieve` and run the command
-normally meanwhile.
+`pipx install git+https://github.com/HRY47/prompt-sieve`. If ordinary execution
+is needed meanwhile, disclose that output was uncompressed; installation or a
+fallback is never evidence of compression.
+
+Codex also supports an optional trusted `PreToolUse` command-rewrite hook,
+installed separately with `prompt-sieve install codex --scope project --with-hook`.
+It handles simple foreground pytest and cargo test/check commands on POSIX.
+Complex shell commands and other tools are skipped. Hook failures can fail open;
+verify a shortened-output footer and its original log before claiming activation.
+The Claude Code plugin uses its own output hook.
 
 ## When something was removed
 

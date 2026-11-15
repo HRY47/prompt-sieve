@@ -1,0 +1,68 @@
+{
+  "protocol": "phase3-v1",
+  "approved_plan_sha256": "346d0f5e5ba627f1757cb536dfa06f5a6ecab9a7a2a3bc5e398db1e4f3669b39",
+  "model_requested": "gpt-6.1-terra",
+  "reasoning_effort": "medium",
+  "sessions_started": 24,
+  "planned_sessions": 24,
+  "records_retained": 24,
+  "stop_reason": null,
+  "observed_usage": {
+    "baseline": {
+      "recorded_attempts": 12,
+      "reported_attempts": 12,
+      "input_tokens": 738406,
+      "cached_input_tokens": 624256,
+      "output_tokens": 6423,
+      "total_tokens": 744829,
+      "cli_wall_seconds": 257.6307225279961,
+      "harness_wall_seconds": 257.77156553299574,
+      "verification_wall_seconds": 12.550407628003086,
+      "compressor_seconds": 0,
+      "wrapper_overhead_seconds": 9.312600559496786e-05,
+      "independent_check_passes": 12,
+      "valid_completions": 12
+    },
+    "optimized": {
+      "recorded_attempts": 12,
+      "reported_attempts": 12,
+      "input_tokens": 684948,
+      "cached_input_tokens": 594816,
+      "output_tokens": 6346,
+      "total_tokens": 691294,
+      "cli_wall_seconds": 254.58612040900152,
+      "harness_wall_seconds": 254.77779308199933,
+      "verification_wall_seconds": 12.792092189994946,
+      "compressor_seconds": 0.2733134100035386,
+      "wrapper_overhead_seconds": 0.2753926439982024,
+      "independent_check_passes": 12,
+      "valid_completions": 12
+    }
+  },
+  "all_scheduled_provider_usage_complete": true,
+  "net_token_reduction": 53535,
+  "net_token_reduction_fraction": 0.07187555801398715,
+  "actual_independent_check_regressions": 0,
+  "task_cluster_bootstrap_95ci": {
+    "provider_total_savings": [
+      -0.028910267584764338,
+      0.17090259651050965
+    ],
+    "mean_latency_delta_seconds": [
+      -1.5671234249166446,
+      1.103471041583968
+    ],
+    "success_rate_delta": [
+      0.0,
+      0.0
+    ]
+  },
+  "no_harness_retries": true,
+  "hidden_provider_retries_auditable": false,
+  "actual_monetary_cost": null,
+  "actual_money_saved": null,
+  "api_equivalent_cost_estimate": null,
+  "additional_sessions_started": 0,
+  "automatic_resumption_authorized": false,
+  "frozen_preparation_and_source_files_unchanged": 146
+}

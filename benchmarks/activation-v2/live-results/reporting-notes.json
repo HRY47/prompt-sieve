@@ -1,0 +1,7 @@
+{
+  "live_execution_affected": false,
+  "initial_export_attempt": "assertion failed before writing exports: classified already-compressed visible length as original eligibility",
+  "correction": "Use pre-compression telemetry for exact-matched outputs; check other visible outputs independently for bypasses.",
+  "model_sessions_added": 0,
+  "raw_live_results_modified": false
+}

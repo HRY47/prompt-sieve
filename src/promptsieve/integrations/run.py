@@ -15,8 +15,9 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
-from typing import BinaryIO, List, Mapping, Optional
+from typing import BinaryIO, Callable, List, Mapping, Optional
 
 from ..errors import UsageError
 from .rawlog import save_raw
@@ -24,23 +25,38 @@ from .shrink import DEFAULT_MIN_CHARS, count_lines, footer, shrink
 
 
 def run_command(argv: List[str], min_chars: int = DEFAULT_MIN_CHARS, save: bool = True,
-                out: Optional[BinaryIO] = None, env: Mapping[str, str] = os.environ) -> int:
+                out: Optional[BinaryIO] = None, env: Mapping[str, str] = os.environ,
+                observer: Optional[Callable[[dict], None]] = None) -> int:
     if argv and argv[0] == "--":
         argv = argv[1:]
     if not argv:
         raise UsageError("run needs a command, for example: prompt-sieve run -- pytest -q")
     out = out or sys.stdout.buffer
-    executable = shutil.which(argv[0]) or argv[0]
+    executable = shutil.which(argv[0], path=env.get("PATH")) or argv[0]
+    start = time.perf_counter()
     try:
-        proc = subprocess.run([executable, *argv[1:]], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        proc = subprocess.run([executable, *argv[1:]], stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, env=dict(env))
     except FileNotFoundError:
-        out.write(b"prompt-sieve run: command not found\n")
+        visible = b"prompt-sieve run: command not found\n"
+        out.write(visible)
         out.flush()
+        if observer is not None:
+            observer(dict(original=visible, visible=visible, exit_code=127, raw_path=None,
+                          disposition="execution_error", command_seconds=time.perf_counter()-start,
+                          compression_seconds=0))
         return 127
     except PermissionError:
-        out.write(b"prompt-sieve run: command is not executable\n")
+        visible = b"prompt-sieve run: command is not executable\n"
+        out.write(visible)
         out.flush()
+        if observer is not None:
+            observer(dict(original=visible, visible=visible, exit_code=126, raw_path=None,
+                          disposition="execution_error", command_seconds=time.perf_counter()-start,
+                          compression_seconds=0))
         return 126
+    command_seconds = time.perf_counter() - start
+    compression_start = time.perf_counter()
     code = proc.returncode if proc.returncode >= 0 else 128 + (-proc.returncode)
 
     original = proc.stdout
@@ -52,11 +68,22 @@ def run_command(argv: List[str], min_chars: int = DEFAULT_MIN_CHARS, save: bool 
         if raw is None:
             sys.stderr.write("prompt-sieve run: could not save the full output; showing it unshortened\n")
     if not result.changed or (save and raw is None):
-        out.write(original)
+        visible = original
+        disposition = "storage_fallback" if result.changed and save else "unchanged"
     else:
         note = footer(raw, count_lines(text))
         if code:
             note = note[:-1] + f" Exit status {code}.]"
-        out.write((result.text.rstrip("\n") + "\n" + note + "\n").encode("utf-8"))
+        visible = (result.text.rstrip("\n") + "\n" + note + "\n").encode("utf-8")
+        disposition = "compressed" if save else "compressed_without_recovery"
+    compression_seconds = time.perf_counter() - compression_start
+    out.write(visible)
     out.flush()
+    if observer is not None:
+        # In-process observation of the actual emitted bytes. No compression
+        # logic is duplicated, and callers decide where private evidence lives.
+        observer(dict(original=original, visible=visible, exit_code=code,
+                      raw_path=raw, disposition=disposition,
+                      command_seconds=command_seconds,
+                      compression_seconds=compression_seconds))
     return code

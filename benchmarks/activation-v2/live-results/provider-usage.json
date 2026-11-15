@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "type": "turn.completed",
+    "usage": {
+      "input_tokens": 58269,
+      "cached_input_tokens": 41984,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 686,
+      "reasoning_output_tokens": 30
+    }
+  },
+  "optimized": {
+    "type": "turn.completed",
+    "usage": {
+      "input_tokens": 52993,
+      "cached_input_tokens": 39040,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 648,
+      "reasoning_output_tokens": 35
+    }
+  }
+}

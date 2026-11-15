@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "unit": "per_1000000_tokens",
+  "retrieved_on": "2026-11-14",
+  "assumptions": [
+    "First-party standard-speed short-context API-equivalent prices, not ChatGPT subscription or credit billing.",
+    "The preparation example used Fast-mode rates; this snapshot uses the Standard table verified before execution.",
+    "If cache-write usage is absent, the API-equivalent estimate assumes zero separately billed writes. Actual reported cache-write usage remains null.",
+    "If nonzero cache writes have no TTL breakdown, assume the 30-minute write rate. This is an estimate, not billing evidence.",
+    "Reasoning is included in reported output and is never billed twice. Excludes tax, negotiated discounts, tools and host costs."
+  ],
+  "models": {
+    "gpt-6.1-terra": {
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "service_tier": "standard",
+      "input": 1.0,
+      "cached_input": 0.05,
+      "output": 5.0,
+      "cache_write_30m": 1.25,
+      "cache_write_12h": 2.5,
+      "cache_write_ttl": "30m",
+      "missing_cache_write_is_zero": true
+    }
+  }
+}

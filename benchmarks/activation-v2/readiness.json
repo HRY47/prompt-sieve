@@ -1,0 +1,11 @@
+{
+  "subscription_claim": "plus",
+  "model_cached": true,
+  "medium_reasoning_cached": true,
+  "server_validated": false,
+  "cli_version": "codex-cli 0.169.0",
+  "cli_login_status": "Logged in using ChatGPT",
+  "model_sessions_this_protocol": 0,
+  "optional_hook_installed_in_user_environment": false,
+  "optional_hook_live_discovery_verified": false
+}

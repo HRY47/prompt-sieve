@@ -242,13 +242,19 @@ def cmd_run(a):
 
 def cmd_install(a):
     from .integrations.install import install
+    if a.with_hook and a.agent != "codex":
+        raise UsageError("--with-hook is supported for Codex; use the Claude Code plugin for Claude hooks")
     for line in install(a.agent, scope=a.scope, uninstall=a.uninstall, force=a.force, dry_run=a.dry_run):
         print(line)
+    if a.with_hook:
+        from .integrations.codex_hook import install_hook
+        for line in install_hook(a.scope, uninstall=a.uninstall, dry_run=a.dry_run):
+            print(line)
 
 
 def cmd_hook(a):
-    from .integrations import claude_hook
-    sys.exit(claude_hook.main())
+    from .integrations import claude_hook, codex_hook
+    sys.exit((codex_hook if a.agent == "codex" else claude_hook).main())
 
 
 def main(argv=None):
@@ -312,10 +318,11 @@ def main(argv=None):
     s.add_argument("--uninstall", action="store_true")
     s.add_argument("--force", action="store_true", help="replace a skill folder this tool did not create")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--with-hook", action="store_true", help="also merge the optional Codex PreToolUse hook")
     s.set_defaults(fn=cmd_install)
 
-    s = sub.add_parser("hook", help="agent hook entry point (used by the Claude Code plugin)")
-    s.add_argument("agent", choices=["claude-code"])
+    s = sub.add_parser("hook", help="agent hook entry point")
+    s.add_argument("agent", choices=["codex", "claude-code"])
     s.set_defaults(fn=cmd_hook)
 
     a = p.parse_args(argv)

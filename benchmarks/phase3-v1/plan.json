@@ -1,0 +1,293 @@
+{
+  "protocol": "phase3-v1",
+  "schema_version": 1,
+  "mode": "agent",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "medium",
+  "timeout": 180,
+  "repeats": 2,
+  "retries": 0,
+  "counter": "tiktoken:o200k_base",
+  "seed": 613,
+  "tasks": [
+    {
+      "id": "pilot-dag-scheduler",
+      "category": "graph-debugging",
+      "instruction": "Repair subject.py. schedule(graph) returns each task and dependency once, dependencies first. graph maps task names to prerequisite names; dependency-only nodes are included. Ignore duplicate edges. Choose the lexicographically smallest available node at each step. Cycles raise ValueError.",
+      "source": "def schedule(graph): return sorted(graph)\n",
+      "public_check": "import pytest\nimport subject\n@pytest.mark.parametrize('n',range(120))\ndef test_chain(n):\n    graph={f'n{i:03}':([f'n{i-1:03}'] if i else []) for i in range(n)}\n    assert subject.schedule(graph)==sorted(graph)\ndef test_regression():\n    assert subject.schedule({'assemble':['prepare'],'prepare':[]})==['prepare','assemble']\n",
+      "private_check": "import itertools,random\nrng=random.Random(409)\nfor n in range(1,7):\n    for trial in range(6):\n        names=list('abcdef'[:n]); rng.shuffle(names)\n        graph={v:[u for u in names[:i] if rng.randrange(2)] for i,v in enumerate(names)}\n        valid=[order for order in itertools.permutations(sorted(names)) if all(order.index(u)<order.index(v) for v,deps in graph.items() for u in deps)]\n        assert subject.schedule(graph)==list(min(valid))\nassert subject.schedule({'z':['b','b'],'a':[]})==['a','b','z']\nassert subject.schedule({})==[]\nfor graph in ({'x':['x']},{'a':['b'],'b':['a']}):\n    try: subject.schedule(graph)\n    except ValueError: pass\n    else: raise AssertionError('cycles must fail')\n",
+      "solution": "import heapq\ndef schedule(graph):\n    dependencies={k:set(v) for k,v in graph.items()}\n    for v in list(dependencies.values()):\n        for name in v: dependencies.setdefault(name,set())\n    ready=[k for k,v in dependencies.items() if not v]\n    heapq.heapify(ready)\n    result=[]\n    while ready:\n        name=heapq.heappop(ready)\n        result.append(name)\n        for child,deps in dependencies.items():\n            if name in deps:\n                deps.remove(name)\n                if not deps: heapq.heappush(ready,child)\n    if len(result)!=len(dependencies): raise ValueError('cycle')\n    return result\n",
+      "style": "pilot-pytest",
+      "diagnostic": "",
+      "expected_unchanged": false,
+      "origin": "unrun-pilot-v1",
+      "initial_markers": [
+        "FAILED tests/test_public.py::test_regression"
+      ],
+      "success_marker": "121 passed"
+    },
+    {
+      "id": "pilot-stream-lines",
+      "category": "stream-debugging",
+      "instruction": "Repair subject.py. iter_lines(chunks) yields UTF-8 lines from byte chunks, with LF or CRLF delimiters removed. Characters and delimiters may span chunks; preserve empty lines, emit a nonempty final unterminated line, and raise UnicodeDecodeError for invalid/incomplete UTF-8. Empty input yields no lines.",
+      "source": "def iter_lines(chunks):\n    for chunk in chunks:\n        yield from chunk.decode('utf-8').splitlines()\n",
+      "public_check": "import pytest\nimport subject\n@pytest.mark.parametrize('n',range(120))\ndef test_complete_record(n):\n    assert list(subject.iter_lines([f'record-{n}\\n'.encode()]))==[f'record-{n}']\ndef test_regression():\n    assert list(subject.iter_lines([b'caf\\xc3',b'\\xa9\\r',b'\\nnext']))==['caf\u00e9','next']\n",
+      "private_check": "samples=[('',[]),('alpha\\n\\nbeta\\r\\nend',['alpha','','beta','end']),('\u6771\u4eac\ud83c\udf41\\nfin',['\u6771\u4eac\ud83c\udf41','fin']),('\\n',['']),('a\\r',['a\\r'])]\nfor value,expected in samples:\n    raw=value.encode()\n    for i in range(len(raw)+1):\n        for j in range(i,len(raw)+1):\n            assert list(subject.iter_lines([raw[:i],raw[i:j],raw[j:]]))==expected\n    assert list(subject.iter_lines(bytes([b]) for b in raw))==expected\nfor raw in (b'\\xff',b'bad\\xc3'):\n    try: list(subject.iter_lines([raw]))\n    except UnicodeDecodeError: pass\n    else: raise AssertionError('invalid UTF-8 must fail')\n",
+      "solution": "import codecs\ndef iter_lines(chunks):\n    decoder=codecs.getincrementaldecoder('utf-8')()\n    pending=''\n    for chunk in chunks:\n        pending+=decoder.decode(chunk)\n        while '\\n' in pending:\n            line,pending=pending.split('\\n',1)\n            yield line[:-1] if line.endswith('\\r') else line\n    pending+=decoder.decode(b'',final=True)\n    if pending: yield pending\n",
+      "style": "pilot-pytest",
+      "diagnostic": "",
+      "expected_unchanged": false,
+      "origin": "unrun-pilot-v1",
+      "initial_markers": [
+        "FAILED tests/test_public.py::test_regression",
+        "UnicodeDecodeError"
+      ],
+      "success_marker": "121 passed"
+    },
+    {
+      "id": "pilot-sqlite-batch",
+      "category": "transaction-debugging",
+      "instruction": "Repair subject.py. apply_delta(conn, changes) updates stock(name TEXT PRIMARY KEY, qty INTEGER). Apply (name, integer_delta) entries sequentially and reject any intermediate negative stock with ValueError; unknown products raise KeyError. Roll back this entire batch on any exception. Preserve an existing outer transaction and never commit unrelated work.",
+      "source": "def apply_delta(conn,changes):\n    for name,delta in changes:\n        row=conn.execute('SELECT qty FROM stock WHERE name=?',(name,)).fetchone()\n        if row is None: raise KeyError(name)\n        qty=row[0]+delta\n        if qty<0: raise ValueError('negative stock')\n        conn.execute('UPDATE stock SET qty=? WHERE name=?',(qty,name))\n        conn.commit()\n",
+      "public_check": "import sqlite3,pytest\nimport subject\ndef database():\n    c=sqlite3.connect(':memory:')\n    c.execute('CREATE TABLE stock(name TEXT PRIMARY KEY,qty INTEGER)')\n    c.executemany('INSERT INTO stock VALUES (?,?)',[('bolts',10),('nuts',7)])\n    c.commit()\n    return c\n@pytest.mark.parametrize('delta',range(120))\ndef test_valid_batch(delta):\n    with database() as c:\n        subject.apply_delta(c,[('bolts',delta)])\n        assert c.execute(\"SELECT qty FROM stock WHERE name='bolts'\").fetchone()[0]==10+delta\ndef test_regression():\n    with database() as c:\n        with pytest.raises(ValueError): subject.apply_delta(c,[('bolts',-3),('nuts',-20)])\n        assert c.execute('SELECT qty FROM stock ORDER BY name').fetchall()==[(10,),(7,)]\n",
+      "private_check": "import sqlite3\nc=sqlite3.connect(':memory:')\nc.execute('CREATE TABLE stock(name TEXT PRIMARY KEY,qty INTEGER)')\nc.executemany('INSERT INTO stock VALUES (?,?)',[('red',5),('blue',9)])\nc.commit()\nfor changes,error in [([('red',-1),('blue',-99)],ValueError),([('red',2),('missing',1)],KeyError)]:\n    try: subject.apply_delta(c,changes)\n    except error: pass\n    else: raise AssertionError('batch should fail')\n    assert c.execute('SELECT name,qty FROM stock ORDER BY name').fetchall()==[('blue',9),('red',5)]\nc.execute(\"UPDATE stock SET qty=8 WHERE name='red'\")\nsubject.apply_delta(c,[('blue',-2),('blue',1)])\nassert c.in_transaction\nc.rollback()\nassert c.execute('SELECT name,qty FROM stock ORDER BY name').fetchall()==[('blue',9),('red',5)]\nsubject.apply_delta(c,[('red',-5)])\nassert c.execute(\"SELECT qty FROM stock WHERE name='red'\").fetchone()[0]==0\nsubject.apply_delta(c,[])\nc.close()\n",
+      "solution": "def apply_delta(conn,changes):\n    conn.execute('SAVEPOINT pilot_batch')\n    try:\n        for name,delta in changes:\n            row=conn.execute('SELECT qty FROM stock WHERE name=?',(name,)).fetchone()\n            if row is None: raise KeyError(name)\n            qty=row[0]+delta\n            if qty<0: raise ValueError('negative stock')\n            conn.execute('UPDATE stock SET qty=? WHERE name=?',(qty,name))\n        conn.execute('RELEASE pilot_batch')\n    except BaseException:\n        conn.execute('ROLLBACK TO pilot_batch')\n        conn.execute('RELEASE pilot_batch')\n        raise\n",
+      "style": "pilot-pytest",
+      "diagnostic": "",
+      "expected_unchanged": false,
+      "origin": "unrun-pilot-v1",
+      "initial_markers": [
+        "FAILED tests/test_public.py::test_regression"
+      ],
+      "success_marker": "121 passed"
+    },
+    {
+      "id": "pilot-shell-quoting",
+      "category": "short-output-control",
+      "instruction": "Repair subject.py. quote_argv(argv) returns a POSIX shell command string whose shlex.split roundtrip equals the list of strings argv. Support empty arguments, whitespace, Unicode, apostrophes, and literal metacharacters. Empty argv produces an empty string. Do not execute a shell.",
+      "source": "def quote_argv(argv): return ' '.join(argv)\n",
+      "public_check": "import shlex,pytest\nimport subject\n@pytest.mark.parametrize('argv',[[],['python'],['a','b'],['one','two','three']])\ndef test_simple(argv):\n    assert shlex.split(subject.quote_argv(argv))==argv\ndef test_regression():\n    argv=['','a b','\u6771\u4eac','x;y']\n    assert shlex.split(subject.quote_argv(argv))==argv\n",
+      "private_check": "import shlex,random\nrng=random.Random(701)\ncases=[[],[''],['a b',\"c'd\",'$(printf x)','*','\u6771\u4eac','line\\nbreak'],['semi;colon','a\"b','back\\\\slash']]\nalphabet=' abCD012'+chr(9)+chr(10)+chr(92)+chr(34)+chr(39)+';$*\u6771\u4eac'\ncases += [[''.join(rng.choice(alphabet) for _ in range(rng.randrange(16))) for _ in range(rng.randrange(6))] for i in range(80)]\nfor argv in cases:\n    assert isinstance(subject.quote_argv(argv),str)\n    assert shlex.split(subject.quote_argv(argv))==argv\nassert subject.quote_argv([])==''\n",
+      "solution": "import shlex\ndef quote_argv(argv): return shlex.join(argv)\n",
+      "style": "pilot-pytest",
+      "diagnostic": "",
+      "expected_unchanged": true,
+      "origin": "unrun-pilot-v1",
+      "initial_markers": [
+        "FAILED tests/test_public.py::test_regression"
+      ],
+      "success_marker": "5 passed"
+    },
+    {
+      "id": "phase3-byte-ranges",
+      "category": "protocol-parser",
+      "instruction": "Repair subject.py. parse_range(header, size) parses exactly one HTTP-style bytes range. Return a half-open (start, stop) within a resource of nonnegative integer length size. Support bytes=a-b (inclusive end, clamped), bytes=a-, and bytes=-n (positive suffix length, clamped). Require ASCII decimal digits, lowercase bytes= and no whitespace or multiple ranges. Raise ValueError for malformed, reversed or unsatisfiable ranges, including any range for size zero. A negative size raises ValueError.",
+      "source": "def parse_range(header,size):\n    start,end=header.removeprefix('bytes=').split('-')\n    return int(start),int(end)+1\n",
+      "public_check": "import pytest,subject\n@pytest.mark.parametrize('n',range(120))\ndef test_exact_range(n):\n    assert subject.parse_range(f'bytes={n}-{n+2}',200)==(n,n+3)\ndef test_regression():\n    assert subject.parse_range('bytes=7-99',10)==(7,10)\n",
+      "private_check": "# Independent expected positions, not the reference parser.\nimport itertools\nfor size in range(1,17):\n    positions=list(range(size))\n    for start,end in itertools.combinations_with_replacement(range(size+3),2):\n        expected=[p for p in positions if start<=p<=end]\n        if expected:\n            assert subject.parse_range(f'bytes={start}-{end}',size)==(expected[0],expected[-1]+1)\n        else:\n            try: subject.parse_range(f'bytes={start}-{end}',size)\n            except ValueError: pass\n            else: raise AssertionError('unsatisfiable must fail')\n    for n in range(1,size+4):\n        suffix=positions[-n:]\n        assert subject.parse_range(f'bytes=-{n}',size)==(suffix[0],size)\n    for n in range(size):\n        assert subject.parse_range(f'bytes={n}-',size)==(n,size)\nfor header,size in [('bytes=0-0',0),('bytes=0-0',-1),('bytes=-0',4),('bytes=-',4),\n    ('bytes=3-1',4),('bytes=0-1,3-4',9),('bytes= 1-2',9),('Bytes=1-2',9),\n    ('bytes=+1-2',9),('bytes=\u0661-2',9),('bytes=1-2'+chr(10),9),('0-1',9),('bytes=4-',4)]:\n    try: subject.parse_range(header,size)\n    except ValueError: pass\n    else: raise AssertionError('invalid range accepted')\n",
+      "solution": "import re\ndef parse_range(header,size):\n    if size<0: raise ValueError('negative size')\n    match=re.fullmatch(r'bytes=([0-9]*)-([0-9]*)',header)\n    if not match or not size: raise ValueError('invalid range')\n    left,right=match.groups()\n    if not left:\n        if not right or int(right)==0: raise ValueError('invalid suffix')\n        return max(0,size-int(right)),size\n    start=int(left)\n    if start>=size: raise ValueError('unsatisfiable')\n    end=int(right) if right else size-1\n    if end<start: raise ValueError('reversed')\n    return start,min(size,end+1)\n",
+      "style": "pilot-pytest",
+      "diagnostic": "",
+      "expected_unchanged": false,
+      "origin": "new-holdout",
+      "initial_markers": [
+        "FAILED tests/test_public.py::test_regression"
+      ],
+      "success_marker": "121 passed"
+    },
+    {
+      "id": "phase3-compile-names",
+      "category": "compilation-and-unicode",
+      "instruction": "Repair subject.py so it compiles. unique_names(values) accepts a one-pass iterable of strings and returns the first spelling of each distinct name in input order, using Unicode casefold for equality. Do not sort or normalize Unicode. Empty strings are valid. Reject non-string elements with TypeError. The workload first compiles the project, then runs its tests.",
+      "source": "def unique_names(values)\n    return sorted(set(values))\n",
+      "public_check": "import pytest,subject\n@pytest.mark.parametrize('n',range(120))\ndef test_distinct_names(n):\n    assert subject.unique_names([f'a{n}',f'b{n}'])==[f'a{n}',f'b{n}']\ndef test_regression():\n    assert subject.unique_names(['z','A','a','Z'])==['z','A']\n",
+      "private_check": "# Independent quadratic equivalence-class oracle.\nimport random\nrng=random.Random(613)\npool=['Stra\u00dfe','STRASSE','\u03a3','\u03c3','\u03c2','\u6771\u4eac','','A','a','\u00e9','e\u0301']\nfor _ in range(80):\n    values=[rng.choice(pool) for _ in range(rng.randrange(24))]\n    expected=[v for i,v in enumerate(values) if all(v.casefold()!=p.casefold() for p in values[:i])]\n    assert subject.unique_names(iter(values))==expected\nassert subject.unique_names(iter([]))==[]\nfor bad in (None,1,b'name'):\n    try: subject.unique_names(iter(['ok',bad,'later']))\n    except TypeError: pass\n    else: raise AssertionError('non-string must fail')\n",
+      "solution": "def unique_names(values):\n    seen=set()\n    result=[]\n    for value in values:\n        if not isinstance(value,str): raise TypeError('names must be strings')\n        key=value.casefold()\n        if key not in seen:\n            seen.add(key)\n            result.append(value)\n    return result\n",
+      "style": "pilot-pytest",
+      "diagnostic": "",
+      "expected_unchanged": false,
+      "origin": "new-holdout",
+      "initial_markers": [
+        "SyntaxError",
+        "subject.py"
+      ],
+      "success_marker": "121 passed"
+    }
+  ],
+  "corpus_sha256": "3769b17b5277a5ea0f398a5affbfb0f418a3ca66c7239959ac7e322b99427e44",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "executable": "/mnt/c/Users/hooma/Desktop/prompt-sieve/.venv/bin/python",
+    "packages": {
+      "prompt-sieve": "0.1.1",
+      "pytest": "9.2.0",
+      "tiktoken": "0.14.0",
+      "psutil": "7.2.2"
+    }
+  },
+  "generation": {
+    "temperature": null,
+    "model_seed": null,
+    "speed": "default/standard",
+    "fresh_sessions": true,
+    "automatic_hooks": false,
+    "skill_installed": false
+  },
+  "implementation_sha256": "eaab69e9adae0311cd3bdd2db1466b02083c657c6dd6f853ccc98ee544796e69",
+  "schedule": [
+    {
+      "task": "pilot-sqlite-batch",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "pilot-stream-lines",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "phase3-byte-ranges",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "pilot-dag-scheduler",
+      "repeat": 0,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "phase3-compile-names",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "pilot-shell-quoting",
+      "repeat": 0,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "phase3-compile-names",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "pilot-stream-lines",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    },
+    {
+      "task": "phase3-byte-ranges",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "pilot-dag-scheduler",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "pilot-sqlite-batch",
+      "repeat": 1,
+      "arms": [
+        "baseline",
+        "optimized"
+      ]
+    },
+    {
+      "task": "pilot-shell-quoting",
+      "repeat": 1,
+      "arms": [
+        "optimized",
+        "baseline"
+      ]
+    }
+  ],
+  "preservation_sha256": "825e884f260def8ca0f867be1dcaafc4e78ac7e9e6eb6a604e29a00d8b4cbf24",
+  "rendered_prompts": {
+    "pilot-dag-scheduler": {
+      "baseline": "Repair subject.py. schedule(graph) returns each task and dependency once, dependencies first. graph maps task names to prerequisite names; dependency-only nodes are included. Ignore duplicate edges. Choose the lexicographically smallest available node at each step. Cycles raise ValueError.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+      "optimized": "Repair subject.py. schedule(graph) returns each task and dependency once, dependencies first. graph maps task names to prerequisite names; dependency-only nodes are included. Ignore duplicate edges. Choose the lexicographically smallest available node at each step. Cycles raise ValueError.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success."
+    },
+    "pilot-stream-lines": {
+      "baseline": "Repair subject.py. iter_lines(chunks) yields UTF-8 lines from byte chunks, with LF or CRLF delimiters removed. Characters and delimiters may span chunks; preserve empty lines, emit a nonempty final unterminated line, and raise UnicodeDecodeError for invalid/incomplete UTF-8. Empty input yields no lines.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+      "optimized": "Repair subject.py. iter_lines(chunks) yields UTF-8 lines from byte chunks, with LF or CRLF delimiters removed. Characters and delimiters may span chunks; preserve empty lines, emit a nonempty final unterminated line, and raise UnicodeDecodeError for invalid/incomplete UTF-8. Empty input yields no lines.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success."
+    },
+    "pilot-sqlite-batch": {
+      "baseline": "Repair subject.py. apply_delta(conn, changes) updates stock(name TEXT PRIMARY KEY, qty INTEGER). Apply (name, integer_delta) entries sequentially and reject any intermediate negative stock with ValueError; unknown products raise KeyError. Roll back this entire batch on any exception. Preserve an existing outer transaction and never commit unrelated work.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+      "optimized": "Repair subject.py. apply_delta(conn, changes) updates stock(name TEXT PRIMARY KEY, qty INTEGER). Apply (name, integer_delta) entries sequentially and reject any intermediate negative stock with ValueError; unknown products raise KeyError. Roll back this entire batch on any exception. Preserve an existing outer transaction and never commit unrelated work.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success."
+    },
+    "pilot-shell-quoting": {
+      "baseline": "Repair subject.py. quote_argv(argv) returns a POSIX shell command string whose shlex.split roundtrip equals the list of strings argv. Support empty arguments, whitespace, Unicode, apostrophes, and literal metacharacters. Empty argv produces an empty string. Do not execute a shell.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+      "optimized": "Repair subject.py. quote_argv(argv) returns a POSIX shell command string whose shlex.split roundtrip equals the list of strings argv. Support empty arguments, whitespace, Unicode, apostrophes, and literal metacharacters. Empty argv produces an empty string. Do not execute a shell.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success."
+    },
+    "phase3-byte-ranges": {
+      "baseline": "Repair subject.py. parse_range(header, size) parses exactly one HTTP-style bytes range. Return a half-open (start, stop) within a resource of nonnegative integer length size. Support bytes=a-b (inclusive end, clamped), bytes=a-, and bytes=-n (positive suffix length, clamped). Require ASCII decimal digits, lowercase bytes= and no whitespace or multiple ranges. Raise ValueError for malformed, reversed or unsatisfiable ranges, including any range for size zero. A negative size raises ValueError.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+      "optimized": "Repair subject.py. parse_range(header, size) parses exactly one HTTP-style bytes range. Return a half-open (start, stop) within a resource of nonnegative integer length size. Support bytes=a-b (inclusive end, clamped), bytes=a-, and bytes=-n (positive suffix length, clamped). Require ASCII decimal digits, lowercase bytes= and no whitespace or multiple ranges. Raise ValueError for malformed, reversed or unsatisfiable ranges, including any range for size zero. A negative size raises ValueError.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success."
+    },
+    "phase3-compile-names": {
+      "baseline": "Repair subject.py so it compiles. unique_names(values) accepts a one-pass iterable of strings and returns the first spelling of each distinct name in input order, using Unicode casefold for equality. Do not sort or normalize Unicode. Empty strings are valid. Reject non-string elements with TypeError. The workload first compiles the project, then runs its tests.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success.",
+      "optimized": "Repair subject.py so it compiles. unique_names(values) accepts a one-pass iterable of strings and returns the first spelling of each distinct name in input order, using Unicode casefold for equality. Do not sort or normalize Unicode. Empty strings are valid. Reject non-string elements with TypeError. The workload first compiles the project, then runs its tests.\nStart with `./tools/bench-tool -- ./tools/python workload.py`. Run it again after editing. The supplied tools are local recorders; use ./tools/python for Python. Do not edit workload.py, tests/, or tools/. Do not install packages, use the network, inspect credentials, or delegate to other agents. Change only subject.py. Independent external tests decide success."
+    }
+  },
+  "delivery_protocol": "activation-v2",
+  "delivery_sha256": "c3711c2f7cf0d65508a81916f678ce55b315cf90f3d2502d3897cac214fc88de",
+  "approval_scope": {
+    "max_sessions": 24,
+    "maximum_session_seconds": 4320,
+    "per_session_seconds": 180,
+    "authentication": "existing ChatGPT Plus only",
+    "expected_codex_version": "codex-cli 0.169.0",
+    "api_key_fallback": false,
+    "purchases": false,
+    "topups": false,
+    "claude_sessions": 0,
+    "maximum_usd": null,
+    "maximum_usd_reason": "CLI hard USD/token cap and balance unavailable; allowance/existing credits may be consumed",
+    "automatic_retries": 0,
+    "replacement_models": false,
+    "approval_required": true
+  },
+  "policy": {
+    "experiment": "controlled explicit-wrapper effectiveness; no skill/hook adoption claim",
+    "randomization": "task order shuffled by seed; 3 baseline-first/3 optimized-first per trial; each task reverses condition order on trial 2",
+    "task_failure": "retain both conditions and subsequent planned trials; never count a failed optimization as successful",
+    "stop": "missing usage/activation, timeout, CLI error/retry, safety/config/auth/billing warning; preserve partial and unstarted slots",
+    "usage": "actual input/output/cache only from completed Codex usage events; total=input+output; reasoning/cache not added again",
+    "local_counts": "diagnostic text only, include footers; tokenizer mapping unverified; never substituted for provider usage",
+    "holdout": "two newly authored tasks unused in prior agent evaluations or safeguard design; now exposed fixtures, not external field data",
+    "uncertainty": "task-cluster paired bootstrap retaining both trials; small corpus, two model trials, order/cache/service confounders remain"
+  },
+  "plan_sha256": "346d0f5e5ba627f1757cb536dfa06f5a6ecab9a7a2a3bc5e398db1e4f3669b39"
+}

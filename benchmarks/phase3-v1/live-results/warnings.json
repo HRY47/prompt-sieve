@@ -1,0 +1,242 @@
+[
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 0,
+    "arm": "optimized",
+    "stderr_sha256": "bc3d991ad161d54d02460b945408f707139ec918d022aa95d7f0ab9ef2726bc9",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 0,
+    "arm": "baseline",
+    "stderr_sha256": "478ec2d33332ba382aa86dcbb2b935ec23a29cc1c7d9c2498b0b7de52af20192",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 0,
+    "arm": "baseline",
+    "stderr_sha256": "f663cf05fd4ff4f902c3ec7e1d921cb7e22a4f363b286d931264f6552b37b497",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 0,
+    "arm": "optimized",
+    "stderr_sha256": "47cb0cf81720a89c3d7a5cb10da23a782e3ec7755262e8960e7b79987332396c",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 0,
+    "arm": "optimized",
+    "stderr_sha256": "da1279b5f5b75d7a39f38d8c78687a46c8f4ca92bfd18b96c8f661c80053d634",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 0,
+    "arm": "baseline",
+    "stderr_sha256": "1cd144d2b81390e33427bdf4013fffe90cc45f992a22bbd716d70b82178cc145",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 0,
+    "arm": "optimized",
+    "stderr_sha256": "2b16b9e566ba95bc80759f59d48703816b394b155244c7b2c2d40d4c86621f6a",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 0,
+    "arm": "baseline",
+    "stderr_sha256": "1b36b1551ce36bd0c4e108d1d05e2ff0646b320013dab752f5dd09dcaf7a4746",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 0,
+    "arm": "baseline",
+    "stderr_sha256": "741ffbcbb2d8120792a8ad1bb30cb6ca87296d73fdbeeebe1b46e845ff2a368a",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 0,
+    "arm": "optimized",
+    "stderr_sha256": "f086ad95adc86c82a08404bdbd79248eb36c3f0d9ebf816e41bb833c9a884ba7",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 0,
+    "arm": "baseline",
+    "stderr_sha256": "f24ae2d7bf6ee99b06f41fae81e049219a2293d91505531edf865dd3b663f628",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 0,
+    "arm": "optimized",
+    "stderr_sha256": "da45ffe755e63eb2a6f10a4e733015cadeabfe5df3f4c8c9358bd1129eb6fb72",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 1,
+    "arm": "optimized",
+    "stderr_sha256": "2ecd797eb0e91daf88c8cbe41827bd020369211a870ad7dd34cc555ff58bcaa8",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-compile-names",
+    "repeat": 1,
+    "arm": "baseline",
+    "stderr_sha256": "0f476ff6f9ef310efafb512c441f0c94f2a851d937ab0737c1d1b5916e5bdf31",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 1,
+    "arm": "optimized",
+    "stderr_sha256": "52dca9a808a4adf7f40c8b974c15952d41dc1a3623c1ebb9dc55a572d41f9ba8",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-stream-lines",
+    "repeat": 1,
+    "arm": "baseline",
+    "stderr_sha256": "de005ba7457c0b3506a58424949864d8e9657e5cf29f702c7443274b355b0314",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 1,
+    "arm": "baseline",
+    "stderr_sha256": "3b066d69b28f14ced583e0d3b1fc2058ba53f2d5275561c5203527332e6f07a2",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "phase3-byte-ranges",
+    "repeat": 1,
+    "arm": "optimized",
+    "stderr_sha256": "8284d5bc7689e0a49cc8b595e3da098c4c7581da0409b91ffdb883a11e813072",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 1,
+    "arm": "baseline",
+    "stderr_sha256": "196487b1ae21215f44acdb118421c2653a1760caaf8e50680f8fef5f7daa9e32",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-dag-scheduler",
+    "repeat": 1,
+    "arm": "optimized",
+    "stderr_sha256": "eb2b8d49f1e3c7abd0a8c2ee6c855d5b70e4ee2251dc1c07971da0117646bc73",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 1,
+    "arm": "baseline",
+    "stderr_sha256": "859971eede547c3222ddaa42e23044b21b0bf53da9b2d30ea69f454aa1ed0b02",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-sqlite-batch",
+    "repeat": 1,
+    "arm": "optimized",
+    "stderr_sha256": "8073b3fdc46f81616d1776bce838fcfe75c42dbe53c6673c83d5af1cc771f06a",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 1,
+    "arm": "optimized",
+    "stderr_sha256": "896343b0381f0e8682ad077a317af21c67a7702f7362a37a60255d833ca21eed",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  },
+  {
+    "task": "pilot-shell-quoting",
+    "repeat": 1,
+    "arm": "baseline",
+    "stderr_sha256": "ed81df32179a11fb0276c05611fc1db32fc7c67784b5bc38dbd416c0e0ab9360",
+    "stderr_lines": 1,
+    "known_helper_alias_warnings": 1,
+    "unexpected_stderr_lines": 0,
+    "billing_or_retry_warning_observed": false
+  }
+]

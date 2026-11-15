@@ -1,0 +1,19 @@
+{
+  "model_sessions": 0,
+  "provider_usage": null,
+  "passed": false,
+  "conditions": {
+    "baseline": {
+      "sandbox_exit_code": 1,
+      "stderr_sha256": "157eaa7d7846922268afb0a228321c6edef6990f0e8459690dadacc417697df6",
+      "passed": false,
+      "error": "nested app-server socket directory rejected"
+    },
+    "optimized": {
+      "sandbox_exit_code": 1,
+      "stderr_sha256": "1d9e61bcfa647404e46f55a03715a298f253e2d44d9406fcc8c9b0890684acbb",
+      "passed": false,
+      "error": "nested app-server socket directory rejected"
+    }
+  }
+}

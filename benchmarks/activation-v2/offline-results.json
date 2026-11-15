@@ -1,0 +1,272 @@
+{
+  "protocol": "activation-v2",
+  "model_sessions": 0,
+  "provider_usage": null,
+  "counter": {
+    "spec": "tiktoken:o200k_base",
+    "provider_usage": false,
+    "kind": "text_tokenizer",
+    "target_model_verified": false,
+    "package_version": "0.14.0",
+    "vocabulary_sha256": "ad38f5cda9ddec2ed5661c7a7ff24531f79914267fc4814837325ce53d700e41"
+  },
+  "boundary": "local_process_only",
+  "reference_repair": true,
+  "conditions": {
+    "baseline": {
+      "initial_revision": "4ff1df795c7016ecbbfa4c9b73a158ab5ef0ace1",
+      "seed_revision": "4ff1df795c7016ecbbfa4c9b73a158ab5ef0ace1",
+      "initial_files_sha256": "7006dcb4273674b1f75ed0a176e9a21c7879aa830fcb69522e893c0ca7985393",
+      "prompt_sha256": "a9c1bad7b5dbc0e52fbd594a7b8ab0b38b16362d0957220321a987f5dec7b644",
+      "executions": [
+        {
+          "exit_code": 1,
+          "expected": 1,
+          "stdout_sha256": "e7e93733a862de9fa24d95d48851bd7ff9f449b57622287856304d4ee7fc6edd",
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "expected": 0,
+          "stdout_sha256": "0fe705fd38b14ae1cec7a03813585917c0f0d18dbdeb8ecfac236fe8d35698ef",
+          "stderr_bytes": 0
+        }
+      ],
+      "trace": [
+        {
+          "arm": "baseline",
+          "changed": false,
+          "command_seconds": 1.853048777999902,
+          "compression_seconds": 0,
+          "delivered_bytes_sha256": "e7e93733a862de9fa24d95d48851bd7ff9f449b57622287856304d4ee7fc6edd",
+          "diagnostics_preserved": true,
+          "disposition": "baseline_passthrough",
+          "eligible": true,
+          "emitted": true,
+          "evidence": "local_process_stdout",
+          "exit_code": 1,
+          "footer_present": false,
+          "footer_sha256": null,
+          "integration": "codex-wrapper",
+          "original_bytes_sha256": "e7e93733a862de9fa24d95d48851bd7ff9f449b57622287856304d4ee7fc6edd",
+          "overhead_seconds": 2.2719996195519343e-06,
+          "protocol": "activation-v2",
+          "raw_bytes": 10894,
+          "raw_serialized_tokens": null,
+          "raw_sha256": "e7e93733a862de9fa24d95d48851bd7ff9f449b57622287856304d4ee7fc6edd",
+          "raw_text_tokens": 2628,
+          "raw_trimmed_sha256": "7460c1a275ada4b6c34a6f7cc3ce0a91cf88725623045c6e8a4dbc8c1f86f081",
+          "reason": "baseline_passthrough",
+          "recovery_verified": false,
+          "required_markers": [
+            "FAILED tests/test_public.py::test_regression",
+            "AssertionError",
+            "1 failed",
+            "120 passed"
+          ],
+          "route": "baseline_passthrough",
+          "visible_bytes": 10894,
+          "visible_serialized_tokens": null,
+          "visible_sha256": "e7e93733a862de9fa24d95d48851bd7ff9f449b57622287856304d4ee7fc6edd",
+          "visible_text_tokens": 2628,
+          "visible_trimmed_sha256": "7460c1a275ada4b6c34a6f7cc3ce0a91cf88725623045c6e8a4dbc8c1f86f081"
+        },
+        {
+          "arm": "baseline",
+          "changed": false,
+          "command_seconds": 1.2551734450007643,
+          "compression_seconds": 0,
+          "delivered_bytes_sha256": "0fe705fd38b14ae1cec7a03813585917c0f0d18dbdeb8ecfac236fe8d35698ef",
+          "diagnostics_preserved": true,
+          "disposition": "baseline_passthrough",
+          "eligible": true,
+          "emitted": true,
+          "evidence": "local_process_stdout",
+          "exit_code": 0,
+          "footer_present": false,
+          "footer_sha256": null,
+          "integration": "codex-wrapper",
+          "original_bytes_sha256": "0fe705fd38b14ae1cec7a03813585917c0f0d18dbdeb8ecfac236fe8d35698ef",
+          "overhead_seconds": 2.7539999791770242e-06,
+          "protocol": "activation-v2",
+          "raw_bytes": 10067,
+          "raw_serialized_tokens": null,
+          "raw_sha256": "0fe705fd38b14ae1cec7a03813585917c0f0d18dbdeb8ecfac236fe8d35698ef",
+          "raw_text_tokens": 2407,
+          "raw_trimmed_sha256": "5462edf926311ce59f827d022a29da5ccee8a491b35cf35339233b711f7ebe9b",
+          "reason": "baseline_passthrough",
+          "recovery_verified": false,
+          "required_markers": [
+            "121 passed"
+          ],
+          "route": "baseline_passthrough",
+          "visible_bytes": 10067,
+          "visible_serialized_tokens": null,
+          "visible_sha256": "0fe705fd38b14ae1cec7a03813585917c0f0d18dbdeb8ecfac236fe8d35698ef",
+          "visible_text_tokens": 2407,
+          "visible_trimmed_sha256": "5462edf926311ce59f827d022a29da5ccee8a491b35cf35339233b711f7ebe9b"
+        }
+      ],
+      "activation": {
+        "passed": true,
+        "failures": [],
+        "boundary": "local_process_only",
+        "eligible_outputs": 2,
+        "verified_compressed_outputs": 0,
+        "eligible_compressed_fraction": 0.0,
+        "skip_reasons": {
+          "baseline_passthrough": 2
+        }
+      },
+      "transcript_match_contract": {
+        "passed": true,
+        "failures": [],
+        "boundary": "synthetic_transcript_contract_only",
+        "eligible_outputs": 2,
+        "verified_compressed_outputs": 0,
+        "eligible_compressed_fraction": 0.0,
+        "skip_reasons": {
+          "baseline_passthrough": 2
+        }
+      },
+      "independent_checks": {
+        "passed": true,
+        "private_passed": true,
+        "public_passed": true,
+        "immutable_files_ok": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "diagnostic_sha256": "eb6f910faa2d4356f31844b4e1df82f85f36f98a87da17e1d749de134734148f"
+      }
+    },
+    "optimized": {
+      "initial_revision": "4ff1df795c7016ecbbfa4c9b73a158ab5ef0ace1",
+      "seed_revision": "4ff1df795c7016ecbbfa4c9b73a158ab5ef0ace1",
+      "initial_files_sha256": "7006dcb4273674b1f75ed0a176e9a21c7879aa830fcb69522e893c0ca7985393",
+      "prompt_sha256": "a9c1bad7b5dbc0e52fbd594a7b8ab0b38b16362d0957220321a987f5dec7b644",
+      "executions": [
+        {
+          "exit_code": 1,
+          "expected": 1,
+          "stdout_sha256": "0f106e534a16b3817a5c3aef99b0d64854c6fcaa5b06c84fc7af4bd710ce0329",
+          "stderr_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "expected": 0,
+          "stdout_sha256": "0ba17f936557abfb93067f65cc8741724de65beb91e0ccfdc1980f6c9a88b4de",
+          "stderr_bytes": 0
+        }
+      ],
+      "trace": [
+        {
+          "arm": "optimized",
+          "changed": true,
+          "command_seconds": 1.7985631929996089,
+          "compression_seconds": 0.01488723599959485,
+          "delivered_bytes_sha256": "0f106e534a16b3817a5c3aef99b0d64854c6fcaa5b06c84fc7af4bd710ce0329",
+          "diagnostics_preserved": true,
+          "disposition": "compressed",
+          "eligible": true,
+          "emitted": true,
+          "evidence": "local_process_stdout",
+          "exit_code": 1,
+          "footer_present": true,
+          "footer_sha256": "20efdd0444dde994a7128f0cbe3c147ee71e128f3f9abcf071ec94a8ff2182ca",
+          "integration": "codex-wrapper",
+          "original_bytes_sha256": "8f0e7b60ec2ed4c5c892aeb3641d3ab27f6a23249142417f1b78e58ed9d2008c",
+          "overhead_seconds": 0.014952200000152516,
+          "protocol": "activation-v2",
+          "raw_bytes": 10895,
+          "raw_serialized_tokens": null,
+          "raw_sha256": "8f0e7b60ec2ed4c5c892aeb3641d3ab27f6a23249142417f1b78e58ed9d2008c",
+          "raw_text_tokens": 2627,
+          "raw_trimmed_sha256": "83905d1064f7d8b3241a0d2e4ba1f3abbdea0acf9b43775cfb463e38c9ec4346",
+          "reason": "compressed",
+          "recovery_verified": true,
+          "required_markers": [
+            "FAILED tests/test_public.py::test_regression",
+            "AssertionError",
+            "1 failed",
+            "120 passed"
+          ],
+          "route": "production_wrapper",
+          "visible_bytes": 1582,
+          "visible_serialized_tokens": null,
+          "visible_sha256": "0f106e534a16b3817a5c3aef99b0d64854c6fcaa5b06c84fc7af4bd710ce0329",
+          "visible_text_tokens": 414,
+          "visible_trimmed_sha256": "a6826668366eb9b30c9c747f6112810cfa7c247d5d2110e5933d95dd7827c197"
+        },
+        {
+          "arm": "optimized",
+          "changed": true,
+          "command_seconds": 1.126262654999664,
+          "compression_seconds": 0.013982931999635184,
+          "delivered_bytes_sha256": "0ba17f936557abfb93067f65cc8741724de65beb91e0ccfdc1980f6c9a88b4de",
+          "diagnostics_preserved": true,
+          "disposition": "compressed",
+          "eligible": true,
+          "emitted": true,
+          "evidence": "local_process_stdout",
+          "exit_code": 0,
+          "footer_present": true,
+          "footer_sha256": "68d0b467f877dcaba72e314070db5920b9423d6639fbd75db3bd8630be4e9464",
+          "integration": "codex-wrapper",
+          "original_bytes_sha256": "a427a2eb0c970a7c4a31278bd7ddfe763513aded4529635cc64fd2d5c7cbc1a7",
+          "overhead_seconds": 0.014054119000320497,
+          "protocol": "activation-v2",
+          "raw_bytes": 10068,
+          "raw_serialized_tokens": null,
+          "raw_sha256": "a427a2eb0c970a7c4a31278bd7ddfe763513aded4529635cc64fd2d5c7cbc1a7",
+          "raw_text_tokens": 2406,
+          "raw_trimmed_sha256": "b9d890e7d06dc927305d586bcecaadc4a3c56f549640dfad37dde70844440abe",
+          "reason": "compressed",
+          "recovery_verified": true,
+          "required_markers": [
+            "121 passed"
+          ],
+          "route": "production_wrapper",
+          "visible_bytes": 660,
+          "visible_serialized_tokens": null,
+          "visible_sha256": "0ba17f936557abfb93067f65cc8741724de65beb91e0ccfdc1980f6c9a88b4de",
+          "visible_text_tokens": 171,
+          "visible_trimmed_sha256": "09bc906caf2a2c8c0552a55904b568b8fa1337ce3a2c4fd6381d54950e9751c2"
+        }
+      ],
+      "activation": {
+        "passed": true,
+        "failures": [],
+        "boundary": "local_process_only",
+        "eligible_outputs": 2,
+        "verified_compressed_outputs": 2,
+        "eligible_compressed_fraction": 1.0,
+        "skip_reasons": {
+          "compressed": 2
+        }
+      },
+      "transcript_match_contract": {
+        "passed": true,
+        "failures": [],
+        "boundary": "synthetic_transcript_contract_only",
+        "eligible_outputs": 2,
+        "verified_compressed_outputs": 2,
+        "eligible_compressed_fraction": 1.0,
+        "skip_reasons": {
+          "compressed": 2
+        }
+      },
+      "independent_checks": {
+        "passed": true,
+        "private_passed": true,
+        "public_passed": true,
+        "immutable_files_ok": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "diagnostic_sha256": "eb6f910faa2d4356f31844b4e1df82f85f36f98a87da17e1d749de134734148f"
+      }
+    }
+  },
+  "passed": true,
+  "identical_initial_revisions": true,
+  "identical_prompts": true
+}

@@ -334,6 +334,18 @@ OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python scripts/phase3_deadlines.py
 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python scripts/phase3_benchmark.py
 ```
 
+## Paired coding workload benchmark (v0.2)
+
+A reproducible [24-task benchmark framework](benchmarks/README.md) compares
+Claude Code hooks and Codex wrapper/skill conditions in disposable Git
+repositories. It exports JSON, CSV and Markdown, separates reported provider
+usage from text counts and request estimates, and checks task correctness
+independently. Actual agent runs require explicit approval.
+
+The [local fixture report](benchmarks/results/fixture-v1/report.md) validates
+integration output and measurement plumbing. It does not establish real-world
+agent token savings, task success, remote latency improvements or money saved.
+
 ## Tests and real integrations
 
 ```bash
@@ -408,8 +420,8 @@ which Claude Code normally uses for its Bash tool.
 
 ### Codex
 
-Codex can't replace a tool's output from a hook yet, so the integration is a
-skill plus a wrapper command:
+Codex supports an explicit wrapper, an advisory skill, and an optional command
+rewrite hook. Installing the skill alone does not intercept tools:
 
 ```bash
 pipx install git+https://github.com/HRY47/prompt-sieve   # or: pip install .
@@ -423,6 +435,34 @@ commands as:
 ```bash
 prompt-sieve run -- pytest -q
 ```
+
+For supported Codex versions, opt into the POSIX hook separately:
+
+```bash
+prompt-sieve install codex --scope project --with-hook
+# remove our hook and skill, preserving unrelated hook handlers:
+prompt-sieve install codex --scope project --with-hook --uninstall
+```
+
+The installer merges a `PreToolUse` handler into `.codex/hooks.json` and pins the
+installed Python/package location. It preserves other handlers and does not
+change Codex trust settings. Restart Codex and complete its project hook trust
+review. The hook rewrites simple foreground `pytest`, `python -m pytest`, and
+`cargo test/check` commands through the wrapper. It skips complex shell syntax,
+background commands, explicit escalation requests, source readers and commands
+already wrapped. Use the explicit wrapper for other diagnostics.
+
+The current [Codex hook contract](https://developers.openai.com/codex/hooks)
+supports command rewriting through `PreToolUse.updatedInput`; a Claude-style
+`updatedToolOutput` replacement is not documented. Hook errors can fail open,
+and configuration sources merge. Installation is not proof of activation:
+verify the shortened-output footer and recoverable original. Native Windows
+hook execution is not supported by this POSIX launcher; use WSL.
+
+For controlled experiments, use the same project diagnostic entrypoint in both
+conditions and let the harness select its route. The versioned
+[activation protocol](benchmarks/activation-v2/README.md) separates this wrapper
+effectiveness test from optional-hook and agent-selected adoption tests.
 
 `run` works the same everywhere, including with other agents and in scripts:
 

@@ -1,0 +1,13 @@
+task,repeat,order,baseline_success,optimized_success,baseline_total_tokens,optimized_total_tokens,provider_savings_fraction,regression,complete
+pilot-sqlite-batch,0,optimized then baseline,True,True,60003,52582,0.1236771494758595,False,True
+pilot-stream-lines,0,baseline then optimized,True,True,58073,52268,0.09996039467566686,False,True
+phase3-byte-ranges,0,optimized then baseline,True,True,58290,53228,0.08684165379996567,False,True
+pilot-dag-scheduler,0,optimized then baseline,True,True,57785,52334,0.09433243921432899,False,True
+phase3-compile-names,0,baseline then optimized,True,True,57885,55446,0.042135268204197995,False,True
+pilot-shell-quoting,0,baseline then optimized,True,True,65474,52263,0.20177475028255487,False,True
+phase3-compile-names,1,optimized then baseline,True,True,72350,84227,-0.16416033172080158,False,True
+pilot-stream-lines,1,optimized then baseline,True,True,57873,52235,0.09742021322551109,False,True
+phase3-byte-ranges,1,baseline then optimized,True,True,61850,80070,-0.2945836701697655,False,True
+pilot-dag-scheduler,1,baseline then optimized,True,True,85703,52244,0.3904064035097955,False,True
+pilot-sqlite-batch,1,baseline then optimized,True,True,57573,52473,0.08858319003699655,False,True
+pilot-shell-quoting,1,optimized then baseline,True,True,51970,51924,0.0008851260342505052,False,True
