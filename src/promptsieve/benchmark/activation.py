@@ -117,7 +117,7 @@ def audit(trace, arm, outputs=None, require_rerun=True):
             failures.append("diagnostics_missing")
         if matched is not None and any(m not in matched for m in row.get("required_markers", [])):
             failures.append("model_visible_diagnostics_missing")
-        if row.get("disposition") in ("storage_fallback", "compressed_without_recovery"):
+        if row.get("disposition") in ("storage_fallback", "compression_fallback", "compressed_without_recovery"):
             failures.append("unrecoverable_or_fallback")
         if arm == "baseline":
             if row.get("changed") or row.get("original_bytes_sha256") != row.get("delivered_bytes_sha256"):

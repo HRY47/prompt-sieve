@@ -28,7 +28,7 @@ def test_dedupe_and_frames():
     lines += ["Exception in thread main java.lang.IllegalStateException: boom"]
     lines += [f"\tat com.acme.Foo.bar{i}(Foo.java:{i})" for i in range(40)]
     out = LogCompressor(max_frames=10).apply("\n".join(lines))
-    assert "[x6]" in out
+    assert "2026-11-08T10:00:00 retrying connection\n... [previous line repeated 5 more times]\n" in out
     assert "more frames" in out
     assert "IllegalStateException: boom" in out
 

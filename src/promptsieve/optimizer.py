@@ -163,9 +163,18 @@ def _optimize(
             c.reasons.append(f"saves {c.savings:+.1%}, below the {min_savings:.0%} minimum")
         return c
 
-    base = normalize(text)
-    n = counter.count(base)
-    normalized = gate(Candidate("normalize", base, n, saved(n), False, n <= orig_tokens))
+    # A failing strategy becomes a rejected candidate; it never takes the
+    # original or the other strategies down with it. Only the exception class
+    # is recorded: backend messages can embed prompt text.
+    failures: List[tuple] = []
+    try:
+        base = normalize(text)
+        n = counter.count(base)
+        normalized = gate(Candidate("normalize", base, n, saved(n), False, n <= orig_tokens))
+    except Exception as e:
+        base = text
+        failures.append(("normalize", f"normalization failed ({type(e).__name__})"))
+        normalized = Candidate("normalize", text, orig_tokens, 0.0, False, False, [failures[-1][1]])
     # Whitespace-only edits can flip answers (Phase 3: one removed space turned
     # Qwen's 42 into 10). Small cosmetic savings are declined in every mode
     # unless normalization was explicitly requested.
@@ -185,13 +194,21 @@ def _optimize(
     # -- logs ---------------------------------------------------------------
     if "logs" in wanted:
         lc = LogCompressor(**(log_options or {}))
-        out = lc.apply(text)
-        n = counter.count(out)
-        missing = lc.verify(text, out)
-        c = Candidate("logs", out, n, saved(n), True, not missing)
-        if missing:
-            c.reasons.append(f"dropped {len(missing)} error/summary line(s)")
-        cands.append(gate(c))
+        try:
+            out = lc.apply(text)
+            n = counter.count(out)
+            missing = lc.verify(text, out)
+            altered = lc.altered(text, out)
+        except Exception as e:
+            failures.append(("logs", f"compression failed ({type(e).__name__})"))
+            cands.append(Candidate("logs", text, orig_tokens, 0.0, True, False, [failures[-1][1]]))
+        else:
+            c = Candidate("logs", out, n, saved(n), True, not missing and not altered)
+            if missing:
+                c.reasons.append(f"dropped {len(missing)} error/summary/command line(s)")
+            if altered:
+                c.reasons.append(f"altered {len(altered)} retained line(s)")
+            cands.append(gate(c))
 
     # Explicit full mode preserves the experimental ML feature. The fast and
     # balanced policies use an optimistic savings ceiling, not a promise of gain.
@@ -244,7 +261,14 @@ def _optimize(
     if langs:
         if translator is None:
             from .strategies.translate import get_translator
-            translator = get_translator(translation_backend)
+            try:
+                translator = get_translator(translation_backend)
+            except Exception as e:  # backend not installed, model unavailable, ...
+                failures.append(("translation", f"translator unavailable ({type(e).__name__})"))
+                cands += [Candidate(f"translate:{lang}", base, orig_tokens, 0.0, True, False,
+                                    [failures[-1][1]]) for lang in langs]
+                langs = []
+    if langs:
         cands += _translation_candidates(
             base, text, langs, translator, src_lang, counter, orig_tokens,
             min_savings, min_preservation, min_chrf, roundtrip, per_segment,
@@ -267,6 +291,8 @@ def _optimize(
     best = min(passed, key=lambda c: (c.tokens, c.lossy, cands.index(c)))
     result = OptimizeResult(counter.name, orig_tokens, cands, best)
     result.mode = mode
+    # Strategy failures are visible (and keep the result out of the cache).
+    result.warnings.extend(f"{name}: {why}; candidate skipped" for name, why in failures)
     return result
 
 

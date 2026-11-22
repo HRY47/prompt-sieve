@@ -106,8 +106,9 @@ worker, avoiding a fork of live torch/OpenMP state. The worker is terminated on
 timeout; WSL process groups are cleaned up. The exact original is returned,
 with `timed_out=True` and a warning. Counts are `null` if counting did not finish;
 no estimate is silently substituted. An original not verified within
-`max_tokens` is marked unaccepted; the CLI writes the fallback but exits nonzero,
-and callers must not send it without checking. Deadlines include worker startup
+`max_tokens` is marked unaccepted; Python callers must not send it without
+checking, and the CLI writes nothing (no stdout, no `-o` file) and exits
+nonzero, as it already did without a deadline. Deadlines include worker startup
 and counting; OS scheduling, serialization and cleanup add overhead, so this is
 not a hard real-time guarantee. Slow/non-picklable custom adapters may fall back.
 CLI argument/counter preparation and imports before the API call are outside its
@@ -116,7 +117,19 @@ models. Use a main guard in scripts that call the timed Python API.
 
 `result.original_text` keeps an independent source snapshot even if the caller
 edits candidate objects. JSON includes it only with `include_text=True`.
-The CLI refuses to overwrite its source file, including resolved aliases.
+The CLI refuses to overwrite its source file, including resolved aliases, and
+writes `-o` files byte for byte (no newline translation). When `compress -`
+shortens piped input with a lossy strategy, the input exists nowhere else, so
+it is first saved privately, like `run` output, and the path is printed on
+stderr (even with `-q`; `original_saved_to` with `--json`). If it cannot be
+saved, the input is written unshortened. `--no-save` opts out.
+
+Failures fall back instead of losing text. A strategy that raises becomes a
+rejected candidate with a warning naming only the exception class, and the
+other candidates still compete. Any other failure inside optimization returns
+the exact original with a warning, as a timed-out run does. Invalid settings
+and an unmet `max_tokens` still raise `UsageError`. `prompt-sieve run` prints
+the command's exact output, with its exit status, if compression fails.
 
 The process-local result cache defaults to 128 entries, 8 MiB of serialized
 values, and a 300-second TTL; entry caps also bound key/metadata overhead. It
@@ -143,8 +156,8 @@ assert result.original_text == text
 
 | Strategy | Behavior | Limits |
 |---|---|---|
-| `normalize` | Removes terminal escapes, normalizes CRLF, cleans some trailing whitespace and repeated blank lines | Formatting changes; fenced/structured content is protected; general CR updates are retained |
-| `logs` | Removes recognized passing tests/install progress, collapses repeated nondiagnostic lines, focuses long logs around recognized diagnostics. Text before the first and after the last recognized log line (your instructions or question) is kept verbatim and verified. Long logs with no recognized diagnostic or summary are not truncated | Lossy: unknown lines between diagnostics can matter; lines that merely *look* like log output can be omitted; default keeps all Java frames |
+| `normalize` | Removes terminal escapes, normalizes CRLF, cleans some trailing whitespace (never after a line-ending backslash, where it changes a shell command) and repeated blank lines | Formatting changes; fenced/structured content is protected; general CR updates are retained |
+| `logs` | Removes recognized passing tests/install progress, collapses repeated nondiagnostic lines, focuses long logs around recognized diagnostics. Text before the first and after the last recognized log line (your instructions or question) is kept verbatim and verified. Diagnostics (including exception names such as `KeyError`) and echoed commands (`$ cmd`, `set -x` `+ cmd`) are kept; tracebacks are recognized behind CI timestamps and `docker compose` prefixes. Kept lines are verified to be verbatim and in order: notes such as `... [previous line repeated 4 more times]` are separate lines, never appended to a command or error. Long logs with no recognized diagnostic or summary are not truncated | Lossy: unknown lines between diagnostics can matter; lines that merely *look* like log output can be omitted; default keeps all Java frames |
 | `lingua` | Local LLMLingua-2 word pruning; skips protected segments and asks the model to retain digits and critical words | Local model required; critical item gate can reject damaged output |
 | `translate:XX` (Python API), `-l XX` (CLI) | Local prose translation with protected literals and a round-trip check | Experimental; back-translation does not prove correctness |
 | `mixed-per-paragraph` | Tries languages independently per unstructured paragraph | May lose terminology consistency and context across paragraphs |
@@ -196,7 +209,7 @@ text counts exclude chat protocol overhead; Anthropic counts a request.
 
 ```bash
 prompt-sieve run -- pytest -q          # keeps pytest's exit status; saves the full log
-pytest 2>&1 | prompt-sieve compress - -q
+pytest 2>&1 | prompt-sieve compress - -q   # saves the full input when shortened; stderr names the file
 # Bash: use `set -o pipefail` if the test exit status must propagate.
 prompt-sieve compress examples/pytest_run.log -s logs -o compact.log
 prompt-sieve count examples/prompt.md -c tiktoken:o200k_base -c heuristic

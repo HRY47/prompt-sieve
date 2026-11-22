@@ -48,6 +48,12 @@ If you need a detail that is not shown, search that file
 (`grep -n "pattern" /path/file.log`) instead of guessing or rerunning the
 command. Never assume what the removed lines said.
 
+Lines PromptSieve adds are always lines of their own, such as
+`... [12 lines omitted]` or `... [previous line repeated 4 more times]`.
+Every other line is exactly as the command printed it, so commands, paths and
+error messages can be copied as shown. `prompt-sieve compress -` prints where
+it saved shortened piped input on stderr.
+
 ## Do not use it for
 
 - source code, diffs or config files you will read or edit (you need them exact)

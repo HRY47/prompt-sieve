@@ -5,6 +5,15 @@ import re
 from ..protect import _FENCE, join_segments, split_segments
 
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)")
+_TRAILING = re.compile(r"(?m)(?<! )[ \t]{3,}$|\t+$")
+
+
+def _strip_trailing(m: re.Match) -> str:
+    # After a backslash, trailing whitespace is part of a command: `cmd \ `
+    # escapes a space, while `cmd \` continues the line. Removing it would
+    # turn one into the other.
+    line = m.string[m.string.rfind("\n", 0, m.start()) + 1:m.start()]
+    return m.group(0) if line.rstrip(" \t").endswith("\\") else ""
 
 
 def normalize(text: str) -> str:
@@ -36,7 +45,7 @@ def _normalize_region(text: str) -> str:
             # Preserve single trailing spaces too: the Phase 3 Persian replay
             # changes Qwen's answer from 42 to 10 if the paragraph separator
             # loses that byte. Two spaces are also a Markdown hard break.
-            s.text = re.sub(r"(?m)(?<! )[ \t]{3,}$|\t+$", "", s.text)
+            s.text = _TRAILING.sub(_strip_trailing, s.text)
         elif not s.text.strip():
             s.text = re.sub(r"\n{3,}", "\n\n", s.text)
     return join_segments(segs)

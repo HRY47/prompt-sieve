@@ -126,7 +126,7 @@ def audit(task, trace, outputs, arm, originals):
             failures.append("wrong_route_or_condition")
         if not row.get("diagnostics_preserved") or any(m not in text for m in row.get("required_markers", [])):
             failures.append("diagnostics_lost")
-        if row.get("disposition") in ("storage_fallback", "compressed_without_recovery", "execution_error"):
+        if row.get("disposition") in ("storage_fallback", "compression_fallback", "compressed_without_recovery", "execution_error"):
             failures.append("fallback_or_execution_error")
         changed = row.get("original_bytes_sha256") != row.get("delivered_bytes_sha256")
         if changed != bool(row.get("changed")):

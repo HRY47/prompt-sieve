@@ -168,6 +168,9 @@ def optimize(text, *args, mode=None, timeout_seconds=None, cache=True,
              cache_namespace='', ml_min_tokens=1024, ml_min_saved_tokens=256, **kwargs):
     """Optimize with an original fallback and optional hard process deadline.
 
+    Invalid settings raise UsageError, as does an unmet max_tokens without a
+    deadline. Any other failure returns the exact original with a warning.
+
     Omitted mode chooses fast for auto/rules; explicit ML requests retain legacy
     full behavior. mode='fast' enforces cost gates even for explicit ML requests.
     timeout_seconds includes child startup and counting; unknown fallback counts
@@ -202,6 +205,7 @@ def optimize(text, *args, mode=None, timeout_seconds=None, cache=True,
     if limit is not None and (not isinstance(limit,int) or limit<0): raise UsageError('max_tokens must be a nonnegative integer')
     for strategy in options['strategies']:
         if strategy not in ('auto','logs','normalize','lingua') and not (strategy.startswith('translate:') and strategy.partition(':')[2]): raise UsageError('unknown strategy')
+    _validate_log_options(options['log_options'])
     # With a deadline, even default tokenizer construction belongs in the child.
     if options['counter'] is None and timeout_seconds is None: options['counter']=get_counter()
     store=(DEFAULT_CACHE if cache is True else cache if isinstance(cache,OptimizationCache) else None) if timeout_seconds is None else None
@@ -220,9 +224,25 @@ def optimize(text, *args, mode=None, timeout_seconds=None, cache=True,
     else:
         try:
             result=_optimize(text,**options)
-        except (OSError,RuntimeError,TypeError) as exc:
+        except UsageError:
+            raise  # configuration errors and an unmet max_tokens are reported, never hidden
+        except Exception as exc:
+            # Anything else is a defect or a backend failure. The timed path
+            # already falls back for every worker error; do the same here so
+            # a bug in a strategy can never cost the caller their original.
             result=_fallback(text,None,getattr(options['counter'],'name','unknown'),mode,
                              f'optimization failed ({type(exc).__name__}); original returned',False,limit)
     if store is not None and key is not None and not result.timed_out and not result.warnings:
-        store.put(key,result)
+        try: store.put(key,result)
+        except Exception: pass  # caching is an optimization; the result is still valid
     return result
+
+
+def _validate_log_options(log_options):
+    """Reject bad log settings as usage errors before they can look like failures."""
+    if log_options is None: return
+    if not isinstance(log_options,dict): raise UsageError('log_options must be a dict')
+    from .strategies.logs import LogCompressor
+    try: LogCompressor(**log_options)
+    except TypeError: raise UsageError('unknown or invalid log option') from None
+    except ValueError: raise UsageError('log limits must be nonnegative and max_frames >= 2') from None

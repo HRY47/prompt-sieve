@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -32,16 +33,20 @@ def test_bench_with_command_runner(tmp_path, counter):
     assert s["answers_changed_vs_original"] == 0
 
 
-def run_cli(*args, stdin=None):
-    return subprocess.run([PY, "-m", "promptsieve", *args], input=stdin, capture_output=True, text=True, cwd=ROOT)
+def run_cli(*args, stdin=None, env=None):
+    return subprocess.run([PY, "-m", "promptsieve", *args], input=stdin, capture_output=True, text=True, cwd=ROOT,
+                          env=None if env is None else {**os.environ, **env})
 
 
-def test_cli_compress_stdin():
+def test_cli_compress_stdin(tmp_path):
     log = (ROOT / "examples" / "pytest_run.log").read_text()
-    p = run_cli("compress", "-", "-c", "heuristic", stdin=log)
+    p = run_cli("compress", "-", "-c", "heuristic", stdin=log, env={"PROMPTSIEVE_LOG_DIR": str(tmp_path)})
     assert p.returncode == 0, p.stderr
     assert "test_checkout_total FAILED" in p.stdout and "PASSED" not in p.stdout
     assert "-> logs" in p.stderr
+    saved = list(tmp_path.glob("*-stdin.log"))  # piped input exists nowhere else
+    assert len(saved) == 1 and saved[0].read_text(encoding="utf-8") == log
+    assert f"saved to {saved[0]}" in p.stderr
 
 
 def test_cli_count():

@@ -135,20 +135,46 @@ def cmd_compress(a):
     text = _read(a.file)
     kw = _opt_kwargs(a)
     res = optimize(text, strategies=a.strategy or ["auto"], **kw)
-    out = res.best.text
+    if not res.best.passed:
+        # Fail closed: an untimed run raises before writing anything, and a
+        # timed fallback must not reach a pipeline that ignores exit codes.
+        _report(a, res)
+        raise UsageError("no text was verified within --max-tokens; nothing was written")
+    out, saved = res.best.text, None
+    if res.best.lossy and a.file == "-":
+        # The source of piped input exists nowhere else. Keep it recoverable
+        # before handing on less than was read, as `prompt-sieve run` does.
+        if not a.no_save:
+            from .integrations.rawlog import save_raw
+            saved = save_raw(text, label="stdin")
+            if saved is None:
+                if a.max_tokens is not None and (res.original_tokens is None or res.original_tokens > a.max_tokens):
+                    _report(a, res)
+                    raise UsageError("could not save the full input and it does not fit --max-tokens; "
+                                     "nothing was written")
+                print("prompt-sieve compress: could not save the full input; writing it unshortened",
+                      file=sys.stderr)
+                out = text
     if a.output:
-        with open(a.output, "w", encoding="utf-8") as f:
+        with open(a.output, "w", encoding="utf-8", newline="") as f:
             f.write(out)
     else:
         sys.stdout.write(out)
+    _report(a, res, saved)
+
+
+def _report(a, res, saved=None):
     if a.json:
-        print(res.to_json(), file=sys.stderr)
-    elif not a.quiet:
+        data = json.loads(res.to_json())
+        if saved is not None:
+            data["original_saved_to"] = str(saved)
+        print(json.dumps(data, ensure_ascii=False, indent=2), file=sys.stderr)
+        return
+    if not a.quiet:
         print(f"\n{res.table()}\n-> {res.best.name}: {res.original_tokens} -> {res.best.tokens} tokens "
               f"({res.best.savings:+.1%})", file=sys.stderr)
-
-    if not res.best.passed:
-        raise UsageError("original fallback is not verified within --max-tokens; do not send it without checking")
+    if saved is not None:  # shown even with -q: it is the only way back to the input
+        print(f"[PromptSieve: the full input is saved to {saved}]", file=sys.stderr)
 
 
 def cmd_experiment(a):
@@ -272,6 +298,8 @@ def main(argv=None):
     s.add_argument("-o", "--output")
     s.add_argument("-q", "--quiet", action="store_true")
     s.add_argument("--json", action="store_true", help="report as JSON on stderr")
+    s.add_argument("--no-save", action="store_true",
+                   help="stdin only: do not keep a private copy of input that lossy compression shortened")
     _add_common(s)
     _add_translation(s)
     s.set_defaults(fn=cmd_compress)
