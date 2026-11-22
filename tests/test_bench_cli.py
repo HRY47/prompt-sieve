@@ -44,7 +44,8 @@ def test_cli_compress_stdin(tmp_path):
     assert p.returncode == 0, p.stderr
     assert "test_checkout_total FAILED" in p.stdout and "PASSED" not in p.stdout
     assert "-> logs" in p.stderr
-    saved = list(tmp_path.glob("*-stdin.log"))  # piped input exists nowhere else
+    # POSIX saves a flat log; Windows saves output.log in a fresh private folder.
+    saved = list(tmp_path.rglob("*.log"))  # piped input exists nowhere else
     assert len(saved) == 1 and saved[0].read_text(encoding="utf-8") == log
     assert f"saved to {saved[0]}" in p.stderr
 
