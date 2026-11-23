@@ -1,0 +1,17 @@
+{
+  "benchmarks/answer-quality-v1/cases.jsonl": "45c4a67beee5acf8dc64f174a7fa5eea42547d7a72815fdd570b6bb04cddfb2f",
+  "benchmarks/answer-quality-v1/offline-context-safeguards.json": "c2da00850a231cdb0c44d4089468c40a219c234efbfc33567b4655930abe1bd2",
+  "benchmarks/answer-quality-v1/offline-results.json": "545623b5aafc1dceaa6bc801280a688ceb26dc4c03a01308324fecb5bd9789cd",
+  "benchmarks/answer-quality-v1/prompts/buried-context.txt": "237ffe4ce8634735882801a87fc756d6bbada97a34c537865361a6e9dbed1479",
+  "benchmarks/answer-quality-v1/prompts/ci-traceback.txt": "bf339a1c4e832f424f72eaf8c69c74b9c0755be506158e7ff5ba68d29d0ae186",
+  "benchmarks/answer-quality-v1/prompts/code.txt": "b325f7aa179483fc2c4aad1097f441bb96c4ce2750f439a27a26b1fdc1226eec",
+  "benchmarks/answer-quality-v1/prompts/command.txt": "0d0b0227f82afa01caed8eb61c29ca8de857d86bc675d50092ac536264cf8fb5",
+  "benchmarks/answer-quality-v1/prompts/compiler.txt": "574b62ca6b482c7e51bcd6ec6e137e73ea12945143408e6a83e22d5fbabbc5aa",
+  "benchmarks/answer-quality-v1/prompts/constraints.txt": "a0916086818cdebf75c5121f11c5aeb2e40f18e39ac9f069e14fd6bb34d3cd3d",
+  "benchmarks/answer-quality-v1/prompts/fact.txt": "352e87759d2a3999dd65162ab5b7af6810568f1352fefbfd2d4c843530253bba",
+  "benchmarks/answer-quality-v1/prompts/python-error.txt": "3b961417d3df206145597b570955718e1c016943730fc099951302a3cc92df01",
+  "benchmarks/answer-quality-v1/prompts/request-binding.txt": "e169fe83c7caf51c48bbf99987b616f3d503644adb6c8c0bd9cff6b457b6afdf",
+  "benchmarks/answer-quality-v1/prompts/structured.txt": "3f7bc4bf9ce44550caf912dd28f6ae8bee9b71e50ae9c0a48e8f60a0adf62a92",
+  "benchmarks/answer-quality-v1/prompts/superseded.txt": "f19e51b963e15e2fde2fd7eee79df7b2c918cecc9cf3268a3a322a7bf971e9e8",
+  "benchmarks/answer-quality-v1/prompts/test-diagnostic.txt": "029bb1f6da2c6f664babe8edc218dfae044f084424df53705aa61aea1285faa9"
+}

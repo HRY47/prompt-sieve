@@ -1,0 +1,34 @@
+{
+  "measurement": "offline exact-line evidence comparison, no models",
+  "before_source_raw_sha256": "23107a6600adcebd707681a999e3262ca8e4576e4944351d5562e97a5cd58624",
+  "cases": [
+    {
+      "form": "underscore",
+      "binding": "INFO req_8f3a2c belongs to team cyan",
+      "error": "ERROR: req_8f3a2c terminated",
+      "before_binding_retained": false,
+      "after_binding_retained": true
+    },
+    {
+      "form": "hex",
+      "binding": "INFO 8ab3c4d5e6f708192a3b4c5d6e7f8091 belongs to team cyan",
+      "error": "ERROR: 8ab3c4d5e6f708192a3b4c5d6e7f8091 terminated",
+      "before_binding_retained": false,
+      "after_binding_retained": true
+    },
+    {
+      "form": "payment",
+      "binding": "INFO pi_4StRxA67kLm9 belongs to team cyan",
+      "error": "ERROR: pi_4StRxA67kLm9 terminated",
+      "before_binding_retained": false,
+      "after_binding_retained": true
+    },
+    {
+      "form": "numeric",
+      "binding": "INFO job_id=482 belongs to team cyan",
+      "error": "ERROR: job 482 terminated",
+      "before_binding_retained": false,
+      "after_binding_retained": true
+    }
+  ]
+}

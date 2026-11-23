@@ -1,0 +1,7 @@
+{
+  "format": "review-artifacts-v1",
+  "files_sha256": {
+    "methodology-reproduction.json": "ebef1bd982318ef615ccaa94fa5986f1e2222e86d94d330b748868c45adf7993",
+    "validation.json": "b5079c70fbd86936ea1bda9e70dff57c089848f2180cca175ab95a939692371b"
+  }
+}

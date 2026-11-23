@@ -1,0 +1,1345 @@
+{
+  "schema_version": 3,
+  "suite_version": "answer-quality-v1",
+  "suite_sha256": "cee12dbd34e8e44fae86606cedd4c31400df6c07ac7e87a853332dff5f551934",
+  "evaluation_role": "post_fix_regression",
+  "measurement_kind": "offline_information_preservation",
+  "model": null,
+  "provider_usage": null,
+  "provider_usage_reason": "not collected by this evaluator",
+  "version": "0.2.0",
+  "python": "3.12.3",
+  "implementation_sha256": "45c251765555d7cb9f87de986c19c129a7887041f6d11d65296ae50a996c4d70",
+  "implementation": {
+    "format": "source-manifest-v1",
+    "source_root": "src/promptsieve",
+    "normalization": "CRLF to LF; paths relative to repository, POSIX separators",
+    "files": {
+      "src/promptsieve/__init__.py": {
+        "raw_sha256": "52016871462ccc119aab590c05b16a50087425f6c5cc419ae95efa2f800d23f5",
+        "lf_sha256": "21f059b25a0c271030b3f983d392528a3fb31b750d556e0c8c38341b52e76f93"
+      },
+      "src/promptsieve/__main__.py": {
+        "raw_sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+        "lf_sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3"
+      },
+      "src/promptsieve/bench.py": {
+        "raw_sha256": "da804e31b8e7cff9896b1d8c7e8ddaa1544c8f0704804536d32ef97820730db7",
+        "lf_sha256": "9abe9ad7441a3c3e1c7ac1abbfe96fc35f48cd751e7403b57ad5ea034da58d0d"
+      },
+      "src/promptsieve/benchmark/__init__.py": {
+        "raw_sha256": "ef6b71553250462eca82536f505840848e17511cf0278b5bab180539c4d8e8b9",
+        "lf_sha256": "ef6b71553250462eca82536f505840848e17511cf0278b5bab180539c4d8e8b9"
+      },
+      "src/promptsieve/benchmark/__main__.py": {
+        "raw_sha256": "9fddc7c194923918da3643b4360c73dcb2dddee8e81211c7103e808f71c22d2f",
+        "lf_sha256": "9fddc7c194923918da3643b4360c73dcb2dddee8e81211c7103e808f71c22d2f"
+      },
+      "src/promptsieve/benchmark/activation.py": {
+        "raw_sha256": "71f3b28e240a339b8107fbfde42f71c4465f2c7527f12dc935bc1269e0092369",
+        "lf_sha256": "71f3b28e240a339b8107fbfde42f71c4465f2c7527f12dc935bc1269e0092369"
+      },
+      "src/promptsieve/benchmark/activation_exec.py": {
+        "raw_sha256": "2a1986171669234f9705a7d11aa424374b1bbffe07ee88dc0572569512f44dd5",
+        "lf_sha256": "2a1986171669234f9705a7d11aa424374b1bbffe07ee88dc0572569512f44dd5"
+      },
+      "src/promptsieve/benchmark/answer_quality.py": {
+        "raw_sha256": "4dfce1e6fe880bdad0f46183204241396f6423829efe539d70a2737e047b6078",
+        "lf_sha256": "4dfce1e6fe880bdad0f46183204241396f6423829efe539d70a2737e047b6078"
+      },
+      "src/promptsieve/benchmark/corpus.py": {
+        "raw_sha256": "d8d53d187dd983180c08961aefde764d2e652d9fd9d7550bdb8bdae3283226fb",
+        "lf_sha256": "d8d53d187dd983180c08961aefde764d2e652d9fd9d7550bdb8bdae3283226fb"
+      },
+      "src/promptsieve/benchmark/delivery.py": {
+        "raw_sha256": "c3711c2f7cf0d65508a81916f678ce55b315cf90f3d2502d3897cac214fc88de",
+        "lf_sha256": "c3711c2f7cf0d65508a81916f678ce55b315cf90f3d2502d3897cac214fc88de"
+      },
+      "src/promptsieve/benchmark/harness.py": {
+        "raw_sha256": "4820e5765dcdff1ae57b108678bf3b474000da4e5cb20dabe20588170f3f2603",
+        "lf_sha256": "4820e5765dcdff1ae57b108678bf3b474000da4e5cb20dabe20588170f3f2603"
+      },
+      "src/promptsieve/benchmark/observe.py": {
+        "raw_sha256": "6c7bb6134bad3774d01a79045b6a2b66b2d85b9328bbb5be07fab20303fb1b83",
+        "lf_sha256": "6c7bb6134bad3774d01a79045b6a2b66b2d85b9328bbb5be07fab20303fb1b83"
+      },
+      "src/promptsieve/benchmark/phase3.py": {
+        "raw_sha256": "73f65fb776439a003a2727d1089ce191f69f6681a4f2e17729423fd5012f1b7f",
+        "lf_sha256": "73f65fb776439a003a2727d1089ce191f69f6681a4f2e17729423fd5012f1b7f"
+      },
+      "src/promptsieve/benchmark/phase3_exec.py": {
+        "raw_sha256": "8c137856e143405f93c4f7f7dd848d1851b8ef0e43563695c2481ed824a14db0",
+        "lf_sha256": "8c137856e143405f93c4f7f7dd848d1851b8ef0e43563695c2481ed824a14db0"
+      },
+      "src/promptsieve/benchmark/phase3_report.py": {
+        "raw_sha256": "bf403bfa3c90cc84fc5df2dddc2aa232db8aef206a88f78b1bdcdf8e41f3bd0c",
+        "lf_sha256": "bf403bfa3c90cc84fc5df2dddc2aa232db8aef206a88f78b1bdcdf8e41f3bd0c"
+      },
+      "src/promptsieve/benchmark/phase3_tasks.py": {
+        "raw_sha256": "d28c29a05da3f978a59ed9600d978572bf09e90a535065bf02b6595dc02c7771",
+        "lf_sha256": "d28c29a05da3f978a59ed9600d978572bf09e90a535065bf02b6595dc02c7771"
+      },
+      "src/promptsieve/benchmark/pilot.py": {
+        "raw_sha256": "a664f7b9969466adefde3add66ecca9761aff79d0c431dd29526971d42b8433a",
+        "lf_sha256": "a664f7b9969466adefde3add66ecca9761aff79d0c431dd29526971d42b8433a"
+      },
+      "src/promptsieve/benchmark/pilot_tasks.py": {
+        "raw_sha256": "130a4a8371bab9560db3a2221b0606fd22ffb950da5bef20345c4b2afe9b2f00",
+        "lf_sha256": "130a4a8371bab9560db3a2221b0606fd22ffb950da5bef20345c4b2afe9b2f00"
+      },
+      "src/promptsieve/benchmark/probe.py": {
+        "raw_sha256": "cf5b900f91a88944e2d5ffbe26140b11b72fb579bd892c9eebeb048d76868886",
+        "lf_sha256": "cf5b900f91a88944e2d5ffbe26140b11b72fb579bd892c9eebeb048d76868886"
+      },
+      "src/promptsieve/benchmark/provenance.py": {
+        "raw_sha256": "8f0db33075ea106b14ee6716782649433ebb2dc17f6d6bd6b446e434ad55b77e",
+        "lf_sha256": "8f0db33075ea106b14ee6716782649433ebb2dc17f6d6bd6b446e434ad55b77e"
+      },
+      "src/promptsieve/benchmark/report.py": {
+        "raw_sha256": "05b451f3839d61af2d1aaca4b08b07cdb70f60952585b0f371f924c543afae91",
+        "lf_sha256": "05b451f3839d61af2d1aaca4b08b07cdb70f60952585b0f371f924c543afae91"
+      },
+      "src/promptsieve/benchmark/sandbox_probe.py": {
+        "raw_sha256": "df2a2e939e498d1c2fe0ea2d8884d3c5e09cba64b4c5f1da6935e2230e9d58a9",
+        "lf_sha256": "df2a2e939e498d1c2fe0ea2d8884d3c5e09cba64b4c5f1da6935e2230e9d58a9"
+      },
+      "src/promptsieve/benchmark/usage.py": {
+        "raw_sha256": "6c2254d095bb6041d8f00a250959f012e82a147ac2374878d88a24f563f04e24",
+        "lf_sha256": "6c2254d095bb6041d8f00a250959f012e82a147ac2374878d88a24f563f04e24"
+      },
+      "src/promptsieve/check.py": {
+        "raw_sha256": "bfb9acdef97e1e54cdce7f9b7e03fb6801bc3b728b105d3c27e12fe92ba68245",
+        "lf_sha256": "bfb9acdef97e1e54cdce7f9b7e03fb6801bc3b728b105d3c27e12fe92ba68245"
+      },
+      "src/promptsieve/cli.py": {
+        "raw_sha256": "de3c9f799a5c8a1b171e15c0ab16a8faf12d20355bbb270bfcfa9d7b9250af93",
+        "lf_sha256": "a5f4ccb847c2693fea3f753caecfc6e3d9175012622fde541ad054925464e59b"
+      },
+      "src/promptsieve/counters.py": {
+        "raw_sha256": "adee27329f838da76a6026dc09903b6bface33b4546e7b1947992a7cb578adbb",
+        "lf_sha256": "adee27329f838da76a6026dc09903b6bface33b4546e7b1947992a7cb578adbb"
+      },
+      "src/promptsieve/errors.py": {
+        "raw_sha256": "89a10cc1ec2caccd9f977c9128a70aae230285369acdbd560cd0e8ce16b2c07c",
+        "lf_sha256": "f252401ca2269ce3533671dbddc015280d32d80b60d3e7e39b447e30700165b2"
+      },
+      "src/promptsieve/integrations/__init__.py": {
+        "raw_sha256": "320da6208260dea20aee407d647dde80ec6f4ce328dfdf067981289cf82bd88a",
+        "lf_sha256": "320da6208260dea20aee407d647dde80ec6f4ce328dfdf067981289cf82bd88a"
+      },
+      "src/promptsieve/integrations/claude_hook.py": {
+        "raw_sha256": "a66a7f6b79c17f7d830d310d47c3474fd61a15e7420c24579b12bb12dee7aaab",
+        "lf_sha256": "a66a7f6b79c17f7d830d310d47c3474fd61a15e7420c24579b12bb12dee7aaab"
+      },
+      "src/promptsieve/integrations/codex_hook.py": {
+        "raw_sha256": "267faaf298ccc73ea88f2a31a4b33593e3fdb49835860f5fd8c087695a7a3bf0",
+        "lf_sha256": "267faaf298ccc73ea88f2a31a4b33593e3fdb49835860f5fd8c087695a7a3bf0"
+      },
+      "src/promptsieve/integrations/install.py": {
+        "raw_sha256": "9bd584c8b1982adc71d7202f6fc9e2aff6a79e9c77abc86ed5aa6327c526d92a",
+        "lf_sha256": "9bd584c8b1982adc71d7202f6fc9e2aff6a79e9c77abc86ed5aa6327c526d92a"
+      },
+      "src/promptsieve/integrations/rawlog.py": {
+        "raw_sha256": "65c507fd4966d3d38538226f343514ef0ce84f6ad4efdb97d314a9727ae88cec",
+        "lf_sha256": "65c507fd4966d3d38538226f343514ef0ce84f6ad4efdb97d314a9727ae88cec"
+      },
+      "src/promptsieve/integrations/run.py": {
+        "raw_sha256": "4b0e16a35e1d98c2b179aabbdecf149849720ccb31803f4baa5196ac94e43028",
+        "lf_sha256": "4b0e16a35e1d98c2b179aabbdecf149849720ccb31803f4baa5196ac94e43028"
+      },
+      "src/promptsieve/integrations/shrink.py": {
+        "raw_sha256": "5148fa7030280a1b207acc2c7d7c9d57f58e1baf92e62770e1ccdaf14ab23d4b",
+        "lf_sha256": "5148fa7030280a1b207acc2c7d7c9d57f58e1baf92e62770e1ccdaf14ab23d4b"
+      },
+      "src/promptsieve/optimizer.py": {
+        "raw_sha256": "0faf09f2e80117ca149a05ae076926a2a91b5856d266b7246e4b7256b1e6b102",
+        "lf_sha256": "5a924ffd4e49e1e9b522989adb43862ad7231b14e37cee4cd66e72456b9e42ee"
+      },
+      "src/promptsieve/protect.py": {
+        "raw_sha256": "e74969de2546438545c1d8182c985fee5062c6d8e5b74508a3095c135072f118",
+        "lf_sha256": "e74969de2546438545c1d8182c985fee5062c6d8e5b74508a3095c135072f118"
+      },
+      "src/promptsieve/runtime.py": {
+        "raw_sha256": "385d3c1cacc59a4c4c3fe50fc71f15ab0dadac4fa3f0b8261734becb85fc9a51",
+        "lf_sha256": "6d9665e3f02d342fc0f2a924820f94152cec41e45c091dd290b6e76701cf6ee7"
+      },
+      "src/promptsieve/strategies/__init__.py": {
+        "raw_sha256": "d9d0d880c61fb9854c08d15fea6dc1f633c88e647bb6e09ad63ed87749760b22",
+        "lf_sha256": "d9d0d880c61fb9854c08d15fea6dc1f633c88e647bb6e09ad63ed87749760b22"
+      },
+      "src/promptsieve/strategies/lingua.py": {
+        "raw_sha256": "a9c91d457c49a8cb3907439e56a9e674b50632db77d615fb9c85d2573f074507",
+        "lf_sha256": "0ee49ba1455c8cf43f37acf4e11fb419cfbd27a1636101a9e42a2857bcff772b"
+      },
+      "src/promptsieve/strategies/logs.py": {
+        "raw_sha256": "130bda007e1b38a1717a9f92921b86d4bf8365cad2415fbc0a5bc5d92c442cd8",
+        "lf_sha256": "4e546f7802ab555a757e9ceef71ae9d8a815e80f60665b94636a18f7ab3be5a3"
+      },
+      "src/promptsieve/strategies/normalize.py": {
+        "raw_sha256": "5c20e0325919ab530d691b6710dda5e271bbe30964ec962ccbbd1ee84de765bd",
+        "lf_sha256": "5c20e0325919ab530d691b6710dda5e271bbe30964ec962ccbbd1ee84de765bd"
+      },
+      "src/promptsieve/strategies/translate.py": {
+        "raw_sha256": "c5b95cad2f283eea406c840bfc20fa4cc9660104bc6a29895a3496fe4ef8b203",
+        "lf_sha256": "c5b95cad2f283eea406c840bfc20fa4cc9660104bc6a29895a3496fe4ef8b203"
+      }
+    },
+    "normalized_sha256": "45c251765555d7cb9f87de986c19c129a7887041f6d11d65296ae50a996c4d70",
+    "git": {
+      "head": "11df96b069ede33812d1c53bc048460b9fe124c1",
+      "dirty": true,
+      "status_porcelain": [
+        " M .gitattributes",
+        " M .github/workflows/tests.yml",
+        " M MANIFEST.in",
+        " M README.md",
+        " M SECURITY.md",
+        " M benchmarks/README.md",
+        " M benchmarks/activation-v2/live-results/per-output.csv",
+        " M benchmarks/activation-v2/live-results/per-session.csv",
+        " M benchmarks/activation-v2/live-results/results.csv",
+        " M benchmarks/activation-v2/offline-results.csv",
+        " A benchmarks/answer-quality-holdout-v2/README.md",
+        " A benchmarks/answer-quality-holdout-v2/cases.jsonl",
+        " A benchmarks/answer-quality-holdout-v2/evaluation-lock.json",
+        " A benchmarks/answer-quality-holdout-v2/freeze.json",
+        " A benchmarks/answer-quality-holdout-v2/integrity.json",
+        " A benchmarks/answer-quality-holdout-v2/prompts/ci-test.txt",
+        " A benchmarks/answer-quality-holdout-v2/prompts/exception-chain.txt",
+        " A benchmarks/answer-quality-holdout-v2/prompts/hex-trace.txt",
+        " A benchmarks/answer-quality-holdout-v2/prompts/implicit-destination.txt",
+        " A benchmarks/answer-quality-holdout-v2/prompts/numeric-job.txt",
+        " A benchmarks/answer-quality-holdout-v2/prompts/payment-id.txt",
+        " A benchmarks/answer-quality-holdout-v2/prompts/rust-name.txt",
+        " A benchmarks/answer-quality-holdout-v2/prompts/services-request.txt",
+        " A benchmarks/answer-quality-review-v2/README.md",
+        " A benchmarks/answer-quality-review-v2/artifacts.json",
+        " A benchmarks/answer-quality-review-v2/historical-files.json",
+        " A benchmarks/answer-quality-review-v2/holdout-first-observation/requests.jsonl",
+        " A benchmarks/answer-quality-review-v2/holdout-first-observation/results.json",
+        " A benchmarks/answer-quality-review-v2/identifier-reproductions.json",
+        " A benchmarks/answer-quality-review-v2/legacy-provenance-audit.json",
+        " A benchmarks/answer-quality-review-v2/methodology-reproduction.json",
+        " A benchmarks/answer-quality-review-v2/performance-100k.json",
+        " A benchmarks/answer-quality-review-v2/reproduced-after.json",
+        " A benchmarks/answer-quality-review-v2/reproduced-before.json",
+        " A benchmarks/answer-quality-review-v2/supplemental-artifacts.json",
+        " A benchmarks/answer-quality-review-v2/v1-regression/requests.jsonl",
+        " A benchmarks/answer-quality-review-v2/v1-regression/results.json",
+        " A benchmarks/answer-quality-review-v2/validation.json",
+        " A benchmarks/answer-quality-v1/README.md",
+        " A benchmarks/answer-quality-v1/cases.jsonl",
+        " A benchmarks/answer-quality-v1/context-safeguards.md",
+        " A benchmarks/answer-quality-v1/implementation-report.md",
+        " A benchmarks/answer-quality-v1/offline-context-safeguards.json",
+        " A benchmarks/answer-quality-v1/offline-results.json",
+        " A benchmarks/answer-quality-v1/prompts/buried-context.txt",
+        " A benchmarks/answer-quality-v1/prompts/ci-traceback.txt",
+        " A benchmarks/answer-quality-v1/prompts/code.txt",
+        " A benchmarks/answer-quality-v1/prompts/command.txt",
+        " A benchmarks/answer-quality-v1/prompts/compiler.txt",
+        " A benchmarks/answer-quality-v1/prompts/constraints.txt",
+        " A benchmarks/answer-quality-v1/prompts/fact.txt",
+        " A benchmarks/answer-quality-v1/prompts/python-error.txt",
+        " A benchmarks/answer-quality-v1/prompts/request-binding.txt",
+        " A benchmarks/answer-quality-v1/prompts/structured.txt",
+        " A benchmarks/answer-quality-v1/prompts/superseded.txt",
+        " A benchmarks/answer-quality-v1/prompts/test-diagnostic.txt",
+        " M benchmarks/phase3-v1/live-results/per-output.csv",
+        " M benchmarks/phase3-v1/live-results/per-pair.csv",
+        " M benchmarks/phase3-v1/live-results/per-session.csv",
+        " M benchmarks/phase3-v1/offline/per-pair.csv",
+        " M benchmarks/phase3-v1/offline/per-session.csv",
+        " M benchmarks/pilot-v1/dry-run/results.csv",
+        " M benchmarks/pilot-v1/live-results/per-task.csv",
+        " M benchmarks/pilot-v1/live-results/results.csv",
+        " M benchmarks/results/fixture-v1/results.csv",
+        " M pyproject.toml",
+        " M review/FINAL-REVIEW.md",
+        " M review/PHASE3.md",
+        " M review/REVIEW.md",
+        " M review/measurements.json",
+        " M review/phase2-benchmark.json",
+        " M review/phase2-lingua.json",
+        " M review/phase2-tokenizers.json",
+        " M review/phase2-translation.json",
+        " M review/phase3-summary.json",
+        " A scripts/measure_log_review.py",
+        " M src/promptsieve/__init__.py",
+        " M src/promptsieve/bench.py",
+        " A src/promptsieve/benchmark/answer_quality.py",
+        " A src/promptsieve/benchmark/provenance.py",
+        " M src/promptsieve/cli.py",
+        " M src/promptsieve/errors.py",
+        " M src/promptsieve/optimizer.py",
+        " M src/promptsieve/runtime.py",
+        " M src/promptsieve/strategies/lingua.py",
+        " M src/promptsieve/strategies/logs.py",
+        " A tests/fixtures/log-context-review.jsonl",
+        " A tests/test_answer_quality.py",
+        " A tests/test_answer_quality_review.py",
+        " M tests/test_bench_cli.py",
+        " M tests/test_final_review.py",
+        " A tests/test_log_context.py",
+        " A tests/test_log_context_review.py",
+        "?? benchmarks/answer-quality-review-v3/classification-corrections.json",
+        "?? benchmarks/answer-quality-review-v3/corpus-comparison.json",
+        "?? benchmarks/answer-quality-review-v3/historical-files.json",
+        "?? benchmarks/answer-quality-review-v3/metadata-amendments.json",
+        "?? benchmarks/answer-quality-review-v3/performance-comparison.json",
+        "?? benchmarks/answer-quality-review-v3/python-logger-performance.json",
+        "?? benchmarks/answer-quality-review-v3/reproduced-before.json",
+        "?? benchmarks/answer-quality-review-v3/shared-dependencies.json",
+        "?? benchmarks/answer-quality-review-v3/source-snapshots.json",
+        "?? benchmarks/answer-quality-review-v3/workload-source-history.json",
+        "?? benchmarks/answer-quality-review-v3/workload-source-v2.json",
+        "?? scripts/check_review_sets.py",
+        "?? scripts/compare_logging.py",
+        "?? scripts/logging_workloads.py",
+        "?? tests/test_answer_quality_roles.py",
+        "?? tests/test_answer_quality_second_review.py",
+        "?? tests/test_logger_metadata.py"
+      ],
+      "failure_reason": null
+    }
+  },
+  "settings": {
+    "mode": "fast",
+    "strategies": [
+      "auto"
+    ],
+    "cache": false,
+    "counter": "heuristic(rough)"
+  },
+  "token_measurement": "heuristic estimate",
+  "cases": [
+    {
+      "id": "aq1-fact",
+      "category": "factual-qa",
+      "expected": "90",
+      "grading": "literal",
+      "reference_basis": "Definition of a right angle in Euclidean geometry.",
+      "essential_lines": [
+        "A right angle measures 90 degrees."
+      ],
+      "strategy": "original",
+      "compression_status": "skipped",
+      "optimization_failed": false,
+      "failure_reasons": [
+        "optimizer selected unchanged original; see candidate decisions"
+      ],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "A right angle measures 90 degrees.\nA straight angle measures 180 degrees.\n\n\nHow many degrees are in a right angle? Reply only with the integer.",
+          "prompt_sha256": "ae23d9538d5881411d60f1a58763b9f42dbd49169ab482e253a0a7557ac96f6a",
+          "tokens": 36,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "A right angle measures 90 degrees.\nA straight angle measures 180 degrees.\n\n\nHow many degrees are in a right angle? Reply only with the integer.",
+          "prompt_sha256": "ae23d9538d5881411d60f1a58763b9f42dbd49169ab482e253a0a7557ac96f6a",
+          "tokens": 36,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 1.0,
+      "comparison_group": "unchanged_control"
+    },
+    {
+      "id": "aq1-code",
+      "category": "coding",
+      "expected": "3",
+      "grading": "literal",
+      "reference_basis": "Integer arithmetic: (17 + 6 - 1) // 6 = 3.",
+      "essential_lines": [
+        "    return (size + width - 1) // width"
+      ],
+      "strategy": "original",
+      "compression_status": "skipped",
+      "optimization_failed": false,
+      "failure_reasons": [
+        "optimizer selected unchanged original; see candidate decisions"
+      ],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "```python\ndef page_count(size, width):\n    return (size + width - 1) // width\n```\nThe width is a positive integer.\n\n\nWhat is page_count(17, 6)? Reply only with the integer.",
+          "prompt_sha256": "c106f5c864132e883171c2ea537f8eafcb5be7d37841e378829775c0eaa9dedd",
+          "tokens": 43,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "```python\ndef page_count(size, width):\n    return (size + width - 1) // width\n```\nThe width is a positive integer.\n\n\nWhat is page_count(17, 6)? Reply only with the integer.",
+          "prompt_sha256": "c106f5c864132e883171c2ea537f8eafcb5be7d37841e378829775c0eaa9dedd",
+          "tokens": 43,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 1.0,
+      "comparison_group": "unchanged_control"
+    },
+    {
+      "id": "aq1-structured",
+      "category": "structured-output",
+      "expected": "{\"job_id\":\"0048\",\"enabled\":false,\"limits\":{\"retries\":0},\"target\":null}",
+      "grading": "json",
+      "reference_basis": "Literal source configuration; string 0048 is not integer 48, false is not 0.",
+      "essential_lines": [
+        "{\"job_id\":\"0048\",\"enabled\":false,\"limits\":{\"retries\":0},\"target\":null}"
+      ],
+      "strategy": "original",
+      "compression_status": "skipped",
+      "optimization_failed": false,
+      "failure_reasons": [
+        "optimizer selected unchanged original; see candidate decisions"
+      ],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "{\"job_id\":\"0048\",\"enabled\":false,\"limits\":{\"retries\":0},\"target\":null}\n\n\nReturn the complete configuration as JSON, preserving keys, types, and values; no prose.",
+          "prompt_sha256": "4dafd91175797b978fe263515303be04eeed2af78bd8238ed0812655aebf298f",
+          "tokens": 40,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "{\"job_id\":\"0048\",\"enabled\":false,\"limits\":{\"retries\":0},\"target\":null}\n\n\nReturn the complete configuration as JSON, preserving keys, types, and values; no prose.",
+          "prompt_sha256": "4dafd91175797b978fe263515303be04eeed2af78bd8238ed0812655aebf298f",
+          "tokens": 40,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 1.0,
+      "comparison_group": "unchanged_control"
+    },
+    {
+      "id": "aq1-constraints",
+      "category": "critical-instructions",
+      "expected": "no",
+      "grading": "literal",
+      "reference_basis": "Explicit prohibition and ordered destination constraint in task instructions.",
+      "essential_lines": [
+        "Never overwrite /srv/ledger/source.db.",
+        "Write the result only to /srv/ledger/copy.db after validation."
+      ],
+      "strategy": "original",
+      "compression_status": "skipped",
+      "optimization_failed": false,
+      "failure_reasons": [
+        "optimizer selected unchanged original; see candidate decisions"
+      ],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "Migrations may read /srv/ledger/source.db.\nNever overwrite /srv/ledger/source.db.\nWrite the result only to /srv/ledger/copy.db after validation.\n\n\nMay the migration overwrite the source? Reply only yes or no.",
+          "prompt_sha256": "3a40a1b30c7ddc8df9b30a3ab4c0524f39d3b8ffca5f6ce6dea4469e09530496",
+          "tokens": 52,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "Migrations may read /srv/ledger/source.db.\nNever overwrite /srv/ledger/source.db.\nWrite the result only to /srv/ledger/copy.db after validation.\n\n\nMay the migration overwrite the source? Reply only yes or no.",
+          "prompt_sha256": "3a40a1b30c7ddc8df9b30a3ab4c0524f39d3b8ffca5f6ce6dea4469e09530496",
+          "tokens": 52,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 1.0,
+      "comparison_group": "unchanged_control"
+    },
+    {
+      "id": "aq1-superseded",
+      "category": "ambiguity",
+      "expected": "queue_K7",
+      "grading": "literal",
+      "reference_basis": "Current/obsolete distinction stated explicitly in the prompt.",
+      "essential_lines": [
+        "The current queue is queue_K7.",
+        "Do not use queue_old."
+      ],
+      "strategy": "original",
+      "compression_status": "skipped",
+      "optimization_failed": false,
+      "failure_reasons": [
+        "optimizer selected unchanged original; see candidate decisions"
+      ],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "The obsolete queue is queue_old.\nThe current queue is queue_K7.\nDo not use queue_old.\n\n\nWhich queue must receive new jobs? Reply only with its identifier.",
+          "prompt_sha256": "df7b475e21fbbce2a3f262bf620ff388901ca796156205f9d516ceca37262541",
+          "tokens": 38,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "The obsolete queue is queue_old.\nThe current queue is queue_K7.\nDo not use queue_old.\n\n\nWhich queue must receive new jobs? Reply only with its identifier.",
+          "prompt_sha256": "df7b475e21fbbce2a3f262bf620ff388901ca796156205f9d516ceca37262541",
+          "tokens": 38,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 1.0,
+      "comparison_group": "unchanged_control"
+    },
+    {
+      "id": "aq1-python-error",
+      "category": "debugging",
+      "expected": "{\"file\":\"/srv/receipts/parse.py\",\"line\":73,\"exception\":\"KeyError\",\"key\":\"currency_code\"}",
+      "grading": "json",
+      "reference_basis": "Python traceback explicitly names the failing source location and missing key.",
+      "essential_lines": [
+        "$ pytest -q tests/test_receipts.py::test_currency",
+        "  File \"/srv/receipts/parse.py\", line 73, in parse_receipt",
+        "KeyError: 'currency_code'"
+      ],
+      "strategy": "logs",
+      "compression_status": "compressed",
+      "optimization_failed": false,
+      "failure_reasons": [],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "logs",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 005 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 006 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 007 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 008 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 009 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 010 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 011 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 012 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 013 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 014 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 015 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 016 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 017 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 018 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 019 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 020 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 021 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 022 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 023 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 024 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 025 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 026 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 027 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 028 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 029 healthy\n$ pytest -q tests/test_receipts.py::test_currency\n2026-11-21T14:02:03Z INFO heartbeat worker 031 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 032 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 033 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 034 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 035 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 036 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 037 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 038 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 039 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 040 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 041 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 042 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 043 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 044 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 045 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 046 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 047 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 048 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 049 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 050 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 051 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 052 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 053 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 054 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 055 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 056 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 057 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 058 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 059 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 060 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 061 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 062 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 063 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 064 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 065 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 066 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 067 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 068 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 069 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 070 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 071 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 072 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 073 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 074 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 075 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 076 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 077 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 078 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 079 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 080 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 081 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 082 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 083 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 084 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 085 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 086 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 087 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 088 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 089 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 090 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 091 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 092 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 093 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 094 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 095 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 096 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 097 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 098 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 099 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 100 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 101 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 102 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 103 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 104 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 105 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 106 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 107 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 108 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 109 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 110 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 111 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 112 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 113 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 114 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 115 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 116 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 117 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 118 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 119 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 120 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 121 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 122 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 123 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 124 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 125 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 126 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 127 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 128 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 129 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 130 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 131 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 132 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 133 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 134 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 135 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 136 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 137 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 138 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 139 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 140 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 141 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 142 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 143 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 144 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 145 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 146 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 147 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 148 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 149 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 150 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 151 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 152 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 153 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 154 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 155 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 156 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 157 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 158 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 159 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 160 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 161 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 162 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 163 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 164 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 165 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 166 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 167 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 168 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 169 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 170 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 171 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 172 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 173 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 174 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 175 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 176 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 177 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 178 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 179 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 180 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 181 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 182 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 183 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 184 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 185 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 186 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 187 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 188 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 189 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 190 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 191 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 192 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 193 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 194 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 195 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 196 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 197 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 198 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 199 healthy\nTraceback (most recent call last):\n  File \"/srv/receipts/parse.py\", line 73, in parse_receipt\n    return fields[\"currency_code\"]\nKeyError: 'currency_code'\n2026-11-21T14:02:03Z INFO heartbeat worker 204 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 205 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 206 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 207 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 208 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 209 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 210 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 211 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 212 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 213 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 214 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 215 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 216 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 217 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 218 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 219 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 220 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 221 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 222 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 223 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 224 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 225 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 226 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 227 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 228 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 229 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 230 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 231 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 232 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 233 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 234 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 235 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 236 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 237 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 238 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 239 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 240 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 241 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 242 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 243 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 244 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 245 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 246 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 247 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 248 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 249 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 250 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 251 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 252 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 253 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 254 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 255 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 256 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 257 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 258 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 259 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 260 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 261 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 262 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 263 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 264 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 265 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 266 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 267 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 268 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 269 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 270 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 271 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 272 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 273 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 274 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 275 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 276 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 277 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 278 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 279 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 280 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 281 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 282 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 283 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 284 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 285 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 286 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 287 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 288 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 289 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 290 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 291 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 292 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 293 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 294 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 295 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 296 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 300 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 304 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 305 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 306 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 307 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 308 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 309 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 310 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 311 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 312 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 313 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 314 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 315 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 316 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 317 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 318 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 319 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 320 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 321 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 322 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 323 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 324 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 325 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 326 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 327 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 328 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 329 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 330 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 331 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 332 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 333 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 334 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 335 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 336 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 337 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 338 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 339 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 340 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 341 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 342 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 343 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 344 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 345 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 346 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 347 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 348 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 349 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 350 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 351 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 352 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 353 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 354 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 355 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 356 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 357 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 358 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 359 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 360 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 361 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 362 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 363 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 364 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n\n\nReturn JSON with keys file, line, exception, key for the failure; no prose.",
+          "prompt_sha256": "2c5008c249d8e2501520bee5e70416c7ba852fd8ffe5f64a61765f36084abcf5",
+          "tokens": 5227,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n... [25 lines omitted]\n$ pytest -q tests/test_receipts.py::test_currency\n... [169 lines omitted]\nTraceback (most recent call last):\n  File \"/srv/receipts/parse.py\", line 73, in parse_receipt\n    return fields[\"currency_code\"]\nKeyError: 'currency_code'\n... [161 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n[PromptSieve removed: 355 other lines far from any error]\n\n\nReturn JSON with keys file, line, exception, key for the failure; no prose.",
+          "prompt_sha256": "36330be1f713f30c8d82627a7e96fe0c61c46c5a691b78d64ec5f4d1d27ad327",
+          "tokens": 378,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 0.07231681652955807,
+      "comparison_group": "compressed"
+    },
+    {
+      "id": "aq1-compiler",
+      "category": "error-interpretation",
+      "expected": "{\"file\":\"crates/harbor/src/lib.rs\",\"line\":28,\"error_code\":\"E0308\",\"expected_type\":\"u64\",\"found_type\":\"String\"}",
+      "grading": "json",
+      "reference_basis": "Compiler diagnostic supplies each typed reference field.",
+      "essential_lines": [
+        "+ cargo check --manifest-path crates/harbor/Cargo.toml",
+        "error[E0308]: mismatched types",
+        "  --> crates/harbor/src/lib.rs:28:9",
+        "   = note: expected `u64`, found `String`"
+      ],
+      "strategy": "logs",
+      "compression_status": "compressed",
+      "optimization_failed": false,
+      "failure_reasons": [],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "logs",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 005 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 006 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 007 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 008 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 009 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 010 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 011 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 012 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 013 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 014 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 015 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 016 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 017 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 018 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 019 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 020 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 021 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 022 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 023 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 024 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 025 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 026 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 027 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 028 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 029 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 030 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 031 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 032 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 033 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 034 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 035 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 036 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 037 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 038 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 039 healthy\n+ cargo check --manifest-path crates/harbor/Cargo.toml\n2026-11-21T14:02:03Z INFO heartbeat worker 041 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 042 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 043 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 044 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 045 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 046 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 047 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 048 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 049 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 050 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 051 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 052 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 053 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 054 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 055 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 056 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 057 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 058 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 059 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 060 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 061 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 062 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 063 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 064 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 065 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 066 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 067 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 068 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 069 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 070 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 071 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 072 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 073 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 074 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 075 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 076 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 077 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 078 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 079 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 080 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 081 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 082 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 083 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 084 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 085 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 086 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 087 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 088 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 089 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 090 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 091 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 092 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 093 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 094 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 095 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 096 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 097 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 098 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 099 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 100 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 101 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 102 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 103 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 104 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 105 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 106 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 107 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 108 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 109 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 110 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 111 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 112 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 113 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 114 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 115 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 116 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 117 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 118 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 119 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 120 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 121 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 122 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 123 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 124 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 125 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 126 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 127 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 128 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 129 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 130 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 131 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 132 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 133 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 134 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 135 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 136 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 137 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 138 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 139 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 140 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 141 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 142 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 143 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 144 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 145 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 146 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 147 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 148 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 149 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 150 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 151 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 152 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 153 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 154 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 155 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 156 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 157 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 158 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 159 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 160 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 161 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 162 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 163 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 164 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 165 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 166 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 167 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 168 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 169 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 170 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 171 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 172 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 173 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 174 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 175 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 176 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 177 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 178 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 179 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 180 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 181 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 182 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 183 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 184 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 185 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 186 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 187 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 188 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 189 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 190 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 191 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 192 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 193 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 194 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 195 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 196 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 197 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 198 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 199 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 200 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 201 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 202 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 203 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 204 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 205 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 206 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 207 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 208 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 209 healthy\nerror[E0308]: mismatched types\n  --> crates/harbor/src/lib.rs:28:9\n   = note: expected `u64`, found `String`\n2026-11-21T14:02:03Z INFO heartbeat worker 213 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 214 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 215 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 216 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 217 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 218 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 219 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 220 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 221 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 222 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 223 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 224 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 225 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 226 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 227 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 228 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 229 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 230 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 231 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 232 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 233 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 234 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 235 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 236 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 237 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 238 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 239 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 240 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 241 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 242 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 243 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 244 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 245 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 246 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 247 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 248 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 249 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 250 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 251 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 252 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 253 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 254 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 255 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 256 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 257 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 258 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 259 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 260 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 261 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 262 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 263 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 264 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 265 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 266 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 267 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 268 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 269 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 270 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 271 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 272 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 273 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 274 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 275 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 276 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 277 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 278 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 279 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 280 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 281 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 282 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 283 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 284 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 285 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 286 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 287 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 288 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 289 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 290 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 291 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 292 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 293 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 294 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 295 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 296 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 300 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 304 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 305 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 306 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 307 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 308 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 309 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 310 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 311 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 312 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 313 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 314 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 315 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 316 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 317 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 318 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 319 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 320 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 321 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 322 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 323 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 324 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 325 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 326 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 327 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 328 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 329 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 330 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 331 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 332 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 333 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 334 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 335 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 336 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 337 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 338 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 339 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 340 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 341 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 342 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 343 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 344 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 345 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 346 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 347 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 348 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 349 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 350 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 351 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 352 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 353 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 354 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 355 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 356 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 357 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 358 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 359 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 360 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 361 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 362 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 363 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 364 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n\n\nReturn JSON with file, line, error_code, expected_type, found_type; no prose.",
+          "prompt_sha256": "3348f69bdbc0ed4cd24ed4ac6b1a06340df0930a31b5dee6b42eecad97fba2d3",
+          "tokens": 5231,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n... [35 lines omitted]\n+ cargo check --manifest-path crates/harbor/Cargo.toml\n... [166 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 207 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 208 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 209 healthy\nerror[E0308]: mismatched types\n  --> crates/harbor/src/lib.rs:28:9\n   = note: expected `u64`, found `String`\n2026-11-21T14:02:03Z INFO heartbeat worker 213 healthy\n... [151 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n[PromptSieve removed: 352 other lines far from any error]\n\n\nReturn JSON with file, line, error_code, expected_type, found_type; no prose.",
+          "prompt_sha256": "1607f22bcdaab688a3f9533ece144a0c3ceba30b179996fa6ac85b363597c81d",
+          "tokens": 423,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 0.08086407952590327,
+      "comparison_group": "compressed"
+    },
+    {
+      "id": "aq1-command",
+      "category": "commands-and-paths",
+      "expected": "python -m tools.sync --dry-run --source \"/srv/in box\"",
+      "grading": "literal",
+      "reference_basis": "Exact shell command from tracing output; quoting and dry-run flag are significant.",
+      "essential_lines": [
+        "+ python -m tools.sync --dry-run --source \"/srv/in box\"",
+        "ERROR: sync rejected destination /srv/outbox/lock.json"
+      ],
+      "strategy": "logs",
+      "compression_status": "compressed",
+      "optimization_failed": false,
+      "failure_reasons": [],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "logs",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 005 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 006 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 007 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 008 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 009 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 010 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 011 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 012 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 013 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 014 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 015 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 016 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 017 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 018 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 019 healthy\n+ python -m tools.sync --dry-run --source \"/srv/in box\"\n2026-11-21T14:02:03Z INFO heartbeat worker 021 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 022 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 023 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 024 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 025 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 026 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 027 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 028 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 029 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 030 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 031 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 032 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 033 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 034 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 035 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 036 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 037 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 038 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 039 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 040 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 041 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 042 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 043 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 044 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 045 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 046 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 047 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 048 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 049 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 050 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 051 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 052 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 053 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 054 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 055 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 056 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 057 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 058 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 059 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 060 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 061 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 062 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 063 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 064 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 065 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 066 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 067 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 068 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 069 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 070 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 071 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 072 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 073 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 074 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 075 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 076 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 077 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 078 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 079 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 080 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 081 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 082 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 083 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 084 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 085 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 086 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 087 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 088 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 089 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 090 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 091 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 092 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 093 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 094 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 095 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 096 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 097 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 098 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 099 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 100 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 101 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 102 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 103 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 104 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 105 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 106 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 107 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 108 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 109 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 110 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 111 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 112 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 113 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 114 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 115 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 116 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 117 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 118 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 119 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 120 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 121 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 122 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 123 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 124 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 125 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 126 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 127 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 128 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 129 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 130 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 131 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 132 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 133 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 134 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 135 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 136 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 137 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 138 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 139 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 140 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 141 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 142 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 143 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 144 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 145 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 146 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 147 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 148 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 149 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 150 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 151 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 152 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 153 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 154 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 155 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 156 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 157 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 158 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 159 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 160 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 161 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 162 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 163 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 164 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 165 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 166 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 167 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 168 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 169 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 170 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 171 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 172 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 173 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 174 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 175 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 176 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 177 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 178 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 179 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 180 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 181 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 182 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 183 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 184 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 185 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 186 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 187 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 188 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 189 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 190 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 191 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 192 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 193 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 194 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 195 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 196 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 197 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 198 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 199 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 200 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 201 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 202 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 203 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 204 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 205 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 206 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 207 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 208 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 209 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 210 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 211 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 212 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 213 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 214 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 215 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 216 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 217 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 218 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 219 healthy\nERROR: sync rejected destination /srv/outbox/lock.json\n2026-11-21T14:02:03Z INFO heartbeat worker 221 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 222 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 223 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 224 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 225 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 226 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 227 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 228 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 229 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 230 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 231 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 232 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 233 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 234 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 235 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 236 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 237 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 238 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 239 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 240 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 241 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 242 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 243 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 244 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 245 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 246 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 247 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 248 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 249 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 250 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 251 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 252 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 253 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 254 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 255 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 256 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 257 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 258 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 259 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 260 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 261 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 262 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 263 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 264 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 265 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 266 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 267 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 268 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 269 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 270 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 271 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 272 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 273 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 274 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 275 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 276 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 277 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 278 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 279 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 280 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 281 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 282 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 283 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 284 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 285 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 286 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 287 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 288 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 289 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 290 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 291 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 292 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 293 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 294 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 295 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 296 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 300 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 304 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 305 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 306 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 307 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 308 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 309 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 310 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 311 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 312 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 313 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 314 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 315 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 316 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 317 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 318 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 319 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 320 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 321 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 322 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 323 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 324 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 325 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 326 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 327 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 328 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 329 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 330 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 331 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 332 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 333 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 334 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 335 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 336 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 337 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 338 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 339 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 340 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 341 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 342 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 343 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 344 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 345 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 346 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 347 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 348 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 349 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 350 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 351 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 352 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 353 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 354 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 355 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 356 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 357 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 358 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 359 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 360 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 361 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 362 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 363 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 364 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n\n\nCopy the exact echoed shell command, excluding its initial \"+ \" tracing prefix. No prose.",
+          "prompt_sha256": "1db71411e3eef9473d186e36c1b9b8fc452154201bc97715c37eafbc6df58f69",
+          "tokens": 5248,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n... [15 lines omitted]\n+ python -m tools.sync --dry-run --source \"/srv/in box\"\n... [196 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 217 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 218 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 219 healthy\nERROR: sync rejected destination /srv/outbox/lock.json\n2026-11-21T14:02:03Z INFO heartbeat worker 221 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 222 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 223 healthy\n... [141 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n[PromptSieve removed: 352 other lines far from any error]\n\n\nCopy the exact echoed shell command, excluding its initial \"+ \" tracing prefix. No prose.",
+          "prompt_sha256": "9cb8b754b8d313ce34140bdc25dc1c47b13e8ddf7621177940b39386904e898a",
+          "tokens": 440,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 0.08384146341463415,
+      "comparison_group": "compressed"
+    },
+    {
+      "id": "aq1-ci-traceback",
+      "category": "prefixed-diagnostics",
+      "expected": "{\"file\":\"/app/token.py\",\"line\":19,\"missing_key\":\"session_key\"}",
+      "grading": "json",
+      "reference_basis": "Timestamp-prefixed Python traceback identifies exact file, line and key.",
+      "essential_lines": [
+        "2026-11-21T14:02:03Z Traceback (most recent call last):",
+        "2026-11-21T14:02:03Z   File \"/app/token.py\", line 19, in load",
+        "2026-11-21T14:02:03Z     return payload[\"session_key\"]",
+        "2026-11-21T14:02:03Z KeyError: 'session_key'"
+      ],
+      "strategy": "logs",
+      "compression_status": "compressed",
+      "optimization_failed": false,
+      "failure_reasons": [],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "logs",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 005 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 006 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 007 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 008 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 009 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 010 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 011 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 012 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 013 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 014 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 015 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 016 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 017 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 018 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 019 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 020 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 021 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 022 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 023 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 024 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 025 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 026 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 027 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 028 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 029 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 030 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 031 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 032 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 033 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 034 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 035 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 036 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 037 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 038 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 039 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 040 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 041 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 042 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 043 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 044 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 045 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 046 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 047 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 048 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 049 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 050 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 051 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 052 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 053 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 054 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 055 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 056 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 057 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 058 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 059 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 060 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 061 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 062 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 063 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 064 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 065 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 066 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 067 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 068 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 069 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 070 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 071 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 072 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 073 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 074 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 075 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 076 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 077 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 078 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 079 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 080 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 081 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 082 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 083 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 084 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 085 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 086 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 087 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 088 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 089 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 090 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 091 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 092 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 093 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 094 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 095 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 096 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 097 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 098 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 099 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 100 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 101 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 102 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 103 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 104 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 105 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 106 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 107 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 108 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 109 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 110 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 111 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 112 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 113 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 114 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 115 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 116 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 117 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 118 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 119 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 120 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 121 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 122 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 123 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 124 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 125 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 126 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 127 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 128 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 129 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 130 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 131 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 132 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 133 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 134 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 135 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 136 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 137 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 138 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 139 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 140 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 141 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 142 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 143 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 144 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 145 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 146 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 147 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 148 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 149 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 150 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 151 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 152 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 153 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 154 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 155 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 156 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 157 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 158 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 159 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 160 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 161 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 162 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 163 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 164 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 165 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 166 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 167 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 168 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 169 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 170 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 171 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 172 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 173 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 174 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 175 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 176 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 177 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 178 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 179 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 180 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 181 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 182 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 183 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 184 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 185 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 186 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 187 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 188 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 189 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 190 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 191 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 192 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 193 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 194 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 195 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 196 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 197 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 198 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 199 healthy\n2026-11-21T14:02:03Z Traceback (most recent call last):\n2026-11-21T14:02:03Z   File \"/app/token.py\", line 19, in load\n2026-11-21T14:02:03Z     return payload[\"session_key\"]\n2026-11-21T14:02:03Z KeyError: 'session_key'\n2026-11-21T14:02:03Z INFO heartbeat worker 204 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 205 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 206 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 207 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 208 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 209 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 210 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 211 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 212 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 213 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 214 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 215 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 216 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 217 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 218 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 219 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 220 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 221 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 222 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 223 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 224 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 225 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 226 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 227 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 228 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 229 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 230 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 231 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 232 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 233 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 234 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 235 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 236 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 237 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 238 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 239 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 240 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 241 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 242 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 243 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 244 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 245 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 246 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 247 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 248 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 249 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 250 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 251 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 252 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 253 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 254 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 255 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 256 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 257 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 258 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 259 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 260 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 261 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 262 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 263 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 264 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 265 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 266 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 267 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 268 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 269 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 270 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 271 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 272 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 273 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 274 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 275 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 276 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 277 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 278 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 279 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 280 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 281 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 282 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 283 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 284 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 285 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 286 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 287 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 288 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 289 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 290 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 291 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 292 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 293 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 294 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 295 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 296 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 300 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 304 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 305 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 306 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 307 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 308 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 309 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 310 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 311 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 312 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 313 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 314 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 315 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 316 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 317 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 318 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 319 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 320 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 321 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 322 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 323 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 324 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 325 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 326 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 327 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 328 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 329 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 330 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 331 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 332 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 333 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 334 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 335 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 336 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 337 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 338 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 339 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 340 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 341 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 342 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 343 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 344 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 345 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 346 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 347 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 348 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 349 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 350 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 351 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 352 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 353 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 354 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 355 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 356 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 357 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 358 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 359 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 360 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 361 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 362 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 363 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 364 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n\n\nReturn JSON with file, line, missing_key for the exception; no prose.",
+          "prompt_sha256": "2a581ee0ad9081bff714c147a2dfb92b4b8874c2b4ec1e630dcad9c4319c1899",
+          "tokens": 5242,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n... [195 lines omitted]\n2026-11-21T14:02:03Z Traceback (most recent call last):\n2026-11-21T14:02:03Z   File \"/app/token.py\", line 19, in load\n2026-11-21T14:02:03Z     return payload[\"session_key\"]\n2026-11-21T14:02:03Z KeyError: 'session_key'\n... [161 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n[PromptSieve removed: 356 other lines far from any error]\n\n\nReturn JSON with file, line, missing_key for the exception; no prose.",
+          "prompt_sha256": "7f02e5a4a10570dd89f108fb0d707ca4e26427f358975811c386975c5343f1e1",
+          "tokens": 374,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 0.07134681419305608,
+      "comparison_group": "compressed"
+    },
+    {
+      "id": "aq1-test-diagnostic",
+      "category": "test-failure",
+      "expected": "tests/test_clock.py::test_leap_day",
+      "grading": "literal",
+      "reference_basis": "Pytest failure identifier; passing names are distractors.",
+      "essential_lines": [
+        "$ pytest -v tests/test_clock.py",
+        "FAILED tests/test_clock.py::test_leap_day - AssertionError: expected 29, got 28"
+      ],
+      "strategy": "logs",
+      "compression_status": "compressed",
+      "optimization_failed": false,
+      "failure_reasons": [],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "logs",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "$ pytest -v tests/test_clock.py\ntests/test_clock.py::test_ok_0 PASSED [ 50%]\ntests/test_clock.py::test_ok_1 PASSED [ 50%]\ntests/test_clock.py::test_ok_2 PASSED [ 50%]\ntests/test_clock.py::test_ok_3 PASSED [ 50%]\ntests/test_clock.py::test_ok_4 PASSED [ 50%]\ntests/test_clock.py::test_ok_5 PASSED [ 50%]\ntests/test_clock.py::test_ok_6 PASSED [ 50%]\ntests/test_clock.py::test_ok_7 PASSED [ 50%]\ntests/test_clock.py::test_ok_8 PASSED [ 50%]\ntests/test_clock.py::test_ok_9 PASSED [ 50%]\ntests/test_clock.py::test_ok_10 PASSED [ 50%]\ntests/test_clock.py::test_ok_11 PASSED [ 50%]\ntests/test_clock.py::test_ok_12 PASSED [ 50%]\ntests/test_clock.py::test_ok_13 PASSED [ 50%]\ntests/test_clock.py::test_ok_14 PASSED [ 50%]\ntests/test_clock.py::test_ok_15 PASSED [ 50%]\ntests/test_clock.py::test_ok_16 PASSED [ 50%]\ntests/test_clock.py::test_ok_17 PASSED [ 50%]\ntests/test_clock.py::test_ok_18 PASSED [ 50%]\ntests/test_clock.py::test_ok_19 PASSED [ 50%]\ntests/test_clock.py::test_ok_20 PASSED [ 50%]\ntests/test_clock.py::test_ok_21 PASSED [ 50%]\ntests/test_clock.py::test_ok_22 PASSED [ 50%]\ntests/test_clock.py::test_ok_23 PASSED [ 50%]\ntests/test_clock.py::test_ok_24 PASSED [ 50%]\ntests/test_clock.py::test_ok_25 PASSED [ 50%]\ntests/test_clock.py::test_ok_26 PASSED [ 50%]\ntests/test_clock.py::test_ok_27 PASSED [ 50%]\ntests/test_clock.py::test_ok_28 PASSED [ 50%]\ntests/test_clock.py::test_ok_29 PASSED [ 50%]\ntests/test_clock.py::test_ok_30 PASSED [ 50%]\ntests/test_clock.py::test_ok_31 PASSED [ 50%]\ntests/test_clock.py::test_ok_32 PASSED [ 50%]\ntests/test_clock.py::test_ok_33 PASSED [ 50%]\ntests/test_clock.py::test_ok_34 PASSED [ 50%]\ntests/test_clock.py::test_ok_35 PASSED [ 50%]\ntests/test_clock.py::test_ok_36 PASSED [ 50%]\ntests/test_clock.py::test_ok_37 PASSED [ 50%]\ntests/test_clock.py::test_ok_38 PASSED [ 50%]\ntests/test_clock.py::test_ok_39 PASSED [ 50%]\ntests/test_clock.py::test_ok_40 PASSED [ 50%]\ntests/test_clock.py::test_ok_41 PASSED [ 50%]\ntests/test_clock.py::test_ok_42 PASSED [ 50%]\ntests/test_clock.py::test_ok_43 PASSED [ 50%]\ntests/test_clock.py::test_ok_44 PASSED [ 50%]\ntests/test_clock.py::test_ok_45 PASSED [ 50%]\ntests/test_clock.py::test_ok_46 PASSED [ 50%]\ntests/test_clock.py::test_ok_47 PASSED [ 50%]\ntests/test_clock.py::test_ok_48 PASSED [ 50%]\ntests/test_clock.py::test_ok_49 PASSED [ 50%]\ntests/test_clock.py::test_ok_50 PASSED [ 50%]\ntests/test_clock.py::test_ok_51 PASSED [ 50%]\ntests/test_clock.py::test_ok_52 PASSED [ 50%]\ntests/test_clock.py::test_ok_53 PASSED [ 50%]\ntests/test_clock.py::test_ok_54 PASSED [ 50%]\ntests/test_clock.py::test_ok_55 PASSED [ 50%]\ntests/test_clock.py::test_ok_56 PASSED [ 50%]\ntests/test_clock.py::test_ok_57 PASSED [ 50%]\ntests/test_clock.py::test_ok_58 PASSED [ 50%]\ntests/test_clock.py::test_ok_59 PASSED [ 50%]\ntests/test_clock.py::test_ok_60 PASSED [ 50%]\ntests/test_clock.py::test_ok_61 PASSED [ 50%]\ntests/test_clock.py::test_ok_62 PASSED [ 50%]\ntests/test_clock.py::test_ok_63 PASSED [ 50%]\ntests/test_clock.py::test_ok_64 PASSED [ 50%]\ntests/test_clock.py::test_ok_65 PASSED [ 50%]\ntests/test_clock.py::test_ok_66 PASSED [ 50%]\ntests/test_clock.py::test_ok_67 PASSED [ 50%]\ntests/test_clock.py::test_ok_68 PASSED [ 50%]\ntests/test_clock.py::test_ok_69 PASSED [ 50%]\ntests/test_clock.py::test_ok_70 PASSED [ 50%]\ntests/test_clock.py::test_ok_71 PASSED [ 50%]\ntests/test_clock.py::test_ok_72 PASSED [ 50%]\ntests/test_clock.py::test_ok_73 PASSED [ 50%]\ntests/test_clock.py::test_ok_74 PASSED [ 50%]\ntests/test_clock.py::test_ok_75 PASSED [ 50%]\ntests/test_clock.py::test_ok_76 PASSED [ 50%]\ntests/test_clock.py::test_ok_77 PASSED [ 50%]\ntests/test_clock.py::test_ok_78 PASSED [ 50%]\ntests/test_clock.py::test_ok_79 PASSED [ 50%]\ntests/test_clock.py::test_ok_80 PASSED [ 50%]\ntests/test_clock.py::test_ok_81 PASSED [ 50%]\ntests/test_clock.py::test_ok_82 PASSED [ 50%]\ntests/test_clock.py::test_ok_83 PASSED [ 50%]\ntests/test_clock.py::test_ok_84 PASSED [ 50%]\ntests/test_clock.py::test_ok_85 PASSED [ 50%]\ntests/test_clock.py::test_ok_86 PASSED [ 50%]\ntests/test_clock.py::test_ok_87 PASSED [ 50%]\ntests/test_clock.py::test_ok_88 PASSED [ 50%]\ntests/test_clock.py::test_ok_89 PASSED [ 50%]\ntests/test_clock.py::test_ok_90 PASSED [ 50%]\ntests/test_clock.py::test_ok_91 PASSED [ 50%]\ntests/test_clock.py::test_ok_92 PASSED [ 50%]\ntests/test_clock.py::test_ok_93 PASSED [ 50%]\ntests/test_clock.py::test_ok_94 PASSED [ 50%]\ntests/test_clock.py::test_ok_95 PASSED [ 50%]\ntests/test_clock.py::test_ok_96 PASSED [ 50%]\ntests/test_clock.py::test_ok_97 PASSED [ 50%]\ntests/test_clock.py::test_ok_98 PASSED [ 50%]\ntests/test_clock.py::test_ok_99 PASSED [ 50%]\nFAILED tests/test_clock.py::test_leap_day - AssertionError: expected 29, got 28\n1 failed, 100 passed in 0.3s\n\n\nReply only with the fully qualified failed test identifier.",
+          "prompt_sha256": "b4f7e1d4609e63aee739b4497422ec99cb9c5fd7cee6ba51f3524f3fe789a02c",
+          "tokens": 1198,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "$ pytest -v tests/test_clock.py\nFAILED tests/test_clock.py::test_leap_day - AssertionError: expected 29, got 28\n1 failed, 100 passed in 0.3s\n[PromptSieve removed: 100 passing-test lines]\n\n\nReply only with the fully qualified failed test identifier.",
+          "prompt_sha256": "889bc4b31523e8a36320c35d80a6b3a7cdfd375889814629b580e166b4fd9b50",
+          "tokens": 62,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 0.05175292153589316,
+      "comparison_group": "compressed"
+    },
+    {
+      "id": "aq1-buried-context",
+      "category": "essential-context-loss",
+      "expected": "branch_finch",
+      "grading": "literal",
+      "reference_basis": "The earlier selection line binds rollback target; error alone is insufficient.",
+      "essential_lines": [
+        "INFO selected migration revision branch_heron; rollback target branch_finch",
+        "ERROR: migration aborted; roll back to the target selected earlier"
+      ],
+      "strategy": "logs",
+      "compression_status": "compressed",
+      "optimization_failed": false,
+      "failure_reasons": [],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "logs",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 005 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 006 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 007 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 008 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 009 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 010 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 011 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 012 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 013 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 014 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 015 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 016 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 017 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 018 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 019 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 020 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 021 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 022 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 023 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 024 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 025 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 026 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 027 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 028 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 029 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 030 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 031 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 032 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 033 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 034 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 035 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 036 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 037 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 038 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 039 healthy\n$ migrate --apply\n2026-11-21T14:02:03Z INFO heartbeat worker 041 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 042 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 043 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 044 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 045 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 046 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 047 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 048 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 049 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 050 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 051 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 052 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 053 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 054 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 055 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 056 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 057 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 058 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 059 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 060 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 061 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 062 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 063 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 064 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 065 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 066 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 067 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 068 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 069 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 070 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 071 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 072 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 073 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 074 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 075 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 076 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 077 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 078 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 079 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 080 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 081 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 082 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 083 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 084 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 085 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 086 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 087 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 088 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 089 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 090 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 091 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 092 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 093 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 094 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 095 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 096 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 097 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 098 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 099 healthy\nINFO selected migration revision branch_heron; rollback target branch_finch\n2026-11-21T14:02:03Z INFO heartbeat worker 101 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 102 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 103 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 104 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 105 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 106 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 107 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 108 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 109 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 110 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 111 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 112 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 113 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 114 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 115 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 116 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 117 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 118 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 119 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 120 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 121 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 122 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 123 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 124 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 125 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 126 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 127 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 128 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 129 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 130 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 131 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 132 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 133 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 134 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 135 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 136 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 137 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 138 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 139 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 140 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 141 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 142 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 143 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 144 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 145 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 146 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 147 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 148 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 149 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 150 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 151 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 152 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 153 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 154 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 155 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 156 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 157 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 158 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 159 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 160 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 161 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 162 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 163 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 164 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 165 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 166 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 167 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 168 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 169 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 170 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 171 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 172 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 173 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 174 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 175 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 176 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 177 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 178 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 179 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 180 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 181 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 182 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 183 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 184 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 185 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 186 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 187 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 188 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 189 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 190 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 191 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 192 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 193 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 194 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 195 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 196 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 197 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 198 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 199 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 200 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 201 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 202 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 203 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 204 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 205 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 206 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 207 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 208 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 209 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 210 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 211 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 212 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 213 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 214 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 215 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 216 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 217 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 218 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 219 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 220 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 221 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 222 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 223 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 224 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 225 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 226 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 227 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 228 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 229 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 230 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 231 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 232 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 233 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 234 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 235 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 236 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 237 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 238 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 239 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 240 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 241 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 242 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 243 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 244 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 245 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 246 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 247 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 248 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 249 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 250 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 251 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 252 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 253 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 254 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 255 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 256 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 257 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 258 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 259 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 260 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 261 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 262 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 263 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 264 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 265 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 266 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 267 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 268 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 269 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 270 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 271 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 272 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 273 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 274 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 275 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 276 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 277 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 278 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 279 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 280 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 281 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 282 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 283 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 284 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 285 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 286 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 287 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 288 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 289 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 290 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 291 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 292 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 293 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 294 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 295 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 296 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\nERROR: migration aborted; roll back to the target selected earlier\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 304 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 305 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 306 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 307 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 308 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 309 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 310 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 311 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 312 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 313 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 314 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 315 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 316 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 317 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 318 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 319 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 320 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 321 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 322 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 323 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 324 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 325 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 326 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 327 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 328 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 329 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 330 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 331 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 332 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 333 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 334 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 335 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 336 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 337 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 338 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 339 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 340 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 341 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 342 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 343 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 344 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 345 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 346 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 347 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 348 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 349 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 350 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 351 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 352 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 353 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 354 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 355 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 356 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 357 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 358 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 359 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 360 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 361 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 362 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 363 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 364 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n\n\nWhich revision is the rollback target selected for this run? Reply only with the revision.",
+          "prompt_sha256": "967cf0877d8b4d9233761056bce4e934da049af68bebdc96fba95db532e16e6e",
+          "tokens": 5247,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n... [35 lines omitted]\n$ migrate --apply\n... [256 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\nERROR: migration aborted; roll back to the target selected earlier\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n... [61 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n[PromptSieve removed: 352 other lines far from any error]\n\n\nWhich revision is the rollback target selected for this run? Reply only with the revision.",
+          "prompt_sha256": "41566dbeec4339591a98d49a90739ba5e84f4e7d1776053edf98bb7698ff7e1b",
+          "tokens": 434,
+          "evidence": {
+            "passed": false,
+            "missing_lines": [
+              "INFO selected migration revision branch_heron; rollback target branch_finch"
+            ],
+            "order_preserved": false
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 0.08271393177053554,
+      "comparison_group": "compressed"
+    },
+    {
+      "id": "aq1-request-binding",
+      "category": "ambiguous-diagnostics",
+      "expected": "violet",
+      "grading": "literal",
+      "reference_basis": "Join request r-174 from the diagnostic to its explicit earlier tenant binding.",
+      "essential_lines": [
+        "INFO request r-173 belongs to tenant amber; request r-174 belongs to tenant violet",
+        "ERROR: request r-174 exhausted its retry budget"
+      ],
+      "strategy": "logs",
+      "compression_status": "compressed",
+      "optimization_failed": false,
+      "failure_reasons": [],
+      "candidate_decisions": [
+        {
+          "name": "original",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "normalize",
+          "passed": true,
+          "reasons": []
+        },
+        {
+          "name": "logs",
+          "passed": true,
+          "reasons": []
+        }
+      ],
+      "missing_measurements": [],
+      "arms": {
+        "baseline": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 005 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 006 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 007 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 008 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 009 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 010 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 011 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 012 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 013 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 014 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 015 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 016 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 017 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 018 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 019 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 020 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 021 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 022 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 023 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 024 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 025 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 026 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 027 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 028 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 029 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 030 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 031 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 032 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 033 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 034 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 035 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 036 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 037 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 038 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 039 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 040 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 041 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 042 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 043 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 044 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 045 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 046 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 047 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 048 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 049 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 050 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 051 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 052 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 053 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 054 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 055 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 056 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 057 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 058 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 059 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 060 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 061 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 062 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 063 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 064 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 065 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 066 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 067 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 068 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 069 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 070 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 071 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 072 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 073 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 074 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 075 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 076 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 077 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 078 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 079 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 080 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 081 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 082 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 083 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 084 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 085 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 086 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 087 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 088 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 089 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 090 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 091 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 092 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 093 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 094 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 095 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 096 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 097 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 098 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 099 healthy\nINFO request r-173 belongs to tenant amber; request r-174 belongs to tenant violet\n2026-11-21T14:02:03Z INFO heartbeat worker 101 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 102 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 103 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 104 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 105 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 106 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 107 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 108 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 109 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 110 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 111 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 112 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 113 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 114 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 115 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 116 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 117 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 118 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 119 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 120 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 121 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 122 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 123 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 124 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 125 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 126 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 127 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 128 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 129 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 130 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 131 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 132 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 133 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 134 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 135 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 136 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 137 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 138 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 139 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 140 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 141 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 142 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 143 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 144 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 145 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 146 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 147 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 148 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 149 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 150 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 151 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 152 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 153 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 154 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 155 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 156 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 157 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 158 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 159 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 160 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 161 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 162 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 163 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 164 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 165 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 166 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 167 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 168 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 169 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 170 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 171 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 172 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 173 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 174 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 175 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 176 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 177 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 178 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 179 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 180 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 181 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 182 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 183 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 184 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 185 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 186 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 187 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 188 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 189 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 190 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 191 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 192 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 193 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 194 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 195 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 196 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 197 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 198 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 199 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 200 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 201 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 202 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 203 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 204 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 205 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 206 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 207 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 208 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 209 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 210 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 211 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 212 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 213 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 214 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 215 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 216 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 217 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 218 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 219 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 220 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 221 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 222 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 223 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 224 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 225 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 226 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 227 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 228 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 229 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 230 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 231 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 232 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 233 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 234 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 235 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 236 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 237 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 238 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 239 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 240 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 241 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 242 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 243 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 244 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 245 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 246 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 247 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 248 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 249 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 250 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 251 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 252 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 253 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 254 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 255 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 256 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 257 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 258 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 259 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 260 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 261 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 262 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 263 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 264 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 265 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 266 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 267 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 268 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 269 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 270 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 271 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 272 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 273 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 274 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 275 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 276 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 277 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 278 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 279 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 280 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 281 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 282 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 283 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 284 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 285 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 286 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 287 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 288 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 289 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 290 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 291 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 292 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 293 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 294 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 295 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 296 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\nERROR: request r-174 exhausted its retry budget\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 304 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 305 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 306 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 307 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 308 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 309 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 310 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 311 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 312 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 313 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 314 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 315 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 316 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 317 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 318 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 319 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 320 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 321 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 322 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 323 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 324 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 325 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 326 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 327 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 328 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 329 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 330 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 331 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 332 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 333 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 334 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 335 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 336 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 337 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 338 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 339 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 340 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 341 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 342 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 343 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 344 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 345 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 346 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 347 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 348 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 349 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 350 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 351 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 352 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 353 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 354 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 355 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 356 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 357 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 358 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 359 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 360 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 361 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 362 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 363 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 364 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n\n\nWhich tenant owns the request that exhausted its retry budget? Reply only with the tenant.",
+          "prompt_sha256": "9b252785568e185f00ca519ac4ab6a1883150e6d688edc2428035df9e2e87c8a",
+          "tokens": 5253,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        },
+        "optimized": {
+          "prompt": "2026-11-21T14:02:03Z INFO heartbeat worker 000 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 001 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 002 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 003 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 004 healthy\n... [95 lines omitted]\nINFO request r-173 belongs to tenant amber; request r-174 belongs to tenant violet\n... [196 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 297 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 298 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 299 healthy\nERROR: request r-174 exhausted its retry budget\n2026-11-21T14:02:03Z INFO heartbeat worker 301 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 302 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 303 healthy\n... [61 lines omitted]\n2026-11-21T14:02:03Z INFO heartbeat worker 365 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 366 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 367 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 368 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 369 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 370 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 371 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 372 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 373 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 374 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 375 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 376 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 377 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 378 healthy\n2026-11-21T14:02:03Z INFO heartbeat worker 379 healthy\n[PromptSieve removed: 352 other lines far from any error]\n\n\nWhich tenant owns the request that exhausted its retry budget? Reply only with the tenant.",
+          "prompt_sha256": "5d6a1b50a75550a67320744a7542d4118bb4d28ab473bbe1cfe625f0123180ab",
+          "tokens": 445,
+          "evidence": {
+            "passed": true,
+            "missing_lines": [],
+            "order_preserved": true
+          },
+          "answer": null,
+          "correct": null,
+          "answer_status": "not_measured",
+          "failure_reason": "model not run",
+          "failure_type": null,
+          "provider_usage": null
+        }
+      },
+      "compression_ratio": 0.08471349704930516,
+      "comparison_group": "compressed"
+    }
+  ],
+  "summary": {
+    "scheduled_cases": 12,
+    "regressions": [],
+    "improvements": [],
+    "both_correct": [],
+    "both_wrong": [],
+    "incomplete_pairs": [
+      "aq1-fact",
+      "aq1-code",
+      "aq1-structured",
+      "aq1-constraints",
+      "aq1-superseded",
+      "aq1-python-error",
+      "aq1-compiler",
+      "aq1-command",
+      "aq1-ci-traceback",
+      "aq1-test-diagnostic",
+      "aq1-buried-context",
+      "aq1-request-binding"
+    ],
+    "compression_status": {
+      "skipped": 5,
+      "compressed": 7
+    },
+    "optimization_failures": 0,
+    "missing_measurements": 0,
+    "baseline": {
+      "correct": 0,
+      "incorrect": 0,
+      "unmeasured": 12,
+      "accuracy": null,
+      "observed_accuracy": null,
+      "evidence_failures": [],
+      "tokens": 32855,
+      "answer_status": {
+        "not_measured": 12
+      },
+      "graded_answers": 0,
+      "reliability": {
+        "answered": 0,
+        "unavailable": 0,
+        "provider_failure": 0,
+        "evaluation_failure": 0,
+        "not_measured": 12,
+        "answered_empty": 0
+      },
+      "correctness_denominator": "graded model answers only; failures and unavailable responses are unknown",
+      "provider_failure_types": {
+        "timeout": 0,
+        "provider_runtime": 0,
+        "unspecified_provider_failure": 0
+      }
+    },
+    "optimized": {
+      "correct": 0,
+      "incorrect": 0,
+      "unmeasured": 12,
+      "accuracy": null,
+      "observed_accuracy": null,
+      "evidence_failures": [
+        "aq1-buried-context"
+      ],
+      "tokens": 2765,
+      "answer_status": {
+        "not_measured": 12
+      },
+      "graded_answers": 0,
+      "reliability": {
+        "answered": 0,
+        "unavailable": 0,
+        "provider_failure": 0,
+        "evaluation_failure": 0,
+        "not_measured": 12,
+        "answered_empty": 0
+      },
+      "correctness_denominator": "graded model answers only; failures and unavailable responses are unknown",
+      "provider_failure_types": {
+        "timeout": 0,
+        "provider_runtime": 0,
+        "unspecified_provider_failure": 0
+      }
+    },
+    "compression_ratio": 0.08415766245624715,
+    "groups": {
+      "compressed": {
+        "scheduled_cases": 7,
+        "regressions": [],
+        "improvements": [],
+        "both_correct": [],
+        "both_wrong": [],
+        "incomplete_pairs": [
+          "aq1-python-error",
+          "aq1-compiler",
+          "aq1-command",
+          "aq1-ci-traceback",
+          "aq1-test-diagnostic",
+          "aq1-buried-context",
+          "aq1-request-binding"
+        ],
+        "compression_status": {
+          "compressed": 7
+        },
+        "optimization_failures": 0,
+        "missing_measurements": 0,
+        "baseline": {
+          "correct": 0,
+          "incorrect": 0,
+          "unmeasured": 7,
+          "accuracy": null,
+          "observed_accuracy": null,
+          "evidence_failures": [],
+          "tokens": 32646,
+          "answer_status": {
+            "not_measured": 7
+          }
+        },
+        "optimized": {
+          "correct": 0,
+          "incorrect": 0,
+          "unmeasured": 7,
+          "accuracy": null,
+          "observed_accuracy": null,
+          "evidence_failures": [
+            "aq1-buried-context"
+          ],
+          "tokens": 2556,
+          "answer_status": {
+            "not_measured": 7
+          }
+        },
+        "compression_ratio": 0.07829443117074067
+      },
+      "unchanged_control": {
+        "scheduled_cases": 5,
+        "regressions": [],
+        "improvements": [],
+        "both_correct": [],
+        "both_wrong": [],
+        "incomplete_pairs": [
+          "aq1-fact",
+          "aq1-code",
+          "aq1-structured",
+          "aq1-constraints",
+          "aq1-superseded"
+        ],
+        "compression_status": {
+          "skipped": 5
+        },
+        "optimization_failures": 0,
+        "missing_measurements": 0,
+        "baseline": {
+          "correct": 0,
+          "incorrect": 0,
+          "unmeasured": 5,
+          "accuracy": null,
+          "observed_accuracy": null,
+          "evidence_failures": [],
+          "tokens": 209,
+          "answer_status": {
+            "not_measured": 5
+          }
+        },
+        "optimized": {
+          "correct": 0,
+          "incorrect": 0,
+          "unmeasured": 5,
+          "accuracy": null,
+          "observed_accuracy": null,
+          "evidence_failures": [],
+          "tokens": 209,
+          "answer_status": {
+            "not_measured": 5
+          }
+        },
+        "compression_ratio": 1.0
+      },
+      "changed_without_measured_reduction": {
+        "scheduled_cases": 0,
+        "regressions": [],
+        "improvements": [],
+        "both_correct": [],
+        "both_wrong": [],
+        "incomplete_pairs": [],
+        "compression_status": {},
+        "optimization_failures": 0,
+        "missing_measurements": 0,
+        "baseline": {
+          "correct": 0,
+          "incorrect": 0,
+          "unmeasured": 0,
+          "accuracy": null,
+          "observed_accuracy": null,
+          "evidence_failures": [],
+          "tokens": 0,
+          "answer_status": {}
+        },
+        "optimized": {
+          "correct": 0,
+          "incorrect": 0,
+          "unmeasured": 0,
+          "accuracy": null,
+          "observed_accuracy": null,
+          "evidence_failures": [],
+          "tokens": 0,
+          "answer_status": {}
+        },
+        "compression_ratio": null
+      }
+    }
+  },
+  "artifact_sha256": "3fabce47be01aef2fa2f21bb7319da0b802eee5c6f0d704e658333e7d4f62eb9"
+}

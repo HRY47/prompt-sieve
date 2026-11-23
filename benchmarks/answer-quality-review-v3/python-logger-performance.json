@@ -1,0 +1,511 @@
+{
+  "measurement": "offline synthetic logging workloads; heuristic text tokens; no LLM accuracy",
+  "instrumentation": "fresh processes, identical warm-up, rotating order, wall time of optimize(cache=False), process peak RSS; no tracemalloc",
+  "python": "3.12.3",
+  "platform": "linux",
+  "repeats": 3,
+  "source_snapshot_sha256": "d16b5c5b1fdc85de8b166254da98b12ef2fa313b9632bc667a3472926eb451fd",
+  "workload_source_sha256": "9fae570b71c79f35aa87756a5723b0c3bd586c6505b02bfd41418f929f7a8638",
+  "trials": [
+    {
+      "seconds": 0.18798402099855593,
+      "peak_process_rss_bytes": 22560768,
+      "original_tokens": 26973,
+      "output_tokens": 754,
+      "strategy": "logs",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 1,
+      "variant": "main"
+    },
+    {
+      "seconds": 0.30926124200050253,
+      "peak_process_rss_bytes": 23416832,
+      "original_tokens": 26973,
+      "output_tokens": 26973,
+      "strategy": "original",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 1,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 0.10195471999941219,
+      "peak_process_rss_bytes": 22482944,
+      "original_tokens": 26973,
+      "output_tokens": 853,
+      "strategy": "logs",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 1,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 0.25966645200060157,
+      "peak_process_rss_bytes": 23228416,
+      "original_tokens": 26973,
+      "output_tokens": 26973,
+      "strategy": "original",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 2,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 0.1004408480002894,
+      "peak_process_rss_bytes": 22724608,
+      "original_tokens": 26973,
+      "output_tokens": 853,
+      "strategy": "logs",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 2,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 0.15942766800071695,
+      "peak_process_rss_bytes": 22556672,
+      "original_tokens": 26973,
+      "output_tokens": 754,
+      "strategy": "logs",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 2,
+      "variant": "main"
+    },
+    {
+      "seconds": 0.09434142500140297,
+      "peak_process_rss_bytes": 22544384,
+      "original_tokens": 26973,
+      "output_tokens": 853,
+      "strategy": "logs",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 3,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 0.14062421699964034,
+      "peak_process_rss_bytes": 22704128,
+      "original_tokens": 26973,
+      "output_tokens": 754,
+      "strategy": "logs",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 3,
+      "variant": "main"
+    },
+    {
+      "seconds": 0.22894617800011474,
+      "peak_process_rss_bytes": 23285760,
+      "original_tokens": 26973,
+      "output_tokens": 26973,
+      "strategy": "original",
+      "input_sha256": "ee80982d6122dcaa7f2224752b038b3dcb027278ce017c00c301ce8006c9c95b",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 1000,
+      "repeat": 3,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 1.419362667000314,
+      "peak_process_rss_bytes": 28524544,
+      "original_tokens": 272222,
+      "output_tokens": 760,
+      "strategy": "logs",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 1,
+      "variant": "main"
+    },
+    {
+      "seconds": 2.35700020799959,
+      "peak_process_rss_bytes": 35287040,
+      "original_tokens": 272222,
+      "output_tokens": 272222,
+      "strategy": "original",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 1,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 0.7730155200006266,
+      "peak_process_rss_bytes": 28643328,
+      "original_tokens": 272222,
+      "output_tokens": 860,
+      "strategy": "logs",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 1,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 2.3255804860000353,
+      "peak_process_rss_bytes": 35106816,
+      "original_tokens": 272222,
+      "output_tokens": 272222,
+      "strategy": "original",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 2,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 0.8139027919987711,
+      "peak_process_rss_bytes": 28626944,
+      "original_tokens": 272222,
+      "output_tokens": 860,
+      "strategy": "logs",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 2,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 1.4189234700006637,
+      "peak_process_rss_bytes": 28381184,
+      "original_tokens": 272222,
+      "output_tokens": 760,
+      "strategy": "logs",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 2,
+      "variant": "main"
+    },
+    {
+      "seconds": 0.8194590080001944,
+      "peak_process_rss_bytes": 28504064,
+      "original_tokens": 272222,
+      "output_tokens": 860,
+      "strategy": "logs",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 3,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 1.404984622999109,
+      "peak_process_rss_bytes": 28340224,
+      "original_tokens": 272222,
+      "output_tokens": 760,
+      "strategy": "logs",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 3,
+      "variant": "main"
+    },
+    {
+      "seconds": 2.2726090809992456,
+      "peak_process_rss_bytes": 35110912,
+      "original_tokens": 272222,
+      "output_tokens": 272222,
+      "strategy": "original",
+      "input_sha256": "ea6154f523b309a1eb2b3dd9a5bf40276b1628c4dec12102ee6097a5e94192ad",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 10000,
+      "repeat": 3,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 14.070144340999832,
+      "peak_process_rss_bytes": 83644416,
+      "original_tokens": 2747221,
+      "output_tokens": 766,
+      "strategy": "logs",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 1,
+      "variant": "main"
+    },
+    {
+      "seconds": 23.02823014400019,
+      "peak_process_rss_bytes": 147431424,
+      "original_tokens": 2747221,
+      "output_tokens": 2747221,
+      "strategy": "original",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 1,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 7.793556372998864,
+      "peak_process_rss_bytes": 83943424,
+      "original_tokens": 2747221,
+      "output_tokens": 866,
+      "strategy": "logs",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 1,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 22.421695184999408,
+      "peak_process_rss_bytes": 147324928,
+      "original_tokens": 2747221,
+      "output_tokens": 2747221,
+      "strategy": "original",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 2,
+      "variant": "reviewed"
+    },
+    {
+      "seconds": 7.687786070999209,
+      "peak_process_rss_bytes": 83951616,
+      "original_tokens": 2747221,
+      "output_tokens": 866,
+      "strategy": "logs",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 2,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 13.669069366998883,
+      "peak_process_rss_bytes": 83636224,
+      "original_tokens": 2747221,
+      "output_tokens": 766,
+      "strategy": "logs",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 2,
+      "variant": "main"
+    },
+    {
+      "seconds": 8.053990260001228,
+      "peak_process_rss_bytes": 83771392,
+      "original_tokens": 2747221,
+      "output_tokens": 866,
+      "strategy": "logs",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 3,
+      "variant": "proposed"
+    },
+    {
+      "seconds": 14.650755525999557,
+      "peak_process_rss_bytes": 83714048,
+      "original_tokens": 2747221,
+      "output_tokens": 766,
+      "strategy": "logs",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 3,
+      "variant": "main"
+    },
+    {
+      "seconds": 23.567751581000266,
+      "peak_process_rss_bytes": 147247104,
+      "original_tokens": 2747221,
+      "output_tokens": 2747221,
+      "strategy": "original",
+      "input_sha256": "1be0c46b774e91b3cfe9096c134a89798f668b81171532af5c0c9f80e1ec1352",
+      "missing_essential_lines": [],
+      "style": "python-logger-first",
+      "lines": 100000,
+      "repeat": 3,
+      "variant": "reviewed"
+    }
+  ],
+  "summaries": [
+    {
+      "style": "python-logger-first",
+      "lines": 1000,
+      "variant": "main",
+      "median_seconds": 0.15942766800071695,
+      "min_seconds": 0.14062421699964034,
+      "max_seconds": 0.18798402099855593,
+      "median_peak_rss_bytes": 22560768,
+      "output_tokens": 754,
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ]
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 1000,
+      "variant": "reviewed",
+      "median_seconds": 0.25966645200060157,
+      "min_seconds": 0.22894617800011474,
+      "max_seconds": 0.30926124200050253,
+      "median_peak_rss_bytes": 23285760,
+      "output_tokens": 26973,
+      "missing_essential_lines": []
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 1000,
+      "variant": "proposed",
+      "median_seconds": 0.1004408480002894,
+      "min_seconds": 0.09434142500140297,
+      "max_seconds": 0.10195471999941219,
+      "median_peak_rss_bytes": 22544384,
+      "output_tokens": 853,
+      "missing_essential_lines": []
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 10000,
+      "variant": "main",
+      "median_seconds": 1.4189234700006637,
+      "min_seconds": 1.404984622999109,
+      "max_seconds": 1.419362667000314,
+      "median_peak_rss_bytes": 28381184,
+      "output_tokens": 760,
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ]
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 10000,
+      "variant": "reviewed",
+      "median_seconds": 2.3255804860000353,
+      "min_seconds": 2.2726090809992456,
+      "max_seconds": 2.35700020799959,
+      "median_peak_rss_bytes": 35110912,
+      "output_tokens": 272222,
+      "missing_essential_lines": []
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 10000,
+      "variant": "proposed",
+      "median_seconds": 0.8139027919987711,
+      "min_seconds": 0.7730155200006266,
+      "max_seconds": 0.8194590080001944,
+      "median_peak_rss_bytes": 28626944,
+      "output_tokens": 860,
+      "missing_essential_lines": []
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 100000,
+      "variant": "main",
+      "median_seconds": 14.070144340999832,
+      "min_seconds": 13.669069366998883,
+      "max_seconds": 14.650755525999557,
+      "median_peak_rss_bytes": 83644416,
+      "output_tokens": 766,
+      "missing_essential_lines": [
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - request_id=req_7c1f02 mapped to account acct-527",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region cobalt",
+        "2026-11-24T09:00:00.123Z org.river.dispatch.QueueWorker - INFO - account acct-527 assigned region indigo"
+      ]
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 100000,
+      "variant": "reviewed",
+      "median_seconds": 23.02823014400019,
+      "min_seconds": 22.421695184999408,
+      "max_seconds": 23.567751581000266,
+      "median_peak_rss_bytes": 147324928,
+      "output_tokens": 2747221,
+      "missing_essential_lines": []
+    },
+    {
+      "style": "python-logger-first",
+      "lines": 100000,
+      "variant": "proposed",
+      "median_seconds": 7.793556372998864,
+      "min_seconds": 7.687786070999209,
+      "max_seconds": 8.053990260001228,
+      "median_peak_rss_bytes": 83943424,
+      "output_tokens": 866,
+      "missing_essential_lines": []
+    }
+  ]
+}

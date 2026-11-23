@@ -1,0 +1,3 @@
+Migrations may read /srv/ledger/source.db.
+Never overwrite /srv/ledger/source.db.
+Write the result only to /srv/ledger/copy.db after validation.

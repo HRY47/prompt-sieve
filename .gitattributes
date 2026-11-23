@@ -1,1 +1,2 @@
 bin/prompt-sieve text eol=lf
+benchmarks/answer-quality-*/** text eol=lf

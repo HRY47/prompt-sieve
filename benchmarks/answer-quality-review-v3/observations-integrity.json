@@ -1,0 +1,19 @@
+{
+  "files_sha256": {
+    "challenge-regression/requests.jsonl": "21116bf9d97aca53a855df294bdf014df95251aa9528e06a24d3ce6bbdbb1b21",
+    "challenge-regression/results.json": "496095ea17f7e227d5279614e3de1d6c3d9bd78e4ec9ca12ccbc72ab18d524b2",
+    "classification-corrections.json": "da81cf6c1f2d93f6ada7907bb91155ba67b25c1b4e403389773fcffbd4b3332f",
+    "corpus-comparison.json": "602cd4c40ba941fc24025e12e96f05250a7df1e51d5d53a3e0f650d2892de246",
+    "historical-files.json": "49093cf05a277aab58f11a71e34aee11d7408ba8027e683c6a62d00484193a8b",
+    "metadata-amendments.json": "83b5f0a2a937785846666da085901eb12c401c728d0d5ddebfba0d33cbe3dbe0",
+    "performance-comparison.json": "6d1a78135d50d0d62f0e13cea4b4f86e42773d55cfc5f803a0b0ddb424501438",
+    "python-logger-performance.json": "ba2bb370baf6c3aef44e8c5a84f5a29b250678a86d94f2f6d9e8aa59c3c427f4",
+    "reproduced-before.json": "2eca58b9e19f80fede53af92caaf0b08c91bc99bb3096712d8fced04ace4483c",
+    "shared-dependencies.json": "e12506226c094dbc276ddf39ec7d94b41f29a53f0ff06af98ac0afbe65ea5c0a",
+    "source-snapshots.json": "d16b5c5b1fdc85de8b166254da98b12ef2fa313b9632bc667a3472926eb451fd",
+    "v1-regression/requests.jsonl": "898d9c4cdc055c2ced5f42e9cade4ded6b502d10a0cecea1e75655e9bf26472d",
+    "v1-regression/results.json": "dbd5fcb0eeee73fc8bd1674fa28829a2a1b05534684ad9993a52863b940a26bb",
+    "workload-source-history.json": "505004643e9f8edeb7731521d84fa7756363bc8d200e4b98b3be40bb9ac3ee5f",
+    "workload-source-v2.json": "2704e92ada9bdbde974089add7cb513487e0fe3e6385d41d46da79543df91f43"
+  }
+}

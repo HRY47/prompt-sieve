@@ -1,0 +1,11 @@
+{
+  "identical_to_main_after_crlf_normalization": true,
+  "files_lf_sha256": {
+    "src/promptsieve/runtime.py": "6d9665e3f02d342fc0f2a924820f94152cec41e45c091dd290b6e76701cf6ee7",
+    "src/promptsieve/optimizer.py": "5a924ffd4e49e1e9b522989adb43862ad7231b14e37cee4cd66e72456b9e42ee",
+    "src/promptsieve/counters.py": "adee27329f838da76a6026dc09903b6bface33b4546e7b1947992a7cb578adbb",
+    "src/promptsieve/protect.py": "e74969de2546438545c1d8182c985fee5062c6d8e5b74508a3095c135072f118",
+    "src/promptsieve/check.py": "bfb9acdef97e1e54cdce7f9b7e03fb6801bc3b728b105d3c27e12fe92ba68245",
+    "src/promptsieve/strategies/normalize.py": "5c20e0325919ab530d691b6710dda5e271bbe30964ec962ccbbd1ee84de765bd"
+  }
+}

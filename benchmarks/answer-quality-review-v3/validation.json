@@ -1,0 +1,38 @@
+{
+  "commands": {
+    "production": "PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_logger_metadata.py tests/test_log_context.py tests/test_log_context_review.py tests/test_logs.py tests/test_log_formats.py tests/test_safety_fallback.py",
+    "benchmark": "PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_answer_quality.py tests/test_answer_quality_review.py tests/test_answer_quality_roles.py tests/test_answer_quality_second_review.py",
+    "full": "PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider",
+    "benchmark_only": "PYTHONPATH=src .venv/bin/python scripts/check_review_sets.py benchmark",
+    "production_only": "PYTHONPATH=src .venv/bin/python scripts/check_review_sets.py production",
+    "performance": "PYTHONPATH=src .venv/bin/python scripts/compare_logging.py --snapshots benchmarks/answer-quality-review-v3/final-source-snapshots-v2.json --output benchmarks/answer-quality-review-v3/final-paired-performance.json --styles logback,spring,python-logger-first,plain --sizes 1000,10000,100000 --repeats 3",
+    "corpus": "PYTHONPATH=src .venv/bin/python scripts/compare_logging.py --snapshots benchmarks/answer-quality-review-v3/final-source-snapshots-v2.json --output benchmarks/answer-quality-review-v3/final-corpus-comparison.json --corpus",
+    "source_verification": "PYTHONPATH=src .venv/bin/python -m promptsieve.benchmark.answer_quality verify-provenance --report benchmarks/answer-quality-review-v3/challenge-final-regression/results.json --repository .",
+    "whitespace": "git -c core.whitespace=cr-at-eol diff HEAD --check"
+  },
+  "results": {
+    "production_passed": 96,
+    "benchmark_passed": 64,
+    "full_passed": 629,
+    "full_skipped": 27,
+    "full_seconds": 174.57,
+    "benchmark_only_passed": 64,
+    "production_only_passed": 48,
+    "source_verification": "passed, no mismatches",
+    "syntax_and_whitespace": "passed"
+  },
+  "offline_regression_exit_codes": {
+    "v1-final-regression": 1,
+    "challenge-final-regression": 1
+  },
+  "negative_results_retained": [
+    "aq1-buried-context",
+    "aq2-implicit-destination"
+  ],
+  "completed_timing_trials": 72,
+  "repeats_per_variant": 3,
+  "interrupted_attempt": "interrupted-measurement.json; no numeric measurements inferred",
+  "model_requests": 0,
+  "evaluation_role": "regression_challenge",
+  "privacy": "portable commands only; no development-machine paths"
+}

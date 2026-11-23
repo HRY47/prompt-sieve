@@ -1,0 +1,24 @@
+{
+  "focused": {
+    "passed": 279,
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_log_context.py tests/test_log_context_review.py tests/test_answer_quality.py tests/test_answer_quality_review.py tests/test_safety_fallback.py tests/test_cli_security.py tests/test_bench_cli.py tests/test_logs.py tests/test_log_formats.py tests/test_optimizer.py tests/test_phase3_reliability.py"
+  },
+  "full": {
+    "passed": 596,
+    "skipped": 27,
+    "seconds": 152.08,
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider"
+  },
+  "benchmark_only": {
+    "passed": 53,
+    "command": "PYTHONPATH=src python scripts/check_review_sets.py benchmark"
+  },
+  "production_only": {
+    "passed": 26,
+    "command": "PYTHONPATH=src python scripts/check_review_sets.py production"
+  },
+  "syntax_whitespace_source_verification": "passed; no configured lint/type checker",
+  "model_requests": 0,
+  "isolation": "read-only git archive HEAD extracted into temporary directories, overlaid one change set at a time; no commits; Git metadata used read-only with optional locks disabled for benchmark provenance",
+  "command_annotation": "Portable equivalents replace private local invocation paths; historical test counts and measurements are unchanged."
+}

@@ -1,0 +1,7 @@
+{
+  "measurement": "synthetic timeout classification reproduction only; not model answers or accuracy",
+  "old_correct": false,
+  "old_status": "failed",
+  "new_correct": null,
+  "new_status": "provider_failure"
+}

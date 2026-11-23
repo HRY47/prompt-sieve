@@ -1,0 +1,269 @@
+{
+  "phase": "production rules finalized using development regressions only; no holdout results observed",
+  "holdout_freeze_sha256": "ff5cb340df7b0b51ed88866db7405b51031c1c3a3f1e48599a3d5a859106d871",
+  "implementation": {
+    "format": "source-manifest-v1",
+    "source_root": "src/promptsieve",
+    "normalization": "CRLF to LF; paths relative to repository, POSIX separators",
+    "files": {
+      "src/promptsieve/__init__.py": {
+        "raw_sha256": "52016871462ccc119aab590c05b16a50087425f6c5cc419ae95efa2f800d23f5",
+        "lf_sha256": "21f059b25a0c271030b3f983d392528a3fb31b750d556e0c8c38341b52e76f93"
+      },
+      "src/promptsieve/__main__.py": {
+        "raw_sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+        "lf_sha256": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3"
+      },
+      "src/promptsieve/bench.py": {
+        "raw_sha256": "da804e31b8e7cff9896b1d8c7e8ddaa1544c8f0704804536d32ef97820730db7",
+        "lf_sha256": "9abe9ad7441a3c3e1c7ac1abbfe96fc35f48cd751e7403b57ad5ea034da58d0d"
+      },
+      "src/promptsieve/benchmark/__init__.py": {
+        "raw_sha256": "ef6b71553250462eca82536f505840848e17511cf0278b5bab180539c4d8e8b9",
+        "lf_sha256": "ef6b71553250462eca82536f505840848e17511cf0278b5bab180539c4d8e8b9"
+      },
+      "src/promptsieve/benchmark/__main__.py": {
+        "raw_sha256": "9fddc7c194923918da3643b4360c73dcb2dddee8e81211c7103e808f71c22d2f",
+        "lf_sha256": "9fddc7c194923918da3643b4360c73dcb2dddee8e81211c7103e808f71c22d2f"
+      },
+      "src/promptsieve/benchmark/activation.py": {
+        "raw_sha256": "71f3b28e240a339b8107fbfde42f71c4465f2c7527f12dc935bc1269e0092369",
+        "lf_sha256": "71f3b28e240a339b8107fbfde42f71c4465f2c7527f12dc935bc1269e0092369"
+      },
+      "src/promptsieve/benchmark/activation_exec.py": {
+        "raw_sha256": "2a1986171669234f9705a7d11aa424374b1bbffe07ee88dc0572569512f44dd5",
+        "lf_sha256": "2a1986171669234f9705a7d11aa424374b1bbffe07ee88dc0572569512f44dd5"
+      },
+      "src/promptsieve/benchmark/answer_quality.py": {
+        "raw_sha256": "16e568111267ecb6ee7ee388484aafe98fdf235201becb044833d4e878572c2f",
+        "lf_sha256": "16e568111267ecb6ee7ee388484aafe98fdf235201becb044833d4e878572c2f"
+      },
+      "src/promptsieve/benchmark/corpus.py": {
+        "raw_sha256": "d8d53d187dd983180c08961aefde764d2e652d9fd9d7550bdb8bdae3283226fb",
+        "lf_sha256": "d8d53d187dd983180c08961aefde764d2e652d9fd9d7550bdb8bdae3283226fb"
+      },
+      "src/promptsieve/benchmark/delivery.py": {
+        "raw_sha256": "c3711c2f7cf0d65508a81916f678ce55b315cf90f3d2502d3897cac214fc88de",
+        "lf_sha256": "c3711c2f7cf0d65508a81916f678ce55b315cf90f3d2502d3897cac214fc88de"
+      },
+      "src/promptsieve/benchmark/harness.py": {
+        "raw_sha256": "4820e5765dcdff1ae57b108678bf3b474000da4e5cb20dabe20588170f3f2603",
+        "lf_sha256": "4820e5765dcdff1ae57b108678bf3b474000da4e5cb20dabe20588170f3f2603"
+      },
+      "src/promptsieve/benchmark/observe.py": {
+        "raw_sha256": "6c7bb6134bad3774d01a79045b6a2b66b2d85b9328bbb5be07fab20303fb1b83",
+        "lf_sha256": "6c7bb6134bad3774d01a79045b6a2b66b2d85b9328bbb5be07fab20303fb1b83"
+      },
+      "src/promptsieve/benchmark/phase3.py": {
+        "raw_sha256": "73f65fb776439a003a2727d1089ce191f69f6681a4f2e17729423fd5012f1b7f",
+        "lf_sha256": "73f65fb776439a003a2727d1089ce191f69f6681a4f2e17729423fd5012f1b7f"
+      },
+      "src/promptsieve/benchmark/phase3_exec.py": {
+        "raw_sha256": "8c137856e143405f93c4f7f7dd848d1851b8ef0e43563695c2481ed824a14db0",
+        "lf_sha256": "8c137856e143405f93c4f7f7dd848d1851b8ef0e43563695c2481ed824a14db0"
+      },
+      "src/promptsieve/benchmark/phase3_report.py": {
+        "raw_sha256": "bf403bfa3c90cc84fc5df2dddc2aa232db8aef206a88f78b1bdcdf8e41f3bd0c",
+        "lf_sha256": "bf403bfa3c90cc84fc5df2dddc2aa232db8aef206a88f78b1bdcdf8e41f3bd0c"
+      },
+      "src/promptsieve/benchmark/phase3_tasks.py": {
+        "raw_sha256": "d28c29a05da3f978a59ed9600d978572bf09e90a535065bf02b6595dc02c7771",
+        "lf_sha256": "d28c29a05da3f978a59ed9600d978572bf09e90a535065bf02b6595dc02c7771"
+      },
+      "src/promptsieve/benchmark/pilot.py": {
+        "raw_sha256": "a664f7b9969466adefde3add66ecca9761aff79d0c431dd29526971d42b8433a",
+        "lf_sha256": "a664f7b9969466adefde3add66ecca9761aff79d0c431dd29526971d42b8433a"
+      },
+      "src/promptsieve/benchmark/pilot_tasks.py": {
+        "raw_sha256": "130a4a8371bab9560db3a2221b0606fd22ffb950da5bef20345c4b2afe9b2f00",
+        "lf_sha256": "130a4a8371bab9560db3a2221b0606fd22ffb950da5bef20345c4b2afe9b2f00"
+      },
+      "src/promptsieve/benchmark/probe.py": {
+        "raw_sha256": "cf5b900f91a88944e2d5ffbe26140b11b72fb579bd892c9eebeb048d76868886",
+        "lf_sha256": "cf5b900f91a88944e2d5ffbe26140b11b72fb579bd892c9eebeb048d76868886"
+      },
+      "src/promptsieve/benchmark/provenance.py": {
+        "raw_sha256": "8f0db33075ea106b14ee6716782649433ebb2dc17f6d6bd6b446e434ad55b77e",
+        "lf_sha256": "8f0db33075ea106b14ee6716782649433ebb2dc17f6d6bd6b446e434ad55b77e"
+      },
+      "src/promptsieve/benchmark/report.py": {
+        "raw_sha256": "05b451f3839d61af2d1aaca4b08b07cdb70f60952585b0f371f924c543afae91",
+        "lf_sha256": "05b451f3839d61af2d1aaca4b08b07cdb70f60952585b0f371f924c543afae91"
+      },
+      "src/promptsieve/benchmark/sandbox_probe.py": {
+        "raw_sha256": "df2a2e939e498d1c2fe0ea2d8884d3c5e09cba64b4c5f1da6935e2230e9d58a9",
+        "lf_sha256": "df2a2e939e498d1c2fe0ea2d8884d3c5e09cba64b4c5f1da6935e2230e9d58a9"
+      },
+      "src/promptsieve/benchmark/usage.py": {
+        "raw_sha256": "6c2254d095bb6041d8f00a250959f012e82a147ac2374878d88a24f563f04e24",
+        "lf_sha256": "6c2254d095bb6041d8f00a250959f012e82a147ac2374878d88a24f563f04e24"
+      },
+      "src/promptsieve/check.py": {
+        "raw_sha256": "bfb9acdef97e1e54cdce7f9b7e03fb6801bc3b728b105d3c27e12fe92ba68245",
+        "lf_sha256": "bfb9acdef97e1e54cdce7f9b7e03fb6801bc3b728b105d3c27e12fe92ba68245"
+      },
+      "src/promptsieve/cli.py": {
+        "raw_sha256": "de3c9f799a5c8a1b171e15c0ab16a8faf12d20355bbb270bfcfa9d7b9250af93",
+        "lf_sha256": "a5f4ccb847c2693fea3f753caecfc6e3d9175012622fde541ad054925464e59b"
+      },
+      "src/promptsieve/counters.py": {
+        "raw_sha256": "adee27329f838da76a6026dc09903b6bface33b4546e7b1947992a7cb578adbb",
+        "lf_sha256": "adee27329f838da76a6026dc09903b6bface33b4546e7b1947992a7cb578adbb"
+      },
+      "src/promptsieve/errors.py": {
+        "raw_sha256": "89a10cc1ec2caccd9f977c9128a70aae230285369acdbd560cd0e8ce16b2c07c",
+        "lf_sha256": "f252401ca2269ce3533671dbddc015280d32d80b60d3e7e39b447e30700165b2"
+      },
+      "src/promptsieve/integrations/__init__.py": {
+        "raw_sha256": "320da6208260dea20aee407d647dde80ec6f4ce328dfdf067981289cf82bd88a",
+        "lf_sha256": "320da6208260dea20aee407d647dde80ec6f4ce328dfdf067981289cf82bd88a"
+      },
+      "src/promptsieve/integrations/claude_hook.py": {
+        "raw_sha256": "a66a7f6b79c17f7d830d310d47c3474fd61a15e7420c24579b12bb12dee7aaab",
+        "lf_sha256": "a66a7f6b79c17f7d830d310d47c3474fd61a15e7420c24579b12bb12dee7aaab"
+      },
+      "src/promptsieve/integrations/codex_hook.py": {
+        "raw_sha256": "267faaf298ccc73ea88f2a31a4b33593e3fdb49835860f5fd8c087695a7a3bf0",
+        "lf_sha256": "267faaf298ccc73ea88f2a31a4b33593e3fdb49835860f5fd8c087695a7a3bf0"
+      },
+      "src/promptsieve/integrations/install.py": {
+        "raw_sha256": "9bd584c8b1982adc71d7202f6fc9e2aff6a79e9c77abc86ed5aa6327c526d92a",
+        "lf_sha256": "9bd584c8b1982adc71d7202f6fc9e2aff6a79e9c77abc86ed5aa6327c526d92a"
+      },
+      "src/promptsieve/integrations/rawlog.py": {
+        "raw_sha256": "65c507fd4966d3d38538226f343514ef0ce84f6ad4efdb97d314a9727ae88cec",
+        "lf_sha256": "65c507fd4966d3d38538226f343514ef0ce84f6ad4efdb97d314a9727ae88cec"
+      },
+      "src/promptsieve/integrations/run.py": {
+        "raw_sha256": "4b0e16a35e1d98c2b179aabbdecf149849720ccb31803f4baa5196ac94e43028",
+        "lf_sha256": "4b0e16a35e1d98c2b179aabbdecf149849720ccb31803f4baa5196ac94e43028"
+      },
+      "src/promptsieve/integrations/shrink.py": {
+        "raw_sha256": "5148fa7030280a1b207acc2c7d7c9d57f58e1baf92e62770e1ccdaf14ab23d4b",
+        "lf_sha256": "5148fa7030280a1b207acc2c7d7c9d57f58e1baf92e62770e1ccdaf14ab23d4b"
+      },
+      "src/promptsieve/optimizer.py": {
+        "raw_sha256": "0faf09f2e80117ca149a05ae076926a2a91b5856d266b7246e4b7256b1e6b102",
+        "lf_sha256": "5a924ffd4e49e1e9b522989adb43862ad7231b14e37cee4cd66e72456b9e42ee"
+      },
+      "src/promptsieve/protect.py": {
+        "raw_sha256": "e74969de2546438545c1d8182c985fee5062c6d8e5b74508a3095c135072f118",
+        "lf_sha256": "e74969de2546438545c1d8182c985fee5062c6d8e5b74508a3095c135072f118"
+      },
+      "src/promptsieve/runtime.py": {
+        "raw_sha256": "385d3c1cacc59a4c4c3fe50fc71f15ab0dadac4fa3f0b8261734becb85fc9a51",
+        "lf_sha256": "6d9665e3f02d342fc0f2a924820f94152cec41e45c091dd290b6e76701cf6ee7"
+      },
+      "src/promptsieve/strategies/__init__.py": {
+        "raw_sha256": "d9d0d880c61fb9854c08d15fea6dc1f633c88e647bb6e09ad63ed87749760b22",
+        "lf_sha256": "d9d0d880c61fb9854c08d15fea6dc1f633c88e647bb6e09ad63ed87749760b22"
+      },
+      "src/promptsieve/strategies/lingua.py": {
+        "raw_sha256": "a9c91d457c49a8cb3907439e56a9e674b50632db77d615fb9c85d2573f074507",
+        "lf_sha256": "0ee49ba1455c8cf43f37acf4e11fb419cfbd27a1636101a9e42a2857bcff772b"
+      },
+      "src/promptsieve/strategies/logs.py": {
+        "raw_sha256": "19daa21f42103c9b8b35027af58d0633fe6321eae86218596b91281d69aa54e9",
+        "lf_sha256": "5d5655eb4aa5b570769f0890f173390370bd9e036b0830e21580059bab6ac48b"
+      },
+      "src/promptsieve/strategies/normalize.py": {
+        "raw_sha256": "5c20e0325919ab530d691b6710dda5e271bbe30964ec962ccbbd1ee84de765bd",
+        "lf_sha256": "5c20e0325919ab530d691b6710dda5e271bbe30964ec962ccbbd1ee84de765bd"
+      },
+      "src/promptsieve/strategies/translate.py": {
+        "raw_sha256": "c5b95cad2f283eea406c840bfc20fa4cc9660104bc6a29895a3496fe4ef8b203",
+        "lf_sha256": "c5b95cad2f283eea406c840bfc20fa4cc9660104bc6a29895a3496fe4ef8b203"
+      }
+    },
+    "normalized_sha256": "b52520cd3a05921f96448c70f8898772d83a67bfaa9b97d94ed9763ccc40db3b",
+    "git": {
+      "head": "11df96b069ede33812d1c53bc048460b9fe124c1",
+      "dirty": true,
+      "status_porcelain": [
+        " M .gitattributes",
+        " M .github/workflows/tests.yml",
+        " M MANIFEST.in",
+        " M README.md",
+        " M SECURITY.md",
+        " M benchmarks/README.md",
+        " M benchmarks/activation-v2/live-results/per-output.csv",
+        " M benchmarks/activation-v2/live-results/per-session.csv",
+        " M benchmarks/activation-v2/live-results/results.csv",
+        " M benchmarks/activation-v2/offline-results.csv",
+        " A benchmarks/answer-quality-v1/README.md",
+        " A benchmarks/answer-quality-v1/cases.jsonl",
+        " A benchmarks/answer-quality-v1/context-safeguards.md",
+        " A benchmarks/answer-quality-v1/implementation-report.md",
+        " A benchmarks/answer-quality-v1/offline-context-safeguards.json",
+        " A benchmarks/answer-quality-v1/offline-results.json",
+        " A benchmarks/answer-quality-v1/prompts/buried-context.txt",
+        " A benchmarks/answer-quality-v1/prompts/ci-traceback.txt",
+        " A benchmarks/answer-quality-v1/prompts/code.txt",
+        " A benchmarks/answer-quality-v1/prompts/command.txt",
+        " A benchmarks/answer-quality-v1/prompts/compiler.txt",
+        " A benchmarks/answer-quality-v1/prompts/constraints.txt",
+        " A benchmarks/answer-quality-v1/prompts/fact.txt",
+        " A benchmarks/answer-quality-v1/prompts/python-error.txt",
+        " A benchmarks/answer-quality-v1/prompts/request-binding.txt",
+        " A benchmarks/answer-quality-v1/prompts/structured.txt",
+        " A benchmarks/answer-quality-v1/prompts/superseded.txt",
+        " A benchmarks/answer-quality-v1/prompts/test-diagnostic.txt",
+        " M benchmarks/phase3-v1/live-results/per-output.csv",
+        " M benchmarks/phase3-v1/live-results/per-pair.csv",
+        " M benchmarks/phase3-v1/live-results/per-session.csv",
+        " M benchmarks/phase3-v1/offline/per-pair.csv",
+        " M benchmarks/phase3-v1/offline/per-session.csv",
+        " M benchmarks/pilot-v1/dry-run/results.csv",
+        " M benchmarks/pilot-v1/live-results/per-task.csv",
+        " M benchmarks/pilot-v1/live-results/results.csv",
+        " M benchmarks/results/fixture-v1/results.csv",
+        " M pyproject.toml",
+        " M review/FINAL-REVIEW.md",
+        " M review/PHASE3.md",
+        " M review/REVIEW.md",
+        " M review/measurements.json",
+        " M review/phase2-benchmark.json",
+        " M review/phase2-lingua.json",
+        " M review/phase2-tokenizers.json",
+        " M review/phase2-translation.json",
+        " M review/phase3-summary.json",
+        " M src/promptsieve/__init__.py",
+        " M src/promptsieve/bench.py",
+        " A src/promptsieve/benchmark/answer_quality.py",
+        " M src/promptsieve/cli.py",
+        " M src/promptsieve/errors.py",
+        " M src/promptsieve/optimizer.py",
+        " M src/promptsieve/runtime.py",
+        " M src/promptsieve/strategies/lingua.py",
+        " M src/promptsieve/strategies/logs.py",
+        " A tests/test_answer_quality.py",
+        " M tests/test_bench_cli.py",
+        " M tests/test_final_review.py",
+        " A tests/test_log_context.py",
+        "?? benchmarks/answer-quality-holdout-v2/cases.jsonl",
+        "?? benchmarks/answer-quality-holdout-v2/freeze.json",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/ci-test.txt",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/exception-chain.txt",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/hex-trace.txt",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/implicit-destination.txt",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/numeric-job.txt",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/payment-id.txt",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/rust-name.txt",
+        "?? benchmarks/answer-quality-holdout-v2/prompts/services-request.txt",
+        "?? benchmarks/answer-quality-review-v2/historical-files.json",
+        "?? benchmarks/answer-quality-review-v2/identifier-reproductions.json",
+        "?? benchmarks/answer-quality-review-v2/legacy-provenance-audit.json",
+        "?? benchmarks/answer-quality-review-v2/performance-100k.json",
+        "?? benchmarks/answer-quality-review-v2/reproduced-after.json",
+        "?? benchmarks/answer-quality-review-v2/reproduced-before.json",
+        "?? scripts/measure_log_review.py",
+        "?? src/promptsieve/benchmark/provenance.py",
+        "?? tests/fixtures/log-context-review.jsonl",
+        "?? tests/test_answer_quality_review.py",
+        "?? tests/test_log_context_review.py"
+      ],
+      "failure_reason": null
+    }
+  },
+  "policy": "any failure in the first prospective observation remains; no subsequent production tuning against this holdout in this work"
+}

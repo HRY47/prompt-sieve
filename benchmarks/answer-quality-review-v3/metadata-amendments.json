@@ -1,0 +1,14 @@
+{
+  "files": {
+    "benchmarks/answer-quality-review-v2/validation.json": {
+      "previous_sha256": "57d59c7f633af8d467d1eeb16ed08595162513844d6f6e54591524fc33ebf357",
+      "current_sha256": "b5079c70fbd86936ea1bda9e70dff57c089848f2180cca175ab95a939692371b",
+      "reason": "User-authorized removal of private machine paths; observations and test counts unchanged."
+    },
+    "benchmarks/answer-quality-review-v2/supplemental-artifacts.json": {
+      "previous_sha256": "5d82663fc86eb4056178e88d877c4822049fca64545f126aa744c0418ad92c91",
+      "current_sha256": "47ca75ee8d245a569d0392637f374ab08ab9580f94a8484f99fb7835051a5504",
+      "reason": "Update integrity metadata only for the portable-command correction."
+    }
+  }
+}

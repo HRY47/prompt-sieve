@@ -1,0 +1,18 @@
+{
+  "suite_version": "answer-quality-holdout-v2",
+  "purpose": "prospective offline holdout; not model accuracy",
+  "freeze_phase": "before final production changes and before first evaluation",
+  "authorship": "same implementation agent, separately authored cases; not an independent human author",
+  "files_sha256": {
+    "cases.jsonl": "6ef52af6c708b2fd3dc4ad6e36e922a74f331a926df7d8b6afc73a1997c9891c",
+    "prompts/ci-test.txt": "0baabde29a28a00e1a3c78e6c0afae474d75e190a137aef0db6cf16b818a278f",
+    "prompts/exception-chain.txt": "b1c54c2a7125ea91e366eaf4414a2290d2b4e41d706c7b442954906efc511947",
+    "prompts/hex-trace.txt": "8336b80701dd35010902e0983ccd846c180925657ce460041aec0f7471880e32",
+    "prompts/implicit-destination.txt": "5c936d29a5d42f997b5f0711c64cd647f9a06d9537b1838c0c99a24eeb124a8d",
+    "prompts/numeric-job.txt": "dd7becf54329e1f6842d6740b035956ff14d63fdc6d1c434823bed82c7c87288",
+    "prompts/payment-id.txt": "dff95c0dc0303a4c43cdf3289c9999ef8c02bd802a03b41a0c7e93967f5464d3",
+    "prompts/rust-name.txt": "edfc67066fddce43a13cdf9a5766b90ca571d44478882bef6f26cf5850ddb004",
+    "prompts/services-request.txt": "537663af030a3be4023cfd106bb0a2ffd5f61a08ccfebaabd42a0c3561533dc6"
+  },
+  "policy": "do not tune production rules after observing these results; retain failures and create a new development cycle"
+}

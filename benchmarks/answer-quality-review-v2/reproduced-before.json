@@ -1,0 +1,39 @@
+{
+  "measurement": "representative offline reproductions; heuristic text tokens; Python traceback captured, Rust diagnostic format synthetic; not exact Claude input bytes",
+  "cases": [
+    {
+      "id": "rust-previous-error",
+      "original_tokens": 1425,
+      "optimized_tokens": 1425,
+      "strategy": "original",
+      "reason": "safety fallback: diagnostic refers to unspecified earlier context; unchanged output required",
+      "apply_verification_missing": []
+    },
+    {
+      "id": "python-chained-exception",
+      "original_tokens": 5791,
+      "optimized_tokens": 5791,
+      "strategy": "original",
+      "reason": "safety fallback: diagnostic refers to unspecified earlier context; unchanged output required",
+      "apply_verification_missing": []
+    },
+    {
+      "id": "question-above",
+      "original_tokens": 5737,
+      "optimized_tokens": 5737,
+      "strategy": "original",
+      "reason": "safety fallback: diagnostic refers to unspecified earlier context; unchanged output required",
+      "apply_verification_missing": []
+    },
+    {
+      "id": "question-seeded-links",
+      "original_tokens": 5741,
+      "optimized_tokens": 5741,
+      "strategy": "original",
+      "reason": null,
+      "apply_verification_missing": [
+        "2026-11-23T14:00:00Z INFO op-903 belongs to team cyan"
+      ]
+    }
+  ]
+}

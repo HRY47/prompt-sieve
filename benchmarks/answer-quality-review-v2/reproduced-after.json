@@ -1,0 +1,95 @@
+{
+  "measurement": "offline production regressions and synthetic scaling; heuristic text tokens; not model accuracy",
+  "fixture_sha256": "f05f424f03caf21a256cb5452cb4135901abc3eee925bf011536c547191d472e",
+  "production_source_sha256": "5d5655eb4aa5b570769f0890f173390370bd9e036b0830e21580059bab6ac48b",
+  "cases": [
+    {
+      "id": "rust-previous-error",
+      "input_sha256": "23c71f865987507416bcdf8a3943e0cc569cce529b4c428575485b79253413f5",
+      "original_tokens": 1425,
+      "optimized_tokens": 66,
+      "strategy": "logs",
+      "apply_verification_missing": []
+    },
+    {
+      "id": "python-chained-exception",
+      "input_sha256": "d6ce5f65977a8bd39b75f216690d5e1f213147fcd648a95f0a3079e492e3b1b6",
+      "original_tokens": 5791,
+      "optimized_tokens": 213,
+      "strategy": "logs",
+      "apply_verification_missing": []
+    },
+    {
+      "id": "question-above",
+      "input_sha256": "fe0cca52a6da3d388244a0010145a93ab1d0fe401670725f78ebf14e52fcc551",
+      "original_tokens": 5737,
+      "optimized_tokens": 251,
+      "strategy": "logs",
+      "apply_verification_missing": []
+    },
+    {
+      "id": "question-seeded-links",
+      "input_sha256": "c76fc077ca7f6863f7a70d1da71e7775db04a902b994170357af5b6475ca1055",
+      "original_tokens": 5741,
+      "optimized_tokens": 253,
+      "strategy": "logs",
+      "apply_verification_missing": []
+    }
+  ],
+  "performance": [
+    {
+      "input_lines": 1001,
+      "input_bytes": 45916,
+      "shared_id_on_every_line": false,
+      "delivered_lines": 22,
+      "seconds_with_tracemalloc": 0.14967406499999925,
+      "python_peak_traced_bytes": 322840,
+      "output_identical": false
+    },
+    {
+      "input_lines": 1001,
+      "input_bytes": 25916,
+      "shared_id_on_every_line": true,
+      "delivered_lines": 1001,
+      "seconds_with_tracemalloc": 0.07344395499967504,
+      "python_peak_traced_bytes": 460699,
+      "output_identical": true
+    },
+    {
+      "input_lines": 10001,
+      "input_bytes": 468916,
+      "shared_id_on_every_line": false,
+      "delivered_lines": 22,
+      "seconds_with_tracemalloc": 1.2112288770003943,
+      "python_peak_traced_bytes": 3198065,
+      "output_identical": false
+    },
+    {
+      "input_lines": 10001,
+      "input_bytes": 268916,
+      "shared_id_on_every_line": true,
+      "delivered_lines": 10001,
+      "seconds_with_tracemalloc": 0.7984465670015197,
+      "python_peak_traced_bytes": 5084232,
+      "output_identical": true
+    },
+    {
+      "input_lines": 50001,
+      "input_bytes": 2388916,
+      "shared_id_on_every_line": false,
+      "delivered_lines": 22,
+      "seconds_with_tracemalloc": 5.60083757800021,
+      "python_peak_traced_bytes": 16036943,
+      "output_identical": false
+    },
+    {
+      "input_lines": 50001,
+      "input_bytes": 1388916,
+      "shared_id_on_every_line": true,
+      "delivered_lines": 50001,
+      "seconds_with_tracemalloc": 3.9741918820000137,
+      "python_peak_traced_bytes": 24341820,
+      "output_identical": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "review-artifacts-v1",
+  "files_sha256": {
+    "historical-files.json": "10e4e15e5b981cf475558bc05e62afa53387a7c8078920f56118b0c49e8c8dcc",
+    "holdout-first-observation/results.json": "132ad746beb80795d1d80f46bd1e9839fcbda840de983f1491e75f7b5c41cae4",
+    "identifier-reproductions.json": "bb56c6feff1755304b2b86314b5eb1e371cd1f224db4e1304702070db30e990a",
+    "legacy-provenance-audit.json": "34a34e4d2e0b1ac2e7a0da14da27b928d7ba8436593d2d16653ba7a0b25415f9",
+    "performance-100k.json": "74fb279d89139e5d04a402407dfa7af31ea9bdab2852f5892d40b89ec1c95661",
+    "reproduced-after.json": "d8bd090bedcbf41a45b60201913cf0969273b2c77fff9291aec246b93bf9a64a",
+    "reproduced-before.json": "90d7534e3112144593d68a5babdcbe086822716a6f598a3ea46b7cae9b9f5c76",
+    "v1-regression/results.json": "1d51754dcefe1668d921f294db6794cc8a2473f888db0ab3a7ea0fd29cb7f234",
+    "holdout-first-observation/requests.jsonl": "21116bf9d97aca53a855df294bdf014df95251aa9528e06a24d3ce6bbdbb1b21",
+    "v1-regression/requests.jsonl": "898d9c4cdc055c2ced5f42e9cade4ded6b502d10a0cecea1e75655e9bf26472d"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "measurement": "synthetic realistic logging formats; heuristic estimates; no actual application or model run",
+  "cases": [
+    {
+      "style": "logback",
+      "input_sha256": "5b41e90f8e95fb43d459e41bce0f2483d4f7f1467445e3a1a4e448b7e8051bc4",
+      "original_tokens": 88972,
+      "variants": {
+        "main": {
+          "output_tokens": 827,
+          "required_lines_missing": [
+            "2026-11-24T09:00:00.123Z INFO  [worker-2] org.river.dispatch.QueueWorker - request_id=req_7c1f02 mapped to account acct-527",
+            "2026-11-24T09:00:00.123Z INFO  [worker-2] org.river.dispatch.QueueWorker - account acct-527 assigned region cobalt",
+            "2026-11-24T09:00:00.123Z INFO  [worker-2] org.river.dispatch.QueueWorker - account acct-527 assigned region indigo"
+          ]
+        },
+        "reviewed": {
+          "output_tokens": 88972,
+          "required_lines_missing": []
+        }
+      }
+    },
+    {
+      "style": "spring",
+      "input_sha256": "e5b5b79970959dd34601a7c0f0e3effd396b6a9ba70f8752b880ebaccfae2666",
+      "original_tokens": 109972,
+      "variants": {
+        "main": {
+          "output_tokens": 1016,
+          "required_lines_missing": [
+            "2026-11-24T09:00:00.123Z INFO  8231 --- [nio-8090-exec-2] org.river.dispatch.QueueWorker             : request_id=req_7c1f02 mapped to account acct-527",
+            "2026-11-24T09:00:00.123Z INFO  8231 --- [nio-8090-exec-2] org.river.dispatch.QueueWorker             : account acct-527 assigned region cobalt",
+            "2026-11-24T09:00:00.123Z INFO  8231 --- [nio-8090-exec-2] org.river.dispatch.QueueWorker             : account acct-527 assigned region indigo"
+          ]
+        },
+        "reviewed": {
+          "output_tokens": 109972,
+          "required_lines_missing": []
+        }
+      }
+    },
+    {
+      "style": "python",
+      "input_sha256": "4aeaf781671b83dee48e7b9e2bfce3aae090749576fbc0d51966ac2ced28725f",
+      "original_tokens": 78472,
+      "variants": {
+        "main": {
+          "output_tokens": 732,
+          "required_lines_missing": [
+            "2026-11-24T09:00:00.123Z INFO:org.river.dispatch.QueueWorker:request_id=req_7c1f02 mapped to account acct-527",
+            "2026-11-24T09:00:00.123Z INFO:org.river.dispatch.QueueWorker:account acct-527 assigned region cobalt",
+            "2026-11-24T09:00:00.123Z INFO:org.river.dispatch.QueueWorker:account acct-527 assigned region indigo"
+          ]
+        },
+        "reviewed": {
+          "output_tokens": 828,
+          "required_lines_missing": []
+        }
+      }
+    }
+  ]
+}

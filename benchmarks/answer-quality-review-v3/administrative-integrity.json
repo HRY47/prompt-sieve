@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "validation.json": "41006e9d0b0647c35ce5c5f5ace14db60ad515309baf6205decc5ff1fc0d040a",
+    "staging-map.csv": "e7a058128cc15dd541a0c0cdb86a2c88bc8d9848550618e3d7e2a5ac8dde8bac",
+    "privacy-audit.json": "085dcebf5249e668b3768a4dd1bbb0779f7cc4b5739c6607bea4783cd7bac25e",
+    "README.md": "803e98ec388258e7282c03f0f11de338261ddda8d48f078e1f903b9d5977d7b5",
+    "observations-integrity.json": "e15b2793dc6a8f9cc14deb24d015fd2df79647cc3d009d36709951bbb3bc96d1",
+    "final-observations-integrity.json": "df09959c04f0a5291363a0734de183352154e018fafa30cb40762bee785f577a"
+  }
+}

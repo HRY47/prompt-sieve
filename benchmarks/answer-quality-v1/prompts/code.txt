@@ -1,0 +1,5 @@
+```python
+def page_count(size, width):
+    return (size + width - 1) // width
+```
+The width is a positive integer.

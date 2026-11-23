@@ -1,0 +1,13 @@
+{
+  "files_sha256": {
+    "final-source-snapshots.json": "e8ac1c352fef2ea9737f36e92f2c66e56d0c37444e6b6a847fc431069c3c861a",
+    "interrupted-measurement.json": "51013798bc63973e20ab10b7b459bfa78cea9bfe1d40a0bd99e638d5e0d3d706",
+    "final-source-snapshots-v2.json": "55003b6aba0cfefa49395ba6e8fe8ba6b58d6ef6e992fa61b0668ea8f8450484",
+    "final-paired-performance.json": "17601bfe90574a8693a325045512e6472f54a35f99c6e6e255b79e235059c9b2",
+    "final-corpus-comparison.json": "de36d76514717836bdc6adf1f06f507f0dca0fe65f393c0c8d7ba8d367777f6a",
+    "v1-final-regression/requests.jsonl": "898d9c4cdc055c2ced5f42e9cade4ded6b502d10a0cecea1e75655e9bf26472d",
+    "v1-final-regression/results.json": "6e474751fff62081a4c44830be3195538967e2f3291dfa6e903c029b45dc37ba",
+    "challenge-final-regression/requests.jsonl": "21116bf9d97aca53a855df294bdf014df95251aa9528e06a24d3ce6bbdbb1b21",
+    "challenge-final-regression/results.json": "cdfcd5b63a0c07f833d4693062af81cd2915b9c48c907711291fee22d4404572"
+  }
+}

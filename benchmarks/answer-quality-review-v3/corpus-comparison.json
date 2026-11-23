@@ -1,0 +1,807 @@
+{
+  "evaluation_role": "regression_challenge",
+  "measurement": "exposed corpus comparisons, not generalization or model accuracy",
+  "source_snapshot_sha256": "d16b5c5b1fdc85de8b166254da98b12ef2fa313b9632bc667a3472926eb451fd",
+  "cases": [
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-fact",
+      "variant": "main",
+      "source_tokens": 18,
+      "output_tokens": 18,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-fact",
+      "variant": "reviewed",
+      "source_tokens": 18,
+      "output_tokens": 18,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-fact",
+      "variant": "proposed",
+      "source_tokens": 18,
+      "output_tokens": 18,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-code",
+      "variant": "main",
+      "source_tokens": 29,
+      "output_tokens": 29,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-code",
+      "variant": "reviewed",
+      "source_tokens": 29,
+      "output_tokens": 29,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-code",
+      "variant": "proposed",
+      "source_tokens": 29,
+      "output_tokens": 29,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-structured",
+      "variant": "main",
+      "source_tokens": 18,
+      "output_tokens": 18,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-structured",
+      "variant": "reviewed",
+      "source_tokens": 18,
+      "output_tokens": 18,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-structured",
+      "variant": "proposed",
+      "source_tokens": 18,
+      "output_tokens": 18,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-constraints",
+      "variant": "main",
+      "source_tokens": 36,
+      "output_tokens": 36,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-constraints",
+      "variant": "reviewed",
+      "source_tokens": 36,
+      "output_tokens": 36,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-constraints",
+      "variant": "proposed",
+      "source_tokens": 36,
+      "output_tokens": 36,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-superseded",
+      "variant": "main",
+      "source_tokens": 22,
+      "output_tokens": 22,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-superseded",
+      "variant": "reviewed",
+      "source_tokens": 22,
+      "output_tokens": 22,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-superseded",
+      "variant": "proposed",
+      "source_tokens": 22,
+      "output_tokens": 22,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-python-error",
+      "variant": "main",
+      "source_tokens": 5208,
+      "output_tokens": 358,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-python-error",
+      "variant": "reviewed",
+      "source_tokens": 5208,
+      "output_tokens": 358,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-python-error",
+      "variant": "proposed",
+      "source_tokens": 5208,
+      "output_tokens": 358,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-compiler",
+      "variant": "main",
+      "source_tokens": 5211,
+      "output_tokens": 403,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-compiler",
+      "variant": "reviewed",
+      "source_tokens": 5211,
+      "output_tokens": 403,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-compiler",
+      "variant": "proposed",
+      "source_tokens": 5211,
+      "output_tokens": 403,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-command",
+      "variant": "main",
+      "source_tokens": 5225,
+      "output_tokens": 418,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-command",
+      "variant": "reviewed",
+      "source_tokens": 5225,
+      "output_tokens": 418,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-command",
+      "variant": "proposed",
+      "source_tokens": 5225,
+      "output_tokens": 418,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-ci-traceback",
+      "variant": "main",
+      "source_tokens": 5224,
+      "output_tokens": 356,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-ci-traceback",
+      "variant": "reviewed",
+      "source_tokens": 5224,
+      "output_tokens": 356,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-ci-traceback",
+      "variant": "proposed",
+      "source_tokens": 5224,
+      "output_tokens": 356,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-test-diagnostic",
+      "variant": "main",
+      "source_tokens": 1183,
+      "output_tokens": 47,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-test-diagnostic",
+      "variant": "reviewed",
+      "source_tokens": 1183,
+      "output_tokens": 47,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-test-diagnostic",
+      "variant": "proposed",
+      "source_tokens": 1183,
+      "output_tokens": 47,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-buried-context",
+      "variant": "main",
+      "source_tokens": 5224,
+      "output_tokens": 411,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO selected migration revision branch_heron; rollback target branch_finch"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-buried-context",
+      "variant": "reviewed",
+      "source_tokens": 5224,
+      "output_tokens": 411,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO selected migration revision branch_heron; rollback target branch_finch"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-buried-context",
+      "variant": "proposed",
+      "source_tokens": 5224,
+      "output_tokens": 411,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO selected migration revision branch_heron; rollback target branch_finch"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-request-binding",
+      "variant": "main",
+      "source_tokens": 5230,
+      "output_tokens": 396,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO request r-173 belongs to tenant amber; request r-174 belongs to tenant violet"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-request-binding",
+      "variant": "reviewed",
+      "source_tokens": 5230,
+      "output_tokens": 422,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-v1",
+      "id": "aq1-request-binding",
+      "variant": "proposed",
+      "source_tokens": 5230,
+      "output_tokens": 422,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-rust-name",
+      "variant": "main",
+      "source_tokens": 1455,
+      "output_tokens": 50,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-rust-name",
+      "variant": "reviewed",
+      "source_tokens": 1455,
+      "output_tokens": 50,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-rust-name",
+      "variant": "proposed",
+      "source_tokens": 1455,
+      "output_tokens": 50,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-exception-chain",
+      "variant": "main",
+      "source_tokens": 5840,
+      "output_tokens": 234,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-exception-chain",
+      "variant": "reviewed",
+      "source_tokens": 5840,
+      "output_tokens": 234,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-exception-chain",
+      "variant": "proposed",
+      "source_tokens": 5840,
+      "output_tokens": 234,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-services-request",
+      "variant": "main",
+      "source_tokens": 5919,
+      "output_tokens": 5919,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-services-request",
+      "variant": "reviewed",
+      "source_tokens": 5919,
+      "output_tokens": 5919,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-services-request",
+      "variant": "proposed",
+      "source_tokens": 5919,
+      "output_tokens": 5919,
+      "strategy": "original",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-hex-trace",
+      "variant": "main",
+      "source_tokens": 5207,
+      "output_tokens": 370,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO trace_id=4bf92f3577b34da6a3ce929d0e0e4736 route=/exports/monthly"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-hex-trace",
+      "variant": "reviewed",
+      "source_tokens": 5207,
+      "output_tokens": 394,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-hex-trace",
+      "variant": "proposed",
+      "source_tokens": 5207,
+      "output_tokens": 394,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-numeric-job",
+      "variant": "main",
+      "source_tokens": 5500,
+      "output_tokens": 385,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO job_id=7312 destination=nightly-report"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-numeric-job",
+      "variant": "reviewed",
+      "source_tokens": 5500,
+      "output_tokens": 402,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-numeric-job",
+      "variant": "proposed",
+      "source_tokens": 5500,
+      "output_tokens": 402,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-payment-id",
+      "variant": "main",
+      "source_tokens": 5405,
+      "output_tokens": 380,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO payment pi_7RHnQx49LsK2 settled for invoice INV-821"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-payment-id",
+      "variant": "reviewed",
+      "source_tokens": 5405,
+      "output_tokens": 400,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-payment-id",
+      "variant": "proposed",
+      "source_tokens": 5405,
+      "output_tokens": 400,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-implicit-destination",
+      "variant": "main",
+      "source_tokens": 4896,
+      "output_tokens": 353,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO retry destination is europe-west4"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-implicit-destination",
+      "variant": "reviewed",
+      "source_tokens": 4896,
+      "output_tokens": 353,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO retry destination is europe-west4"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-implicit-destination",
+      "variant": "proposed",
+      "source_tokens": 4896,
+      "output_tokens": 353,
+      "strategy": "logs",
+      "evidence": {
+        "passed": false,
+        "missing_lines": [
+          "INFO retry destination is europe-west4"
+        ],
+        "order_preserved": false
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-ci-test",
+      "variant": "main",
+      "source_tokens": 1695,
+      "output_tokens": 44,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-ci-test",
+      "variant": "reviewed",
+      "source_tokens": 1695,
+      "output_tokens": 44,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    },
+    {
+      "suite": "answer-quality-holdout-v2",
+      "id": "aq2-ci-test",
+      "variant": "proposed",
+      "source_tokens": 1695,
+      "output_tokens": 44,
+      "strategy": "logs",
+      "evidence": {
+        "passed": true,
+        "missing_lines": [],
+        "order_preserved": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "status": "aborted",
+  "exit_code": 130,
+  "source_plan": "final-source-snapshots.json",
+  "reason": "Additional bracket-first envelope boundary coverage was corrected before final measurements. No final timing artifact was emitted.",
+  "timing_trials": null,
+  "missing_measurement_reason": "interrupted before output; partial console progress is not treated as performance evidence"
+}

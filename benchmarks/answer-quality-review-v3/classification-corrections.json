@@ -1,0 +1,10 @@
+{
+  "effective_role": "regression_challenge",
+  "reason": "The set was authored in the same development effort from review-reported categories; it is not independent generalization evidence. Historical raw labels remain for traceability only.",
+  "archived_paths": [
+    "benchmarks/answer-quality-holdout-v2/freeze.json",
+    "benchmarks/answer-quality-holdout-v2/evaluation-lock.json",
+    "benchmarks/answer-quality-review-v2/holdout-first-observation/results.json"
+  ],
+  "new_evaluations": "All exposed sets default to regression_challenge; the API and CLI reject prospective_holdout."
+}

@@ -1,5 +1,13 @@
 # Paired coding workload benchmark
 
+The [answer-quality-v1 suite](answer-quality-v1/README.md) addresses issue #6
+using new prompt fixtures, independent exact-reference grading, offline
+information checks, and hash-bound imports of separately collected model answers.
+Offline accuracy stays null; missing and negative observations remain visible.
+The [independent review response](answer-quality-review-v2/README.md) documents
+schema-2 trial/reliability reporting, reproducible source provenance, production
+regressions, and the separately versioned review challenge set.
+
 This is the v0.2 benchmark framework for issue #5. The separate `prompt-sieve
 bench` command remains an answer-comparison experiment. This framework measures
 production integration output and independent coding-task checks in disposable
@@ -289,3 +297,8 @@ is supported yet.** After approved repeated live runs, display paired provider
 usage reductions alongside success/regression rates, uncertainty, sample size,
 model/settings, integration evidence and complete results. Billing savings need
 separate billing evidence.
+
+The [second review response](answer-quality-review-v3/README.md) covers logger-metadata
+linking, repeated comparative performance measurements, portable provenance and
+completed-empty-answer grading. Earlier eight-case observations are regression
+evidence, not independent generalization evidence.

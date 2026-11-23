@@ -1,0 +1,35 @@
+{
+  "legacy_algorithm": "digest of implicit relative-name to raw-file-sha256 mapping; no stored manifest or Git state",
+  "recorded": "1570f46bc3c2695d9250db173a6282a8ffdc83f743d06cc627d445c802ecdb41",
+  "reconstructed": "1570f46bc3c2695d9250db173a6282a8ffdc83f743d06cc627d445c802ecdb41",
+  "reproduced": true,
+  "raw_files": {
+    "runtime.py": "385d3c1cacc59a4c4c3fe50fc71f15ab0dadac4fa3f0b8261734becb85fc9a51",
+    "optimizer.py": "99e929c7f3082a35d77c4b8f3e59062212846fb4111430378a6e71f8c201b07f",
+    "check.py": "bfb9acdef97e1e54cdce7f9b7e03fb6801bc3b728b105d3c27e12fe92ba68245",
+    "protect.py": "e74969de2546438545c1d8182c985fee5062c6d8e5b74508a3095c135072f118",
+    "counters.py": "adee27329f838da76a6026dc09903b6bface33b4546e7b1947992a7cb578adbb",
+    "bench.py": "da804e31b8e7cff9896b1d8c7e8ddaa1544c8f0704804536d32ef97820730db7",
+    "benchmark/answer_quality.py": "0fa50256d343bb858aee41247c217811ba00342f1756e3ad6966e6a7f7f87681",
+    "strategies/__init__.py": "d9d0d880c61fb9854c08d15fea6dc1f633c88e647bb6e09ad63ed87749760b22",
+    "strategies/lingua.py": "a9c91d457c49a8cb3907439e56a9e674b50632db77d615fb9c85d2573f074507",
+    "strategies/logs.py": "23107a6600adcebd707681a999e3262ca8e4576e4944351d5562e97a5cd58624",
+    "strategies/normalize.py": "5c20e0325919ab530d691b6710dda5e271bbe30964ec962ccbbd1ee84de765bd",
+    "strategies/translate.py": "c5b95cad2f283eea406c840bfc20fa4cc9660104bc6a29895a3496fe4ef8b203"
+  },
+  "lf_files": {
+    "runtime.py": "6d9665e3f02d342fc0f2a924820f94152cec41e45c091dd290b6e76701cf6ee7",
+    "optimizer.py": "68f885ca86560b658a289ca2b526ff240a882b0e1e6d86a431413bc0eb6bfe77",
+    "check.py": "bfb9acdef97e1e54cdce7f9b7e03fb6801bc3b728b105d3c27e12fe92ba68245",
+    "protect.py": "e74969de2546438545c1d8182c985fee5062c6d8e5b74508a3095c135072f118",
+    "counters.py": "adee27329f838da76a6026dc09903b6bface33b4546e7b1947992a7cb578adbb",
+    "bench.py": "9abe9ad7441a3c3e1c7ac1abbfe96fc35f48cd751e7403b57ad5ea034da58d0d",
+    "benchmark/answer_quality.py": "0fa50256d343bb858aee41247c217811ba00342f1756e3ad6966e6a7f7f87681",
+    "strategies/__init__.py": "d9d0d880c61fb9854c08d15fea6dc1f633c88e647bb6e09ad63ed87749760b22",
+    "strategies/lingua.py": "0ee49ba1455c8cf43f37acf4e11fb419cfbd27a1636101a9e42a2857bcff772b",
+    "strategies/logs.py": "b41d3bb2fedacc501dbe405d17f4590ff773b08ff3d478877283f1dce82cd602",
+    "strategies/normalize.py": "5c20e0325919ab530d691b6710dda5e271bbe30964ec962ccbbd1ee84de765bd",
+    "strategies/translate.py": "c5b95cad2f283eea406c840bfc20fa4cc9660104bc6a29895a3496fe4ef8b203"
+  },
+  "limitation": "A patch applied to an LF checkout need not recreate the original mixed-CRLF working tree; old observations stay unchanged."
+}
