@@ -8,8 +8,11 @@ installation, progress bars, repeated lines).
 Guarantees, checked by :meth:`LogCompressor.verify` and
 :meth:`LogCompressor.altered` and enforced in the optimizer:
 
-* every line matching an error/failure marker (including exception class
-  names such as ``KeyError``) and every echoed shell command is kept;
+* diagnostic messages (including exception names such as ``KeyError``), error
+  severities and echoed shell commands are kept; logger metadata alone does not
+  make an informational message a diagnostic;
+* message/correlation identifiers retain connected bindings; routine logger and
+  thread names do not create links. Implicit history remains a known limitation;
 * every line that is kept is kept verbatim and in its original order. Notes
   that PromptSieve adds (omitted-line counts, repeat counts, the footer) are
   always lines of their own, never appended to a kept line, so a command,
@@ -17,8 +20,9 @@ Guarantees, checked by :meth:`LogCompressor.verify` and
 """
 from __future__ import annotations
 
+import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
 from typing import Dict, List, Set
 
@@ -84,6 +88,31 @@ LINE_PREFIX = re.compile(
 # An echoed shell command: `$ pytest -q`, or `set -x` tracing (`+ make`, `++ id -u`).
 # These say what produced the output, so they are kept and never altered.
 COMMAND = re.compile(r"^(?:\$|\++) \S")
+# Correlation IDs and qualified names, not ordinary words or bare numbers.
+# Whole-token matching prevents e.g. task-41 from linking task-410.
+CONTEXT_ID = re.compile(r"(?<![\w./:-])[\w]+(?:[-.:/][\w]+)+(?![\w./:-])")
+PREFIXED_ID = re.compile(r"\b[A-Za-z][A-Za-z0-9]{1,15}_([A-Za-z0-9]{6,})\b")
+HEX_ID = re.compile(r"\b[0-9a-fA-F]{16,64}\b")
+# Bare numbers are not identities. Explicit semantic labels provide a namespace
+# so a job number cannot join a retry count or an unrelated request number.
+LABELED_NUMBER = re.compile(
+    r'''(?ix)\b(request|req|trace|span|job|task|operation|op)(?:_id)?\b["']?\s*(?:[=:#]\s*|\s+)["']?(\d+)\b'''
+)
+_LEVEL = r"TRACE|DEBUG|INFO|NOTICE|WARN(?:ING)?|ERROR|FATAL|CRITICAL"
+_QUALIFIED_NAME = r"[A-Za-z_$][\w$]*(?:\.[\w$]+)+"
+_CLOCK = r"(?:\d{1,2}:\d{2}:\d{2}(?:[.,]\d+)?\s+)?"
+LOGGER_PREFIX = re.compile(
+    rf"^\s*(?:-\s*)?{_CLOCK}(?:\[[^\]\n]*\]\s*)*(?P<level>{_LEVEL})(?::\s*|\s+)"
+    rf"(?:\d+\s+---\s+)?(?:\[[^\]\n]*\]\s*)*(?P<logger>{_QUALIFIED_NAME})\s*(?:-[ \t]|:[ \t]?)"
+)
+LOGGER_FIRST = re.compile(
+    rf"^\s*(?:-\s*)?{_CLOCK}(?P<logger>{_QUALIFIED_NAME})\s+-\s+(?P<level>{_LEVEL})\s+-[ \t]"
+)
+HEADER_ID = re.compile(
+    r'''\b(?:[A-Za-z_]+_id|[A-Za-z]+Id|request|req|trace|span|job|task|operation|op|correlation)\s*[=:]\s*["']?[\w.:-]+'''
+)
+_LOG_METADATA = frozenset(("logger", "logger_name", "loggerName", "thread",
+                           "thread_name", "threadName", "process", "processName"))
 # Lines PromptSieve itself writes. They are the only lines allowed in the
 # output that are not verbatim lines of the input.
 REPEAT_NOTE = re.compile(r"^\.\.\. \[previous line repeated \d+ more times?\]$")
@@ -144,13 +173,20 @@ class LogCompressor:
     def apply(self, text: str) -> str:
         st = self.last_stats = LogStats()
         preamble, lines, epilogue = _split_surrounding_text(normalize(text).split("\n"))
+        # Link only the log body in both apply() and verify(). User prose is
+        # retained verbatim but must not seed an unrelated diagnostic graph.
+        diagnostics = {line for line in lines if _diagnostic(line)}
+        required = _linked_context(lines, diagnostics)
         if self.strip_timestamps:
             lines = [TIMESTAMP.sub("", l) for l in lines]
+            required = {TIMESTAMP.sub("", l) for l in required}
+            diagnostics = {TIMESTAMP.sub("", l) for l in diagnostics}
 
-        lines = self._drop_noise(lines, st)
-        lines = self._collapse_frames(lines, st)
-        lines = self._dedupe(lines, st)
-        lines = self._focus(lines, st)
+        # Discover dependencies before any lossy step, including noise removal.
+        lines = self._drop_noise(lines, st, required, diagnostics)
+        lines = self._collapse_frames(lines, st, required, diagnostics)
+        lines = self._dedupe(lines, st, required, diagnostics)
+        lines = self._focus(lines, st, required, diagnostics)
 
         out = "\n".join(preamble + lines + epilogue).strip("\n")
         if self.footer:
@@ -172,12 +208,14 @@ class LogCompressor:
         comp = Counter(l.strip() for l in normalize(compressed).split("\n"))
         missing = []
         lines = normalize(original).split("\n")
-        preamble, _, epilogue = _split_surrounding_text(lines)
+        preamble, body, epilogue = _split_surrounding_text(lines)
         surrounding = {id(l) for l in preamble + epilogue}
+        diagnostics = {line for line in body if _diagnostic(line)}
+        required = _linked_context(body, diagnostics)
         commands = set()
         for line in lines:
             s = line.strip()
-            if s and (id(line) in surrounding or _diagnostic(s)):
+            if s and (id(line) in surrounding or line in diagnostics or line in required):
                 key = s if comp[s] else TIMESTAMP.sub("", s)
                 if not comp[key]:
                     missing.append(s)
@@ -201,6 +239,8 @@ class LogCompressor:
         and notes inserted, nothing else. Leading timestamps may be stripped
         (``strip_timestamps``); no other change to a line is accepted.
         """
+        if compressed == original:
+            return []
         source = normalize(original).split("\n")
         changed, pos = [], 0
         for line in compressed.split("\n"):
@@ -216,21 +256,22 @@ class LogCompressor:
         return changed
 
     # -- steps ------------------------------------------------------------
-    def _drop_noise(self, lines: List[str], st: LogStats) -> List[str]:
+    def _drop_noise(self, lines: List[str], st: LogStats, required: Set[str], diagnostics: Set[str]) -> List[str]:
         kept = []
         for l in lines:
             cat = _noise_category(l)
-            if cat and not (_diagnostic(l) or _is_command(l)):
+            if cat and not (l in diagnostics or _is_command(l) or l in required):
                 st.dropped[cat] += 1
             else:
                 kept.append(l)
         return kept
 
-    def _collapse_frames(self, lines: List[str], st: LogStats) -> List[str]:
+    def _collapse_frames(self, lines: List[str], st: LogStats, required: Set[str], diagnostics: Set[str]) -> List[str]:
         out, run = [], []
 
         def flush():
-            if self.max_frames is not None and len(run) > self.max_frames and not any(IMPORTANT.search(l) for l in run):
+            if (self.max_frames is not None and len(run) > self.max_frames
+                    and not any(l in diagnostics or l in required for l in run)):
                 keep = self.max_frames // 2
                 out.extend(run[:keep])
                 out.append(f"\t... {len(run) - 2 * keep} more frames ...")
@@ -249,12 +290,12 @@ class LogCompressor:
         flush()
         return out
 
-    def _dedupe(self, lines: List[str], st: LogStats) -> List[str]:
+    def _dedupe(self, lines: List[str], st: LogStats, required: Set[str], diagnostics: Set[str]) -> List[str]:
         out: List[str] = []
         prev_key, run = None, []
         for l in lines + [None]:  # sentinel
             key = TIMESTAMP.sub("", l).strip() if l is not None else None
-            if l is not None and _diagnostic(l):
+            if l is not None and (l in diagnostics or l in required):
                 key = object()  # retain diagnostic occurrences and timestamps
             if key == prev_key and key:
                 run.append(l)
@@ -274,18 +315,18 @@ class LogCompressor:
             prev_key, run = key, [l]
         return out
 
-    def _focus(self, lines: List[str], st: LogStats) -> List[str]:
+    def _focus(self, lines: List[str], st: LogStats, required: Set[str], diagnostics: Set[str]) -> List[str]:
         # With no recognized diagnostic or summary there is nothing to focus
         # on; keeping only the head and tail would discard the log blindly.
-        if not any(_diagnostic(l) for l in lines):
+        if not diagnostics:
             return lines
         # Failed pytest sections can contain arbitrary captured output and
         # assertion diffs. Keep those sections in full, even beyond max_lines.
         if any(re.search(r"^=+\s+(?:FAILURES|ERRORS)\s+=+|^-+ Captured ", l) for l in lines):
-            st.important_lines = sum(1 for l in lines if IMPORTANT.search(l))
+            st.important_lines = sum(l in diagnostics for l in lines)
             return lines
         if len(lines) <= self.max_lines:
-            st.important_lines = sum(1 for l in lines if IMPORTANT.search(l))
+            st.important_lines = sum(l in diagnostics for l in lines)
             return lines
         keep: Set[int] = set(range(min(self.head, len(lines))))
         keep |= set(range(max(0, len(lines) - self.tail), len(lines)))
@@ -293,7 +334,7 @@ class LogCompressor:
         for i, l in enumerate(lines):
             # CI and container logs prefix every line (timestamps, service
             # names); judge the traceback structure on the text after that.
-            body = _line_body(l)
+            body = _trace_body(l) if in_tb or "Traceback" in l or "Caused by:" in l else ""
             if body.startswith("Traceback") or body.lstrip().startswith("Caused by:"):
                 in_tb = True
             if in_tb:
@@ -301,10 +342,10 @@ class LogCompressor:
                 if body and not body[0].isspace() and not body.startswith(("Traceback", "Caused by")):
                     in_tb = False  # the exception line itself ends the block
                 continue
-            if _diagnostic(l):
+            if l in diagnostics:
                 st.important_lines += 1
                 keep |= set(range(max(0, i - self.context), min(len(lines), i + self.context + 1)))
-            elif JAVA_FRAME.match(l) or l.startswith("\t... ") or _is_command(l):
+            elif l in required or JAVA_FRAME.match(l) or l.startswith("\t... ") or _is_command(l):
                 keep.add(i)
         # A repeat note and the line it counts are shown together or not at all.
         for i in range(1, len(lines)):
@@ -327,22 +368,133 @@ class LogCompressor:
 
 
 def _diagnostic(line: str) -> bool:
-    return bool(IMPORTANT.search(line) or SUMMARY.search(line)
-                or EXCEPTION_LINE.search(_line_body(line).strip()))
+    body, header, severity = _log_parts(line)
+    return bool(severity in ("ERROR", "FATAL", "CRITICAL", "WARN", "WARNING")
+                or IMPORTANT.search(body) or SUMMARY.search(body) or EXCEPTION_LINE.search(body.strip()))
 
 
 def _line_body(line: str) -> str:
     """The line without a CI timestamp or container prefix."""
-    return LINE_PREFIX.sub("", line, count=1)
+    # Service and timestamp prefixes are commonly stacked. Bound the number of
+    # layers so adversarial repeated prefixes do not cause quadratic slicing.
+    for _ in range(4):
+        body = LINE_PREFIX.sub("", line, count=1)
+        if body == line:
+            break
+        line = body
+    return line
 
 
 def _is_command(line: str) -> bool:
-    return bool(COMMAND.match(_line_body(line).lstrip()))
+    if "$ " not in line and "+ " not in line:
+        return False
+    return bool(COMMAND.match(_log_parts(line)[0].lstrip()))
+
+
+def _linked_context(lines: List[str], diagnostics=None) -> Set[str]:
+    """Keep the whole connected component of each diagnostic's explicit IDs.
+
+    A binding can introduce another ID whose definition is elsewhere. Traverse
+    those links to a fixed point; retain all occurrences instead of choosing a
+    guessed latest value. After classification/indexing, the graph traversal
+    visits each connected line and ID at most once.
+    """
+    diagnostics = diagnostics if diagnostics is not None else {line for line in lines if _diagnostic(line)}
+    # Most diagnostics have no linkable identity after logging metadata is
+    # excluded. Avoid allocating an entire graph for that common case.
+    seed_ids = {}
+    pending = deque()
+    for line in diagnostics:
+        body, header, _ = _log_parts(line)
+        ids = _context_identifiers(body + " " + header)
+        seed_ids[line] = ids
+        pending.extend(ids)
+    if not pending:
+        return set()
+    by_id = defaultdict(list)
+    identifiers = []
+    for index, line in enumerate(lines):
+        if line in seed_ids:
+            ids = seed_ids[line]
+        else:
+            body, header, _ = _log_parts(line)
+            ids = _context_identifiers(body + " " + header)
+        # Empty tuples share one object, and small tuples are substantially
+        # cheaper than retaining a set for every ordinary log line.
+        identifiers.append(tuple(ids))
+        for value in ids:
+            by_id[value].append(index)
+    seen_ids, seen_lines = set(), set()
+    while pending:
+        value = pending.popleft()
+        if value in seen_ids:
+            continue
+        seen_ids.add(value)
+        for index in by_id[value]:
+            if index not in seen_lines:
+                seen_lines.add(index)
+                pending.extend(value for value in identifiers[index] if value not in seen_ids)
+    return {lines[index] for index in seen_lines}
+
+
+def _log_parts(line: str):
+    """Return message, explicit header identities, and severity for known schemas.
+
+    This changes analysis only: retained output is always the original line.
+    Frequency never removes message identities or explicit correlation fields.
+    Unrecognized envelopes remain ordinary content rather than guessed metadata.
+    """
+    body = _line_body(line)
+    if body.lstrip().startswith("{"):
+        try:
+            record = json.loads(body)
+        except (ValueError, TypeError):
+            record = None
+        if isinstance(record, dict):
+            level = record.get("level", record.get("levelname"))
+            if isinstance(level, str) and level.upper() in ("TRACE", "DEBUG", "INFO", "NOTICE", "WARN", "WARNING", "ERROR", "FATAL", "CRITICAL") and ("message" in record or "msg" in record):
+                metadata = _LOG_METADATA | {"name"} if "levelname" in record else _LOG_METADATA
+                content = {key: value for key, value in record.items() if key not in metadata and key not in ("level", "levelname")}
+                return json.dumps(content, ensure_ascii=False), "", level.upper()
+    match = LOGGER_PREFIX.match(body) or LOGGER_FIRST.match(body)
+    if match:
+        return body[match.end():], " ".join(HEADER_ID.findall(body[:match.end()])), match.group("level")
+    return body, "", None
+
+
+def _trace_body(line: str) -> str:
+    body = _line_body(line)
+    if body.lstrip().startswith("{"):
+        try:
+            record = json.loads(body)
+            if isinstance(record, dict) and isinstance(record.get("message", record.get("msg")), str):
+                return record.get("message", record.get("msg"))
+        except (ValueError, TypeError):
+            pass
+    return _log_parts(line)[0]
+
+
+def _context_identifiers(body: str) -> Set[str]:
+    ids = {"token:" + value for value in CONTEXT_ID.findall(body)
+           if any(char.isalpha() for char in value)}
+    for match in PREFIXED_ID.finditer(body):
+        tail = match.group(1)
+        if any(c.isdigit() for c in tail) or (any(c.isupper() for c in tail) and any(c.islower() for c in tail)):
+            ids.add("token:" + match.group(0))
+    ids.update("token:" + value for value in HEX_ID.findall(body) if any(c.isalpha() for c in value))
+    aliases = {"req": "request", "op": "operation"}
+    for match in LABELED_NUMBER.finditer(body):
+        label, number = match.groups()
+        label = label.lower()
+        ids.add("number:" + aliases.get(label, label) + ":" + number)
+    return ids
 
 
 def _is_log_line(line: str) -> bool:
-    return bool(TIMESTAMP.match(line) or LOG_LINE.search(line) or JAVA_FRAME.match(line)
-                or SUMMARY.search(line) or _noise_category(line))
+    body = _line_body(line)
+    return bool(TIMESTAMP.match(line) or LOG_LINE.search(body) or JAVA_FRAME.match(body)
+                or _log_parts(line)[2] is not None
+                or SUMMARY.search(body) or _noise_category(body))
 
 
 def _split_surrounding_text(lines: List[str]):
